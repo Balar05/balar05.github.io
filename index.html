@@ -88,10 +88,11 @@
         }
 
         .avatar {
-            width: 135px;
-            height: 135px;
+            width: 140px;
+            height: 140px;
             border-radius: 50%;
             object-fit: cover;
+            object-position: center;
             flex-shrink: 0;
             border: 2px solid var(--border);
             background: var(--surface);
@@ -152,7 +153,7 @@
         /* VISOR 3D FLOTANT SOBRE EL FONS NEGRE */
         .viewer-wrapper {
             position: relative;
-            height: 430px;
+            height: 440px;
             background: transparent;
             border: none;
         }
@@ -176,7 +177,7 @@
             white-space: nowrap;
         }
 
-        /* 3. SECCIÓ INFERIOR: 4 TARGETES ALLARGADES TIPUS LLOM DE LLIBRE */
+        /* 3. SECCIÓ INFERIOR: 4 TARGETES BEN ALLARGADES TIPUS LLOM DE LLIBRE */
         .categories-section {
             padding: 1rem 0 4.5rem;
         }
@@ -189,7 +190,7 @@
 
         .cat-card {
             position: relative;
-            aspect-ratio: 1 / 2.15;
+            height: 600px;
             border-radius: 14px;
             overflow: hidden;
             text-decoration: none;
@@ -199,7 +200,7 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            padding: 1.6rem 1.4rem;
+            padding: 1.8rem 1.4rem;
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
@@ -289,7 +290,7 @@
             }
 
             .cat-card {
-                aspect-ratio: 3 / 5;
+                height: 360px;
             }
         }
 
@@ -322,8 +323,8 @@
         <!-- 2. PERFIL + VISOR 3D FLOTANT -->
         <section class="intro-section">
             <div class="profile-box">
-                <!-- Posa la teva foto a img/foto.jpg -->
-                <img class="avatar" src="img/foto.jpg" alt="Arnau Balasch" onerror="this.style.opacity='0.25'" />
+                <!-- Comprova que dins de img/ l'arxiu es digui exactament foto.jpg -->
+                <img class="avatar" src="img/foto.jpg" alt="Arnau Balasch" />
                 <div class="profile-info">
                     <h1>Arnau Balasch</h1>
                     <p>3D Prop &amp; Environment Artist · Video Game Design &amp; Development student at CITM (UPC).</p>
@@ -335,8 +336,8 @@
             </div>
 
             <div class="viewer-wrapper">
-                <!-- MODEL DE PROVA: quan tinguis el teu .glb, canvia l'enllaç de "src" per "models/model.glb" -->
-                <model-viewer src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+                <!-- Ja apunta al teu model 3D propi (models/model.glb) -->
+                <model-viewer src="models/model.glb"
                               alt="3D Model Preview"
                               auto-rotate
                               camera-controls
