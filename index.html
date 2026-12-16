@@ -42,10 +42,7 @@
             min-height: 360px;
             max-height: 620px;
             overflow: hidden;
-            background: radial-gradient(circle at center, #1d2230 0%, #0e1014 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background-color: var(--bg);
             border-bottom: 1px solid var(--border);
         }
 
@@ -63,27 +60,9 @@
                 content: "";
                 position: absolute;
                 inset: 0;
-                background: linear-gradient(to bottom, rgba(14, 16, 20, 0.15) 60%, var(--bg) 100%);
+                background: linear-gradient(to bottom, rgba(14, 16, 20, 0.1) 65%, var(--bg) 100%);
                 z-index: 2;
                 pointer-events: none;
-            }
-
-        .video-placeholder {
-            position: relative;
-            z-index: 0;
-            text-align: center;
-            color: var(--muted);
-            padding: 1rem;
-        }
-
-            .video-placeholder span {
-                display: inline-block;
-                font-size: 0.85rem;
-                letter-spacing: 0.12em;
-                text-transform: uppercase;
-                border: 1px dashed var(--border);
-                padding: 0.6rem 1.2rem;
-                border-radius: 8px;
             }
 
         /* CONTENIDOR CENTRAL */
@@ -93,13 +72,13 @@
             padding: 0 1.5rem;
         }
 
-        /* 2. SECCIÓ CENTRAL: PERFIL (ESQUERRA) + VISOR 3D (DRETA) */
+        /* 2. SECCIÓ CENTRAL: PERFIL (ESQUERRA) + VISOR 3D SENSE MARGE (DRETA) */
         .intro-section {
             display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 3rem;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 2.5rem;
             align-items: center;
-            padding: 3.5rem 0;
+            padding: 3rem 0;
         }
 
         .profile-box {
@@ -170,36 +149,34 @@
                 color: var(--accent);
             }
 
-        /* VISOR 3D */
+        /* VISOR 3D FLOTANT SOBRE EL FONS NEGRE */
         .viewer-wrapper {
             position: relative;
-            height: 340px;
-            background: radial-gradient(circle at center, #1c212b 0%, #12141a 100%);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            overflow: hidden;
+            height: 430px;
+            background: transparent;
+            border: none;
         }
 
         model-viewer {
             width: 100%;
             height: 100%;
+            background-color: transparent;
             --poster-color: transparent;
         }
 
         .viewer-hint {
             position: absolute;
-            bottom: 12px;
-            right: 14px;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
             font-size: 0.75rem;
             color: var(--muted);
-            background: rgba(14, 16, 20, 0.7);
-            padding: 0.25rem 0.65rem;
-            border-radius: 999px;
+            opacity: 0.6;
             pointer-events: none;
-            border: 1px solid var(--border);
+            white-space: nowrap;
         }
 
-        /* 3. SECCIÓ INFERIOR: 4 TARGETES VERTICALS (3D, 2D, UI, D.G.) */
+        /* 3. SECCIÓ INFERIOR: 4 TARGETES ALLARGADES TIPUS LLOM DE LLIBRE */
         .categories-section {
             padding: 1rem 0 4.5rem;
         }
@@ -207,13 +184,13 @@
         .categories-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 1.4rem;
+            gap: 1.35rem;
         }
 
         .cat-card {
             position: relative;
-            aspect-ratio: 3 / 4;
-            border-radius: 16px;
+            aspect-ratio: 1 / 2.15;
+            border-radius: 14px;
             overflow: hidden;
             text-decoration: none;
             color: var(--text);
@@ -222,25 +199,25 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            padding: 1.5rem;
+            padding: 1.6rem 1.4rem;
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         /* Fons de prova diferents per a cada targeta fins que hi posis les teves imatges */
         .cat-3d {
-            background: linear-gradient(160deg, #1f2a3d 0%, #12151c 100%);
+            background: linear-gradient(170deg, #1f2a3d 0%, #12151c 100%);
         }
 
         .cat-2d {
-            background: linear-gradient(160deg, #2d2138 0%, #12151c 100%);
+            background: linear-gradient(170deg, #2d2138 0%, #12151c 100%);
         }
 
         .cat-ui {
-            background: linear-gradient(160deg, #1b3130 0%, #12151c 100%);
+            background: linear-gradient(170deg, #1b3130 0%, #12151c 100%);
         }
 
         .cat-dg {
-            background: linear-gradient(160deg, #35271d 0%, #12151c 100%);
+            background: linear-gradient(170deg, #35271d 0%, #12151c 100%);
         }
 
         .cat-card img {
@@ -258,7 +235,7 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(10, 12, 16, 0.92) 0%, rgba(10, 12, 16, 0.15) 60%);
+            background: linear-gradient(to top, rgba(10, 12, 16, 0.92) 0%, rgba(10, 12, 16, 0.1) 55%);
             z-index: 1;
         }
 
@@ -268,7 +245,7 @@
         }
 
             .cat-content h2 {
-                font-size: 2rem;
+                font-size: 2.1rem;
                 font-weight: 800;
                 letter-spacing: -0.02em;
                 line-height: 1.1;
@@ -276,20 +253,20 @@
 
             .cat-content span {
                 display: block;
-                margin-top: 0.35rem;
+                margin-top: 0.4rem;
                 font-size: 0.88rem;
                 color: var(--muted);
             }
 
         .cat-card:hover {
-            transform: translateY(-6px);
+            transform: translateY(-8px);
             border-color: var(--accent);
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
         }
 
             .cat-card:hover img {
                 transform: scale(1.06);
-                opacity: 0.78;
+                opacity: 0.8;
             }
 
         footer {
@@ -310,6 +287,10 @@
             .categories-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+
+            .cat-card {
+                aspect-ratio: 3 / 5;
+            }
         }
 
         @media (max-width: 560px) {
@@ -323,7 +304,7 @@
             }
 
             .viewer-wrapper {
-                height: 280px;
+                height: 340px;
             }
         }
     </style>
@@ -332,17 +313,13 @@
 
     <!-- 1. VÍDEO DE CAPÇALERA -->
     <section class="hero-video">
-        <!-- Quan tinguis el vídeo, posa'l a la carpeta img/ amb el nom reel.mp4 -->
         <video autoplay muted loop playsinline>
             <source src="img/reel.mp4" type="video/mp4" />
         </video>
-        <div class="video-placeholder">
-            <span>Aquí anirà el teu vídeo en bucle (img/reel.mp4)</span>
-        </div>
     </section>
 
     <main class="container">
-        <!-- 2. PERFIL + VISOR 3D -->
+        <!-- 2. PERFIL + VISOR 3D FLOTANT -->
         <section class="intro-section">
             <div class="profile-box">
                 <!-- Posa la teva foto a img/foto.jpg -->
@@ -358,11 +335,12 @@
             </div>
 
             <div class="viewer-wrapper">
-                <!-- MODEL DE PROVA: quan tinguis el teu .glb, canvia l'enllaç de "src" per "models/el_teu_model.glb" -->
+                <!-- MODEL DE PROVA: quan tinguis el teu .glb, canvia l'enllaç de "src" per "models/model.glb" -->
                 <model-viewer src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
                               alt="3D Model Preview"
                               auto-rotate
                               camera-controls
+                              touch-action="pan-y"
                               shadow-intensity="1"
                               interaction-prompt="none">
                 </model-viewer>
@@ -370,11 +348,11 @@
             </div>
         </section>
 
-        <!-- 3. LES 4 CATEGORIES CLICABLES -->
+        <!-- 3. LES 4 CATEGORIES CLICABLES (LLOMS ALLARGATS) -->
         <section class="categories-section">
             <div class="categories-grid">
                 <a class="cat-card cat-3d" href="3d.html">
-                    <!-- Quan tinguis portada, descomenta la línia següent -->
+                    <!-- Quan tinguis portada, treu els símbols de comentari de la línia següent -->
                     <!-- <img src="img/portada_3d.jpg" alt="3D Art" /> -->
                     <div class="cat-content">
                         <h2>3D</h2>
