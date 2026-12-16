@@ -55,7 +55,6 @@
                 z-index: 1;
             }
 
-            /* Degradat suau a la part inferior del vídeo */
             .hero-video::after {
                 content: "";
                 position: absolute;
@@ -72,7 +71,7 @@
             padding: 0 1.5rem;
         }
 
-        /* 2. SECCIÓ CENTRAL: PERFIL (ESQUERRA) + VISOR 3D SENSE MARGE (DRETA) */
+        /* 2. SECCIÓ CENTRAL: PERFIL (ESQUERRA) + CARRUSEL 3D (DRETA) */
         .intro-section {
             display: grid;
             grid-template-columns: 1.05fr 0.95fr;
@@ -150,10 +149,10 @@
                 color: var(--accent);
             }
 
-        /* VISOR 3D FLOTANT SOBRE EL FONS NEGRE */
+        /* VISOR 3D FLOTANT AMB FLETXES */
         .viewer-wrapper {
             position: relative;
-            height: 440px;
+            height: 450px;
             background: transparent;
             border: none;
         }
@@ -165,16 +164,86 @@
             --poster-color: transparent;
         }
 
-        .viewer-hint {
+        .viewer-arrow {
             position: absolute;
-            bottom: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: rgba(22, 25, 32, 0.75);
+            color: var(--text);
+            font-size: 1.25rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+
+            .viewer-arrow:hover {
+                border-color: var(--accent);
+                color: var(--accent);
+                transform: translateY(-50%) scale(1.08);
+            }
+
+            .viewer-arrow.prev {
+                left: 4px;
+            }
+
+            .viewer-arrow.next {
+                right: 4px;
+            }
+
+        .viewer-footer {
+            position: absolute;
+            bottom: 2px;
             left: 50%;
             transform: translateX(-50%);
-            font-size: 0.75rem;
-            color: var(--muted);
-            opacity: 0.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
             pointer-events: none;
             white-space: nowrap;
+        }
+
+        .viewer-title {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text);
+            opacity: 0.85;
+        }
+
+        .viewer-dots {
+            display: flex;
+            gap: 6px;
+            pointer-events: auto;
+        }
+
+        .viewer-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--border);
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+            .viewer-dot.active {
+                background: var(--accent);
+                transform: scale(1.25);
+            }
+
+        .viewer-hint {
+            font-size: 0.72rem;
+            color: var(--muted);
+            opacity: 0.55;
         }
 
         /* 3. SECCIÓ INFERIOR: 4 TARGETES BEN ALLARGADES TIPUS LLOM DE LLIBRE */
@@ -204,7 +273,6 @@
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
-        /* Fons de prova diferents per a cada targeta fins que hi posis les teves imatges */
         .cat-3d {
             background: linear-gradient(170deg, #1f2a3d 0%, #12151c 100%);
         }
@@ -305,7 +373,7 @@
             }
 
             .viewer-wrapper {
-                height: 340px;
+                height: 350px;
             }
         }
     </style>
@@ -320,10 +388,9 @@
     </section>
 
     <main class="container">
-        <!-- 2. PERFIL + VISOR 3D FLOTANT -->
+        <!-- 2. PERFIL + CARRUSEL 3D FLOTANT -->
         <section class="intro-section">
             <div class="profile-box">
-                <!-- Comprova que dins de img/ l'arxiu es digui exactament foto.jpg -->
                 <img class="avatar" src="img/foto.jpg" alt="Arnau Balasch" />
                 <div class="profile-info">
                     <h1>Arnau Balasch</h1>
@@ -336,8 +403,10 @@
             </div>
 
             <div class="viewer-wrapper">
-                <!-- Ja apunta al teu model 3D propi (models/model.glb) -->
-                <model-viewer src="models/model.glb"
+                <button class="viewer-arrow prev" id="prevModel" aria-label="Model anterior">&#8249;</button>
+
+                <model-viewer id="portfolioViewer"
+                              src="models/model.glb"
                               alt="3D Model Preview"
                               auto-rotate
                               camera-controls
@@ -345,7 +414,14 @@
                               shadow-intensity="1"
                               interaction-prompt="none">
                 </model-viewer>
-                <div class="viewer-hint">Arrossega per girar · Roda per zoom</div>
+
+                <button class="viewer-arrow next" id="nextModel" aria-label="Model següent">&#8250;</button>
+
+                <div class="viewer-footer">
+                    <div class="viewer-title" id="modelTitle">Model 1</div>
+                    <div class="viewer-dots" id="viewerDots"></div>
+                    <div class="viewer-hint">Arrossega per girar · Roda per zoom</div>
+                </div>
             </div>
         </section>
 
@@ -353,7 +429,6 @@
         <section class="categories-section">
             <div class="categories-grid">
                 <a class="cat-card cat-3d" href="3d.html">
-                    <!-- Quan tinguis portada, treu els símbols de comentari de la línia següent -->
                     <!-- <img src="img/portada_3d.jpg" alt="3D Art" /> -->
                     <div class="cat-content">
                         <h2>3D</h2>
@@ -391,6 +466,108 @@
     <footer>
         © 2026 Arnau Balasch · Barcelona / Terrassa
     </footer>
+
+    <!-- LÒGICA DEL CARRUSEL 3D -->
+    <script>
+        // 1. AFEGEIX AQUÍ ELS TEUS MODELS .GLB (dins de la carpeta models/)
+        const models = [
+            { src: "models/model.glb", title: "Stylized Prop 01" },
+            { src: "models/model2.glb", title: "Stylized Prop 02" },
+            { src: "models/model3.glb", title: "Stylized Prop 03" }
+        ];
+
+        // 2. TEMPS EN MIL·LISEGONS ENTRE CANVIS (6000 = 6 segons)
+        const tempsCanvi = 6000;
+
+        const viewer = document.getElementById("portfolioViewer");
+        const titleEl = document.getElementById("modelTitle");
+        const dotsContainer = document.getElementById("viewerDots");
+        const prevBtn = document.getElementById("prevModel");
+        const nextBtn = document.getElementById("nextModel");
+
+        let currentIndex = 0;
+        let isInteracting = false;
+        let timerId = null;
+
+        // Crea els punts indicadors
+        models.forEach((_, idx) => {
+            const dot = document.createElement("button");
+            dot.className = "viewer-dot" + (idx === 0 ? " active" : "");
+            dot.setAttribute("aria-label", `Veure model ${idx + 1}`);
+            dot.addEventListener("click", () => {
+                showModel(idx);
+                restartTimer();
+            });
+            dotsContainer.appendChild(dot);
+        });
+
+        function showModel(index) {
+            currentIndex = (index + models.length) % models.length;
+            viewer.src = models[currentIndex].src;
+            titleEl.textContent = models[currentIndex].title;
+
+            const dots = dotsContainer.querySelectorAll(".viewer-dot");
+            dots.forEach((d, i) => d.classList.toggle("active", i === currentIndex));
+        }
+
+        function restartTimer() {
+            clearTimeout(timerId);
+            if (models.length <= 1) return;
+
+            timerId = setTimeout(() => {
+                // Només canvia si l'usuari NO està girant ni fent zoom
+                if (!isInteracting) {
+                    showModel(currentIndex + 1);
+                    restartTimer();
+                }
+            }, tempsCanvi);
+        }
+
+        // Fletxes manualment
+        prevBtn.addEventListener("click", () => {
+            showModel(currentIndex - 1);
+            restartTimer();
+        });
+
+        nextBtn.addEventListener("click", () => {
+            showModel(currentIndex + 1);
+            restartTimer();
+        });
+
+        // Detecta quan l'usuari gira (clic/dit) o fa zoom (roda del ratolí)
+        viewer.addEventListener("pointerdown", () => {
+            isInteracting = true;
+            clearTimeout(timerId);
+        });
+
+        window.addEventListener("pointerup", () => {
+            if (isInteracting) {
+                isInteracting = false;
+                restartTimer();
+            }
+        });
+
+        viewer.addEventListener("touchstart", () => {
+            isInteracting = true;
+            clearTimeout(timerId);
+        }, { passive: true });
+
+        window.addEventListener("touchend", () => {
+            if (isInteracting) {
+                isInteracting = false;
+                restartTimer();
+            }
+        });
+
+        viewer.addEventListener("wheel", () => {
+            // Si fa zoom amb la roda, reinicia el comptador perquè no canviï de cop
+            restartTimer();
+        }, { passive: true });
+
+        // Inicialitza el primer model i arrenca el comptador
+        showModel(0);
+        restartTimer();
+    </script>
 
 </body>
 </html>
