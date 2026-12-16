@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arnau Balasch | 3D Prop & Environment Artist</title>
+    <style>
+        :root {
+            --bg: #111215;
+            --card: #1a1c21;
+            --text: #f0f2f5;
+            --muted: #9aa0a6;
+            --accent: #4da3ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 2.5rem 1rem 3rem;
+            border-bottom: 1px solid #2a2d35;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .subtitle {
+            color: var(--accent);
+            font-size: 1.15rem;
+            font-weight: 500;
+        }
+
+        .bio {
+            color: var(--muted);
+            max-width: 620px;
+            margin: 1rem auto 1.6rem;
+        }
+
+        .links {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: var(--card);
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.65rem 1.25rem;
+            border-radius: 6px;
+            border: 1px solid #2e323b;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+            .btn:hover {
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+
+            .btn.primary {
+                background: var(--accent);
+                color: #0b0c0e;
+                border: none;
+            }
+
+                .btn.primary:hover {
+                    opacity: 0.9;
+                    color: #0b0c0e;
+                }
+
+        h2 {
+            margin: 2.5rem 0 1.2rem;
+            font-size: 1.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #2a2d35;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+            .card:hover {
+                transform: translateY(-4px);
+                border-color: var(--accent);
+            }
+
+            .card img {
+                width: 100%;
+                height: 230px;
+                object-fit: cover;
+                display: block;
+                background: #252830;
+            }
+
+        .card-body {
+            padding: 1.2rem;
+        }
+
+            .card-body h3 {
+                margin-bottom: 0.4rem;
+                font-size: 1.2rem;
+            }
+
+            .card-body p {
+                color: var(--muted);
+                font-size: 0.95rem;
+                margin-bottom: 0.8rem;
+            }
+
+        .tags {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 0.78rem;
+            background: #262932;
+            color: var(--muted);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            margin-top: 4rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #2a2d35;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Arnau Balasch</h1>
+            <p class="subtitle">3D Prop & Environment Artist · Stylized & Hand-Painted</p>
+            <p class="bio">
+                Video Game Design and Development student at CITM (UPC). Focused on clean topology, UV optimization, and stylized texturing using Maya, ZBrush, and Substance Painter.
+            </p>
+            <div class="links">
+                <a class="btn primary" href="https://www.artstation.com/balar05" target="_blank">ArtStation</a>
+                <a class="btn" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank">Download CV (PDF)</a>
+            </div>
+        </header>
+
+        <section>
+            <h2>Featured Projects</h2>
+            <div class="grid">
+                <a class="card" href="https://www.artstation.com/balar05" target="_blank">
+                    <img src="img/altar.jpg" alt="Stylized Forest Altar" />
+                    <div class="card-body">
+                        <h3>Stylized Forest Altar</h3>
+                        <p>Game-ready hero prop featuring hand-painted textures, alpha foliage cards, and stacked UV optimization.</p>
+                        <div class="tags">
+                            <span class="tag">Maya</span>
+                            <span class="tag">ZBrush</span>
+                            <span class="tag">Substance Painter</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a class="card" href="https://www.artstation.com/balar05" target="_blank">
+                    <img src="img/project2.jpg" alt="Project 2" />
+                    <div class="card-body">
+                        <h3>Project Title 2</h3>
+                        <p>Brief description of the 3D prop or environment, polycount, and texturing workflow.</p>
+                        <div class="tags">
+                            <span class="tag">Maya</span>
+                            <span class="tag">Substance Painter</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            © 2026 Arnau Balasch · Barcelona / Terrassa
+        </footer>
+    </div>
+</body>
+</html>
