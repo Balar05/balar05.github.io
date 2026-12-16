@@ -51,4 +51,367 @@
 
             .hero-video video {
                 position: absolute;
-                inset
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                z-index: 1;
+            }
+
+            /* Degradat suau a la part inferior del vídeo */
+            .hero-video::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(to bottom, rgba(14, 16, 20, 0.15) 60%, var(--bg) 100%);
+                z-index: 2;
+                pointer-events: none;
+            }
+
+        .video-placeholder {
+            position: relative;
+            z-index: 0;
+            text-align: center;
+            color: var(--muted);
+            padding: 1rem;
+        }
+
+            .video-placeholder span {
+                display: inline-block;
+                font-size: 0.85rem;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                border: 1px dashed var(--border);
+                padding: 0.6rem 1.2rem;
+                border-radius: 8px;
+            }
+
+        /* CONTENIDOR CENTRAL */
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* 2. SECCIÓ CENTRAL: PERFIL (ESQUERRA) + VISOR 3D (DRETA) */
+        .intro-section {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3rem;
+            align-items: center;
+            padding: 3.5rem 0;
+        }
+
+        .profile-box {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+        }
+
+        .avatar {
+            width: 135px;
+            height: 135px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 2px solid var(--border);
+            background: var(--surface);
+        }
+
+        .profile-info h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.35rem;
+        }
+
+        .profile-info p {
+            color: var(--muted);
+            font-size: 1rem;
+            margin-bottom: 1.25rem;
+            max-width: 380px;
+        }
+
+        .profile-buttons {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.25rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: transform 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #0b0d10;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                background: #6db4ff;
+            }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+            .btn-secondary:hover {
+                transform: translateY(-2px);
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+
+        /* VISOR 3D */
+        .viewer-wrapper {
+            position: relative;
+            height: 340px;
+            background: radial-gradient(circle at center, #1c212b 0%, #12141a 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        model-viewer {
+            width: 100%;
+            height: 100%;
+            --poster-color: transparent;
+        }
+
+        .viewer-hint {
+            position: absolute;
+            bottom: 12px;
+            right: 14px;
+            font-size: 0.75rem;
+            color: var(--muted);
+            background: rgba(14, 16, 20, 0.7);
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            pointer-events: none;
+            border: 1px solid var(--border);
+        }
+
+        /* 3. SECCIÓ INFERIOR: 4 TARGETES VERTICALS (3D, 2D, UI, D.G.) */
+        .categories-section {
+            padding: 1rem 0 4.5rem;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.4rem;
+        }
+
+        .cat-card {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            border-radius: 16px;
+            overflow: hidden;
+            text-decoration: none;
+            color: var(--text);
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        /* Fons de prova diferents per a cada targeta fins que hi posis les teves imatges */
+        .cat-3d {
+            background: linear-gradient(160deg, #1f2a3d 0%, #12151c 100%);
+        }
+
+        .cat-2d {
+            background: linear-gradient(160deg, #2d2138 0%, #12151c 100%);
+        }
+
+        .cat-ui {
+            background: linear-gradient(160deg, #1b3130 0%, #12151c 100%);
+        }
+
+        .cat-dg {
+            background: linear-gradient(160deg, #35271d 0%, #12151c 100%);
+        }
+
+        .cat-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.55;
+            transition: transform 0.4s ease, opacity 0.3s ease;
+            z-index: 0;
+        }
+
+        .cat-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 12, 16, 0.92) 0%, rgba(10, 12, 16, 0.15) 60%);
+            z-index: 1;
+        }
+
+        .cat-content {
+            position: relative;
+            z-index: 2;
+        }
+
+            .cat-content h2 {
+                font-size: 2rem;
+                font-weight: 800;
+                letter-spacing: -0.02em;
+                line-height: 1.1;
+            }
+
+            .cat-content span {
+                display: block;
+                margin-top: 0.35rem;
+                font-size: 0.88rem;
+                color: var(--muted);
+            }
+
+        .cat-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+        }
+
+            .cat-card:hover img {
+                transform: scale(1.06);
+                opacity: 0.78;
+            }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+            padding: 2rem 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ADAPTACIÓ A TAULETA I MÒBIL */
+        @media (max-width: 900px) {
+            .intro-section {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .profile-box {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-buttons {
+                justify-content: center;
+            }
+
+            .viewer-wrapper {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. VÍDEO DE CAPÇALERA -->
+    <section class="hero-video">
+        <!-- Quan tinguis el vídeo, posa'l a la carpeta img/ amb el nom reel.mp4 -->
+        <video autoplay muted loop playsinline>
+            <source src="img/reel.mp4" type="video/mp4" />
+        </video>
+        <div class="video-placeholder">
+            <span>Aquí anirà el teu vídeo en bucle (img/reel.mp4)</span>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- 2. PERFIL + VISOR 3D -->
+        <section class="intro-section">
+            <div class="profile-box">
+                <!-- Posa la teva foto a img/foto.jpg -->
+                <img class="avatar" src="img/foto.jpg" alt="Arnau Balasch" onerror="this.style.opacity='0.25'" />
+                <div class="profile-info">
+                    <h1>Arnau Balasch</h1>
+                    <p>3D Prop &amp; Environment Artist · Video Game Design &amp; Development student at CITM (UPC).</p>
+                    <div class="profile-buttons">
+                        <a class="btn btn-primary" href="https://www.artstation.com/balar05" target="_blank">ArtStation</a>
+                        <a class="btn btn-secondary" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank">CV (PDF)</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="viewer-wrapper">
+                <!-- MODEL DE PROVA: quan tinguis el teu .glb, canvia l'enllaç de "src" per "models/el_teu_model.glb" -->
+                <model-viewer src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+                              alt="3D Model Preview"
+                              auto-rotate
+                              camera-controls
+                              shadow-intensity="1"
+                              interaction-prompt="none">
+                </model-viewer>
+                <div class="viewer-hint">Arrossega per girar · Roda per zoom</div>
+            </div>
+        </section>
+
+        <!-- 3. LES 4 CATEGORIES CLICABLES -->
+        <section class="categories-section">
+            <div class="categories-grid">
+                <a class="cat-card cat-3d" href="3d.html">
+                    <!-- Quan tinguis portada, descomenta la línia següent -->
+                    <!-- <img src="img/portada_3d.jpg" alt="3D Art" /> -->
+                    <div class="cat-content">
+                        <h2>3D</h2>
+                        <span>Props &amp; Environments</span>
+                    </div>
+                </a>
+
+                <a class="cat-card cat-2d" href="2d.html">
+                    <!-- <img src="img/portada_2d.jpg" alt="2D Art" /> -->
+                    <div class="cat-content">
+                        <h2>2D</h2>
+                        <span>Concept &amp; Illustration</span>
+                    </div>
+                </a>
+
+                <a class="cat-card cat-ui" href="ui.html">
+                    <!-- <img src="img/portada_ui.jpg" alt="UI Design" /> -->
+                    <div class="cat-content">
+                        <h2>UI</h2>
+                        <span>Game HUD &amp; Menus</span>
+                    </div>
+                </a>
+
+                <a class="cat-card cat-dg" href="dg.html">
+                    <!-- <img src="img/portada_dg.jpg" alt="Graphic Design" /> -->
+                    <div class="cat-content">
+                        <h2>D.G.</h2>
+                        <span>Graphic Design</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 Arnau Balasch · Barcelona / Terrassa
+    </footer>
+
+</body>
+</html>
