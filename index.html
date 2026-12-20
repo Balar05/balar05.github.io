@@ -34,7 +34,102 @@
             line-height: 1.5;
         }
 
-        /* 1. SECCIÓ SUPERIOR: VÍDEO INTEGRAT SENSE LÍNIA INFERIOR (L1) */
+        /* BARRA SUPERIOR INVISIBLE (TRANSPARENT) */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 50;
+            background: transparent;
+            pointer-events: none;
+        }
+
+        .top-bar-inner {
+            max-width: 1560px;
+            margin: 0 auto;
+            padding: 1.35rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .nav-pages,
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            pointer-events: auto;
+        }
+
+        .nav-pages {
+            gap: 2rem;
+        }
+
+            .nav-pages a {
+                position: relative;
+                color: rgba(243, 245, 248, 0.72);
+                text-decoration: none;
+                font-size: 0.98rem;
+                font-weight: 600;
+                letter-spacing: 0.02em;
+                text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+                transition: color 0.2s ease;
+                padding-bottom: 0.25rem;
+            }
+
+                .nav-pages a:hover,
+                .nav-pages a.active {
+                    color: var(--text);
+                }
+
+                    .nav-pages a.active::after {
+                        content: "";
+                        position: absolute;
+                        left: 0;
+                        bottom: 0;
+                        width: 100%;
+                        height: 2px;
+                        border-radius: 2px;
+                        background: var(--accent);
+                    }
+
+        /* SELECTOR D'IDIOMES */
+        .lang-switcher {
+            gap: 0.35rem;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: rgba(243, 245, 248, 0.6);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            padding: 0.3rem 0.55rem;
+            border-radius: 6px;
+            cursor: pointer;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+            transition: color 0.2s ease, background 0.2s ease;
+        }
+
+            .lang-btn:hover {
+                color: var(--text);
+            }
+
+            .lang-btn.active {
+                color: var(--accent);
+                background: rgba(77, 163, 255, 0.14);
+            }
+
+        .lang-sep {
+            color: rgba(243, 245, 248, 0.3);
+            font-size: 0.75rem;
+            user-select: none;
+        }
+
+        /* 1. SECCIÓ SUPERIOR: VÍDEO INTEGRAT */
         .hero-video {
             position: relative;
             width: 100%;
@@ -56,81 +151,146 @@
                 z-index: 1;
             }
 
-            /* Degradat suau que solapa 2px per eliminar qualsevol línia de tall */
+            /* Degradat superior molt subtil per llegir bé la barra + degradat inferior suau cap al fons */
             .hero-video::after {
                 content: "";
                 position: absolute;
                 inset: 0 0 -2px 0;
-                background: linear-gradient( to bottom, rgba(14, 16, 20, 0) 35%, rgba(14, 16, 20, 0.35) 65%, rgba(14, 16, 20, 0.85) 86%, var(--bg) 96%, var(--bg) 100% );
+                background: linear-gradient( to bottom, rgba(14, 16, 20, 0.45) 0%, rgba(14, 16, 20, 0) 20%, rgba(14, 16, 20, 0) 40%, rgba(14, 16, 20, 0.35) 68%, rgba(14, 16, 20, 0.85) 86%, var(--bg) 96%, var(--bg) 100% );
                 z-index: 2;
                 pointer-events: none;
             }
 
-        /* CONTENIDOR AMPLE PER APROFITAR ESQUERRA I DRETA */
+        /* CONTENIDOR AMPLE */
         .container {
-            max-width: 1500px;
+            max-width: 1560px;
             margin: 0 auto;
             padding: 0 3rem;
             position: relative;
             z-index: 3;
         }
 
-        /* 2. SECCIÓ CENTRAL: PERFIL GRAN (ESQUERRA) + VISOR 3D GRAN (DRETA) */
+        /* 2. SECCIÓ CENTRAL: PERFIL MOLT MÉS GRAN (ESQUERRA) + VISOR 3D (DRETA) */
         .intro-section {
             display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
+            grid-template-columns: 1.15fr 0.85fr;
             gap: 3rem;
             align-items: center;
-            padding: 1.5rem 0 3.5rem;
+            padding: 2rem 0 4rem;
         }
 
         .profile-box {
             display: flex;
             align-items: center;
             justify-content: flex-start;
-            gap: 2.5rem;
+            gap: 2.8rem;
         }
 
-        .avatar {
-            width: clamp(210px, 19vw, 300px);
-            height: clamp(210px, 19vw, 300px);
+        /* CERCLE CLICABLE DE LA FOTO AMPLIAT */
+        .avatar-link {
+            position: relative;
+            display: block;
+            width: clamp(240px, 21vw, 330px);
+            height: clamp(240px, 21vw, 330px);
             border-radius: 50%;
-            object-fit: cover;
-            object-position: center;
+            overflow: hidden;
             flex-shrink: 0;
             border: 2px solid var(--border);
             background: var(--surface);
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
+            .avatar-link .avatar {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                display: block;
+                transition: transform 0.35s ease, filter 0.3s ease;
+            }
+
+        .avatar-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(14, 16, 20, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+            .avatar-overlay span {
+                color: var(--text);
+                font-size: 0.98rem;
+                font-weight: 700;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                padding: 0.55rem 1.25rem;
+                border-radius: 999px;
+                background: rgba(14, 16, 20, 0.82);
+                border: 1px solid var(--accent);
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+            }
+
+        .avatar-link:hover,
+        .avatar-link:focus-visible {
+            border-color: var(--accent);
+            box-shadow: 0 0 34px rgba(77, 163, 255, 0.45);
+            transform: scale(1.03);
+            outline: none;
+        }
+
+            .avatar-link:hover .avatar,
+            .avatar-link:focus-visible .avatar {
+                transform: scale(1.07);
+                filter: brightness(0.75);
+            }
+
+            .avatar-link:hover .avatar-overlay,
+            .avatar-link:focus-visible .avatar-overlay {
+                opacity: 1;
+            }
+
+        .avatar-link:active {
+            transform: scale(0.96);
+            border-color: #8cc4ff;
+            box-shadow: 0 0 42px rgba(77, 163, 255, 0.72);
+        }
+
+        /* NOM, DESCRIPCIÓ I BOTONS MÉS GRANS */
         .profile-info h1 {
-            font-size: clamp(2rem, 2.5vw, 2.7rem);
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            line-height: 1.15;
-            margin-bottom: 0.6rem;
+            font-size: clamp(2.4rem, 3.1vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.1;
+            margin-bottom: 0.8rem;
         }
 
         .profile-info p {
             color: var(--muted);
-            font-size: 1.08rem;
-            margin-bottom: 1.6rem;
-            max-width: 390px;
+            font-size: clamp(1.12rem, 1.3vw, 1.32rem);
+            line-height: 1.55;
+            margin-bottom: 1.9rem;
+            max-width: 480px;
         }
 
         .profile-buttons {
             display: flex;
-            gap: 0.9rem;
+            gap: 1.05rem;
             flex-wrap: wrap;
         }
 
         .btn {
             display: inline-block;
-            padding: 0.72rem 1.5rem;
-            border-radius: 8px;
+            padding: 0.88rem 1.85rem;
+            border-radius: 10px;
             text-decoration: none;
-            font-weight: 600;
-            font-size: 0.96rem;
+            font-weight: 700;
+            font-size: 1.06rem;
             transition: transform 0.2s, border-color 0.2s, background 0.2s;
         }
 
@@ -156,7 +316,7 @@
                 color: var(--accent);
             }
 
-        /* VISOR 3D GRAN I SENSE BARRA DE CÀRREGA (L2) */
+        /* VISOR 3D GRAN */
         .viewer-wrapper {
             position: relative;
             width: 100%;
@@ -352,9 +512,11 @@
         }
 
         /* ADAPTACIÓ A PANTALLES MITJANES, TAULETA I MÒBIL */
-        @media (max-width: 1100px) {
+        @media (max-width: 1180px) {
+            .top-bar-inner,
             .container {
-                padding: 0 1.75rem;
+                padding-left: 1.75rem;
+                padding-right: 1.75rem;
             }
 
             .intro-section {
@@ -375,20 +537,26 @@
             }
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
+            .top-bar-inner,
             .container {
-                padding: 0 1.25rem;
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }
+
+            .nav-pages {
+                gap: 1.2rem;
             }
 
             .profile-box {
                 flex-direction: column;
                 text-align: center;
-                gap: 1.4rem;
+                gap: 1.5rem;
             }
 
-            .avatar {
-                width: 190px;
-                height: 190px;
+            .avatar-link {
+                width: 210px;
+                height: 210px;
             }
 
             .profile-buttons {
@@ -403,6 +571,24 @@
 </head>
 <body>
 
+    <!-- BARRA SUPERIOR INVISIBLE AMB PÀGINES I SELECTOR D'IDIOMES -->
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <nav class="nav-pages" aria-label="Main navigation">
+                <a href="index.html" class="active" data-i18n="nav_home">Home</a>
+                <a href="about.html" data-i18n="nav_about">About Me</a>
+            </nav>
+
+            <div class="lang-switcher" role="group" aria-label="Language selector">
+                <button type="button" class="lang-btn" data-lang="en">EN</button>
+                <span class="lang-sep">/</span>
+                <button type="button" class="lang-btn" data-lang="ca">CA</button>
+                <span class="lang-sep">/</span>
+                <button type="button" class="lang-btn" data-lang="es">ES</button>
+            </div>
+        </div>
+    </header>
+
     <!-- 1. VÍDEO DE CAPÇALERA -->
     <section class="hero-video">
         <video autoplay muted loop playsinline>
@@ -414,10 +600,16 @@
         <!-- 2. PERFIL + CARRUSEL 3D FLOTANT -->
         <section class="intro-section">
             <div class="profile-box">
-                <img class="avatar" src="img/foto.jpg" alt="Arnau Balasch" />
+                <a href="about.html" class="avatar-link" aria-label="Go to About Me page">
+                    <img class="avatar" src="img/foto.jpg" alt="Arnau Balasch" />
+                    <div class="avatar-overlay">
+                        <span data-i18n="nav_about">About Me</span>
+                    </div>
+                </a>
+
                 <div class="profile-info">
                     <h1>Arnau Balasch</h1>
-                    <p>3D Prop &amp; Environment Artist · Video Game Design &amp; Development student at CITM (UPC).</p>
+                    <p data-i18n="bio">3D Prop &amp; Environment Artist · Video Game Design &amp; Development student at CITM (UPC).</p>
                     <div class="profile-buttons">
                         <a class="btn btn-primary" href="https://www.artstation.com/balar05" target="_blank">ArtStation</a>
                         <a class="btn btn-secondary" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank">CV (PDF)</a>
@@ -441,7 +633,6 @@
                               touch-action="pan-y"
                               shadow-intensity="1"
                               interaction-prompt="none">
-                    <!-- Elimina completament la barra de càrrega superior (L2) -->
                     <div slot="progress-bar"></div>
                 </model-viewer>
 
@@ -453,7 +644,7 @@
 
                 <div class="viewer-footer">
                     <div class="viewer-dots" id="viewerDots"></div>
-                    <div class="viewer-hint">Drag to rotate · Scroll to zoom</div>
+                    <div class="viewer-hint" data-i18n="viewer_hint">Drag to rotate · Scroll to zoom</div>
                 </div>
             </div>
         </section>
@@ -465,7 +656,7 @@
                     <!-- <img src="img/portada_3d.jpg" alt="3D Art" /> -->
                     <div class="cat-content">
                         <h2>3D</h2>
-                        <span>Props &amp; Environments</span>
+                        <span data-i18n="cat_3d">Props &amp; Environments</span>
                     </div>
                 </a>
 
@@ -473,7 +664,7 @@
                     <!-- <img src="img/portada_2d.jpg" alt="2D Art" /> -->
                     <div class="cat-content">
                         <h2>2D</h2>
-                        <span>Concept &amp; Illustration</span>
+                        <span data-i18n="cat_2d">Concept &amp; Illustration</span>
                     </div>
                 </a>
 
@@ -481,7 +672,7 @@
                     <!-- <img src="img/portada_ui.jpg" alt="UI Design" /> -->
                     <div class="cat-content">
                         <h2>UI</h2>
-                        <span>Game HUD &amp; Menus</span>
+                        <span data-i18n="cat_ui">Game HUD &amp; Menus</span>
                     </div>
                 </a>
 
@@ -489,7 +680,7 @@
                     <!-- <img src="img/portada_dg.jpg" alt="Graphic Design" /> -->
                     <div class="cat-content">
                         <h2>D.G.</h2>
-                        <span>Graphic Design</span>
+                        <span data-i18n="cat_dg">Graphic Design</span>
                     </div>
                 </a>
             </div>
@@ -497,19 +688,77 @@
     </main>
 
     <footer>
-        © 2026 Arnau Balasch · Barcelona / Terrassa
+        © 2026 Arnau Balasch
     </footer>
 
-    <!-- LÒGICA DEL CARRUSEL 3D -->
+    <!-- LÒGICA DEL CARRUSEL 3D I DEL SELECTOR D'IDIOMES -->
     <script>
-        // 1. AFEGEIX AQUÍ ELS TEUS MODELS .GLB (han d'existir dins de la carpeta models/)
+        // --- 1. TRADUCCIONS (EN / CA / ES) ---
+        const translations = {
+            en: {
+                nav_home: "Home",
+                nav_about: "About Me",
+                bio: "3D Prop & Environment Artist · Video Game Design & Development student at CITM (UPC).",
+                viewer_hint: "Drag to rotate · Scroll to zoom",
+                cat_3d: "Props & Environments",
+                cat_2d: "Concept & Illustration",
+                cat_ui: "Game HUD & Menus",
+                cat_dg: "Graphic Design"
+            },
+            ca: {
+                nav_home: "Inici",
+                nav_about: "Sobre mi",
+                bio: "Artista de Props i Entorns 3D · Estudiant de Disseny i Desenvolupament de Videojocs al CITM (UPC).",
+                viewer_hint: "Arrossega per girar · Roda per zoom",
+                cat_3d: "Props i Entorns",
+                cat_2d: "Concept i Il·lustració",
+                cat_ui: "HUD i Menús de Joc",
+                cat_dg: "Disseny Gràfic"
+            },
+            es: {
+                nav_home: "Inicio",
+                nav_about: "Sobre mí",
+                bio: "Artista de Props y Entornos 3D · Estudiante de Diseño y Desarrollo de Videojuegos en el CITM (UPC).",
+                viewer_hint: "Arrastra para girar · Rueda para zoom",
+                cat_3d: "Props y Entornos",
+                cat_2d: "Concept e Ilustración",
+                cat_ui: "HUD y Menús de Juego",
+                cat_dg: "Diseño Gráfico"
+            }
+        };
+
+        const langButtons = document.querySelectorAll(".lang-btn");
+
+        function setLanguage(lang) {
+            const selected = translations[lang] ? lang : "en";
+            localStorage.setItem("portfolio_lang", selected);
+            document.documentElement.lang = selected;
+
+            document.querySelectorAll("[data-i18n]").forEach((el) => {
+                const key = el.getAttribute("data-i18n");
+                if (translations[selected][key]) {
+                    el.textContent = translations[selected][key];
+                }
+            });
+
+            langButtons.forEach((btn) => {
+                btn.classList.toggle("active", btn.getAttribute("data-lang") === selected);
+            });
+        }
+
+        langButtons.forEach((btn) => {
+            btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
+        });
+
+        setLanguage(localStorage.getItem("portfolio_lang") || "en");
+
+        // --- 2. CARRUSEL 3D ---
         const models = [
             "models/model.glb",
             "models/model2.glb",
             "models/model3.glb"
         ];
 
-        // 2. TEMPS EN MIL·LISEGONS ENTRE CANVIS (6000 = 6 segons)
         const tempsCanvi = 6000;
 
         const viewer = document.getElementById("portfolioViewer");
@@ -563,7 +812,6 @@
             restartTimer();
         });
 
-        // Pausa mentre es manté premut el ratolí o el dit
         viewer.addEventListener("pointerdown", () => {
             isHolding = true;
             clearTimeout(timerId);
@@ -579,7 +827,6 @@
         window.addEventListener("pointerup", releaseHold);
         window.addEventListener("pointercancel", releaseHold);
 
-        // Reinicia el comptador cada vegada que l'usuari gira o fa zoom
         viewer.addEventListener("camera-change", (event) => {
             if (event.detail && event.detail.source === "user-interaction") {
                 restartTimer();
