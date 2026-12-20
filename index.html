@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Arnau Balasch - Portfolio</title>
 
+    <!-- Precàrrega prioritària del vídeo de capçalera -->
+    <link rel="preload" as="video" href="img/reel.mp4" type="video/mp4" />
+
     <!-- Icona de la pestanya (AB en to caramel) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%23c48a54'%3EAB%3C/text%3E%3C/svg%3E" />
 
@@ -22,6 +25,10 @@
             --accent-hover: #d9a46f;
             --accent-soft: rgba(196, 138, 84, 0.16);
             --accent-glow: rgba(196, 138, 84, 0.42);
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         * {
@@ -44,7 +51,7 @@
             left: 0;
             width: 100%;
             z-index: 50;
-            background: linear-gradient(to bottom, rgba(14, 16, 20, 0.82) 0%, rgba(14, 16, 20, 0) 100%);
+            background: linear-gradient(to bottom, rgba(14, 16, 20, 0.85) 0%, rgba(14, 16, 20, 0) 100%);
             opacity: 0;
             transform: translateY(-10px);
             pointer-events: none;
@@ -187,16 +194,18 @@
                 display: none;
             }
 
-        /* 1. SECCIÓ SUPERIOR: VÍDEO INTEGRAT */
+        /* 1. SECCIÓ SUPERIOR: VÍDEO AMB PRESENTACIÓ CENTRAL */
         .hero-video {
             position: relative;
             width: 100%;
-            height: 64vh;
-            min-height: 360px;
-            max-height: 640px;
+            height: 92vh;
+            min-height: 560px;
+            max-height: 920px;
             overflow: hidden;
             background-color: var(--bg);
-            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
             .hero-video video {
@@ -209,14 +218,136 @@
                 z-index: 1;
             }
 
+            /* Enfoscament subtil per llegir el text + degradat suau cap al fons negre */
             .hero-video::after {
                 content: "";
                 position: absolute;
                 inset: 0 0 -2px 0;
-                background: linear-gradient( to bottom, rgba(14, 16, 20, 0) 40%, rgba(14, 16, 20, 0.35) 68%, rgba(14, 16, 20, 0.85) 86%, var(--bg) 96%, var(--bg) 100% );
+                background: radial-gradient(circle at center, rgba(14, 16, 20, 0.35) 0%, rgba(14, 16, 20, 0.65) 100%), linear-gradient( to bottom, rgba(14, 16, 20, 0.2) 0%, rgba(14, 16, 20, 0.15) 55%, rgba(14, 16, 20, 0.78) 85%, var(--bg) 97%, var(--bg) 100% );
                 z-index: 2;
                 pointer-events: none;
             }
+
+        .hero-overlay {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            padding: 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 900px;
+        }
+
+        .hero-name {
+            font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            color: var(--text);
+            text-shadow: 0 6px 28px rgba(0, 0, 0, 0.75);
+            margin-bottom: 0.65rem;
+        }
+
+            .hero-name span {
+                color: var(--accent);
+                text-shadow: 0 0 28px rgba(196, 138, 84, 0.35), 0 6px 24px rgba(0, 0, 0, 0.75);
+            }
+
+        .hero-role {
+            font-size: clamp(1.05rem, 1.85vw, 1.45rem);
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: var(--accent-hover);
+            text-shadow: 0 3px 16px rgba(0, 0, 0, 0.8);
+            margin-bottom: 2rem;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: var(--accent);
+            color: #0e1014;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.04rem;
+            letter-spacing: 0.01em;
+            padding: 0.85rem 2.2rem;
+            border-radius: 10px;
+            box-shadow: 0 8px 26px rgba(196, 138, 84, 0.32);
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+            margin-bottom: 1.5rem;
+        }
+
+            .hero-cta:hover {
+                background: var(--accent-hover);
+                transform: translateY(-2px);
+                box-shadow: 0 12px 32px rgba(196, 138, 84, 0.45);
+            }
+
+        .hero-socials {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1.5px solid var(--accent);
+            background: rgba(14, 16, 20, 0.55);
+            backdrop-filter: blur(6px);
+            color: var(--accent);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.86rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            .social-circle:hover {
+                background: var(--accent);
+                color: #0e1014;
+                transform: translateY(-3px);
+                box-shadow: 0 0 22px var(--accent-glow);
+            }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            color: var(--accent);
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0.85;
+            animation: bounce-down 2.2s ease-in-out infinite;
+            transition: opacity 0.2s ease, color 0.2s ease;
+        }
+
+            .scroll-down:hover {
+                opacity: 1;
+                color: var(--accent-hover);
+            }
+
+        @keyframes bounce-down {
+            0%, 100% {
+                transform: translate(-50%, 0);
+            }
+
+            50% {
+                transform: translate(-50%, 7px);
+            }
+        }
 
         /* CONTENIDOR AMPLE */
         .container {
@@ -233,7 +364,7 @@
             grid-template-columns: 1.15fr 0.85fr;
             gap: 3rem;
             align-items: center;
-            padding: 2rem 0 4rem;
+            padding: 3rem 0 4rem;
         }
 
         .profile-box {
@@ -318,7 +449,7 @@
             box-shadow: 0 0 42px rgba(196, 138, 84, 0.72);
         }
 
-        .profile-info h1 {
+        .profile-info h2 {
             font-size: clamp(2.4rem, 3.1vw, 3.4rem);
             font-weight: 800;
             letter-spacing: -0.025em;
@@ -597,6 +728,11 @@
                 gap: 1.2rem;
             }
 
+            .hero-video {
+                height: 85vh;
+                min-height: 500px;
+            }
+
             .profile-box {
                 flex-direction: column;
                 text-align: center;
@@ -644,16 +780,49 @@
         </div>
     </header>
 
-    <!-- 1. VÍDEO DE CAPÇALERA -->
+    <!-- 1. VÍDEO DE CAPÇALERA AMB PRESENTACIÓ CENTRAL -->
     <section class="hero-video" id="heroVideo">
-        <video autoplay muted loop playsinline>
+        <video id="bgVideo" autoplay muted loop playsinline preload="auto" fetchpriority="high">
             <source src="img/reel.mp4" type="video/mp4" />
         </video>
+
+        <div class="hero-overlay">
+            <h1 class="hero-name">Arnau <span>Balasch</span></h1>
+            <p class="hero-role" data-i18n="hero_role">3D Environment and Prop Artist</p>
+
+            <!-- De moment no porta enlloc -->
+            <a href="#" class="hero-cta" id="viewProjectsBtn" data-i18n="hero_cta">View projects</a>
+
+            <div class="hero-socials">
+                <!-- SUBSTITUEIX L'ENLLAÇ DE LINKEDIN PEL TEU PERFIL REAL -->
+                <a class="social-circle" href="https://www.linkedin.com/in/el-teu-usuari/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                </a>
+
+                <a class="social-circle" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer" aria-label="ArtStation" title="ArtStation">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.142-1.289H9.419L21.598 22.54l1.92-3.325c.378-.637.482-.919.482-1.467zm-11.129-3.462L7.428 4.858l-5.444 9.428h10.887z" />
+                    </svg>
+                </a>
+
+                <a class="social-circle" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="CV (PDF)" title="CV (PDF)">
+                    CV
+                </a>
+            </div>
+        </div>
+
+        <a href="#profile" class="scroll-down" aria-label="Scroll down">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </a>
     </section>
 
     <main class="container">
         <!-- 2. PERFIL + CARRUSEL 3D FLOTANT -->
-        <section class="intro-section">
+        <section class="intro-section" id="profile">
             <div class="profile-box">
                 <a href="about.html" class="avatar-link" aria-label="Go to About Me page">
                     <img class="avatar" src="img/foto.jpg" alt="Arnau Balasch" />
@@ -663,11 +832,11 @@
                 </a>
 
                 <div class="profile-info">
-                    <h1>Arnau Balasch</h1>
-                    <p data-i18n="bio">3D Prop &amp; Environment Artist · Video Game Design &amp; Development student at CITM (UPC).</p>
+                    <h2>Arnau Balasch</h2>
+                    <p data-i18n="bio">3D Environment and Prop Artist · Video Game Design &amp; Development student at CITM (UPC).</p>
                     <div class="profile-buttons">
-                        <a class="btn btn-primary" href="https://www.artstation.com/balar05" target="_blank">ArtStation</a>
-                        <a class="btn btn-secondary" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank">CV (PDF)</a>
+                        <a class="btn btn-primary" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer">ArtStation</a>
+                        <a class="btn btn-secondary" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
                     </div>
                 </div>
             </div>
@@ -680,11 +849,13 @@
                 </button>
 
                 <model-viewer id="portfolioViewer"
-                              src="models/model.glb"
                               alt="3D Model Preview"
                               auto-rotate
+                              auto-rotate-delay="0"
+                              rotation-per-second="30deg"
                               camera-controls
                               bounds="tight"
+                              loading="eager"
                               touch-action="pan-y"
                               shadow-intensity="1"
                               interaction-prompt="none">
@@ -705,7 +876,7 @@
         </section>
 
         <!-- 3. LES 4 CATEGORIES CLICABLES (NOMÉS TÍTOL) -->
-        <section class="categories-section">
+        <section class="categories-section" id="projects">
             <div class="categories-grid">
                 <a class="cat-card cat-3d" href="3d.html">
                     <!-- <img src="img/portada_3d.jpg" alt="3D Art" /> -->
@@ -742,18 +913,24 @@
         © 2026 Arnau Balasch
     </footer>
 
-    <!-- LÒGICA DE SCROLL, DESPLEGABLE D'IDIOMES I CARRUSEL 3D -->
+    <!-- LÒGICA DE SCROLL, IDIOMES I CARRUSEL 3D OPTIMITZAT -->
     <script>
+        // --- 0. BOTÓ "VIEW PROJECTS" SENSE DESTINACIÓ DE MOMENT ---
+        document.getElementById("viewProjectsBtn").addEventListener("click", (e) => {
+            e.preventDefault();
+        });
+
         // --- 1. APARICIÓ PROGRESSIVA DE LA BARRA SUPERIOR EN BAIXAR ---
         const topBar = document.getElementById("topBar");
         const heroVideo = document.getElementById("heroVideo");
+        const bgVideo = document.getElementById("bgVideo");
         const langDropdown = document.getElementById("langDropdown");
         const langTrigger = document.getElementById("langTrigger");
 
         function updateTopBarOnScroll() {
-            const heroHeight = heroVideo ? heroVideo.offsetHeight : 500;
-            const startFade = heroHeight * 0.18;
-            const endFade = heroHeight * 0.65;
+            const heroHeight = heroVideo ? heroVideo.offsetHeight : 600;
+            const startFade = heroHeight * 0.35;
+            const endFade = heroHeight * 0.78;
             const scrollY = window.scrollY;
 
             const progress = Math.min(Math.max((scrollY - startFade) / (endFade - startFade), 0), 1);
@@ -773,26 +950,37 @@
         window.addEventListener("resize", updateTopBarOnScroll);
         updateTopBarOnScroll();
 
+        // Assegura l'arrencada immediata del vídeo silenciat
+        if (bgVideo) {
+            bgVideo.play().catch(() => { });
+        }
+
         // --- 2. TRADUCCIONS I DESPLEGABLE D'IDIOMES (EN / CA / ES) ---
         const translations = {
             en: {
                 nav_home: "Home",
                 nav_about: "About Me",
-                bio: "3D Prop & Environment Artist · Video Game Design & Development student at CITM (UPC).",
+                hero_role: "3D Environment and Prop Artist",
+                hero_cta: "View projects",
+                bio: "3D Environment and Prop Artist · Video Game Design & Development student at CITM (UPC).",
                 viewer_hint: "Drag to rotate · Scroll to zoom",
                 cat_dg_title: "Graphic Design"
             },
             ca: {
                 nav_home: "Inici",
                 nav_about: "Sobre mi",
-                bio: "Artista de Props i Entorns 3D · Estudiant de Disseny i Desenvolupament de Videojocs al CITM (UPC).",
+                hero_role: "Artista d'Entorns i Props 3D",
+                hero_cta: "Veure projectes",
+                bio: "Artista d'Entorns i Props 3D · Estudiant de Disseny i Desenvolupament de Videojocs al CITM (UPC).",
                 viewer_hint: "Arrossega per girar · Roda per zoom",
                 cat_dg_title: "Disseny Gràfic"
             },
             es: {
                 nav_home: "Inicio",
                 nav_about: "Sobre mí",
-                bio: "Artista de Props y Entornos 3D · Estudiante de Diseño y Desarrollo de Videojuegos en el CITM (UPC).",
+                hero_role: "Artista de Entornos y Props 3D",
+                hero_cta: "Ver proyectos",
+                bio: "Artista de Entornos y Props 3D · Estudiante de Diseño y Desarrollo de Videojuegos en el CITM (UPC).",
                 viewer_hint: "Arrastra para girar · Rueda para zoom",
                 cat_dg_title: "Diseño Gráfico"
             }
@@ -814,7 +1002,6 @@
                 }
             });
 
-            // Amaga l'idioma actiu dins el desplegable perquè només surtin les altres dues opcions
             langOptions.forEach((opt) => {
                 opt.classList.toggle("hidden", opt.getAttribute("data-lang") === selected);
             });
@@ -850,7 +1037,7 @@
 
         setLanguage(localStorage.getItem("portfolio_lang") || "en");
 
-        // --- 3. CARRUSEL 3D ---
+        // --- 3. CARRUSEL 3D AMB CÀRREGA PRIORITZADA I PRECÀRREGA EN SEGON PLA ---
         const models = [
             "models/model.glb",
             "models/model2.glb",
@@ -867,6 +1054,8 @@
         let currentIndex = 0;
         let isHolding = false;
         let timerId = null;
+        let modelsStarted = false;
+        let preloadedRest = false;
 
         models.forEach((_, idx) => {
             const dot = document.createElement("button");
@@ -874,15 +1063,22 @@
             dot.className = "viewer-dot" + (idx === 0 ? " active" : "");
             dot.setAttribute("aria-label", `View model ${idx + 1}`);
             dot.addEventListener("click", () => {
+                modelsStarted = true;
                 showModel(idx);
-                restartTimer();
             });
             dotsContainer.appendChild(dot);
         });
 
         function showModel(index) {
             currentIndex = (index + models.length) % models.length;
-            viewer.src = models[currentIndex];
+            const targetSrc = models[currentIndex];
+            clearTimeout(timerId);
+
+            if (viewer.getAttribute("src") !== targetSrc) {
+                viewer.setAttribute("src", targetSrc);
+            } else {
+                restartTimer();
+            }
 
             const dots = dotsContainer.querySelectorAll(".viewer-dot");
             dots.forEach((d, i) => d.classList.toggle("active", i === currentIndex));
@@ -895,19 +1091,34 @@
             timerId = setTimeout(() => {
                 if (!isHolding) {
                     showModel(currentIndex + 1);
-                    restartTimer();
                 }
             }, tempsCanvi);
         }
 
-        prevBtn.addEventListener("click", () => {
-            showModel(currentIndex - 1);
+        // Arrenca el comptador només quan el model ja ha carregat i precàrrega la resta en segon pla
+        viewer.addEventListener("load", () => {
+            restartTimer();
+
+            if (!preloadedRest && models.length > 1) {
+                preloadedRest = true;
+                models.slice(1).forEach((url) => {
+                    fetch(url).catch(() => { });
+                });
+            }
+        });
+
+        viewer.addEventListener("error", () => {
             restartTimer();
         });
 
+        prevBtn.addEventListener("click", () => {
+            modelsStarted = true;
+            showModel(currentIndex - 1);
+        });
+
         nextBtn.addEventListener("click", () => {
+            modelsStarted = true;
             showModel(currentIndex + 1);
-            restartTimer();
         });
 
         viewer.addEventListener("pointerdown", () => {
@@ -931,8 +1142,21 @@
             }
         });
 
-        showModel(0);
-        restartTimer();
+        // Prioritza el vídeo primer; carrega el model 3D en quant el vídeo arrenca, es fa scroll o passa 1s
+        function startModels() {
+            if (modelsStarted) return;
+            modelsStarted = true;
+            showModel(0);
+        }
+
+        if (!bgVideo || bgVideo.readyState >= 3) {
+            startModels();
+        } else {
+            bgVideo.addEventListener("canplay", startModels, { once: true });
+            bgVideo.addEventListener("error", startModels, { once: true });
+            window.addEventListener("scroll", startModels, { once: true, passive: true });
+            setTimeout(startModels, 1000);
+        }
     </script>
 
 </body>
