@@ -67,16 +67,14 @@
             pointer-events: none;
         }
 
-        /* TEXTURA DE GRA MOLT FI I SUBTIL (MOSAIC NÍTID SENSE ESTIRAR-SE) */
+        /* TEXTURA SUBTIL DE GRA CINEMATOGRÀFIC (FILM GRAIN) */
         .grain-overlay {
             position: fixed;
             inset: 0;
             z-index: 4;
             pointer-events: none;
-            opacity: 0.012;
-            background-size: 150px 150px;
-            background-repeat: repeat;
-            background-image: url("data:image/svg+xml,%3Csvg width='150' height='150' viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E");
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
         }
 
         /* BARRA SUPERIOR OCULTA SOBRE EL VÍDEO I VISIBLE EN FER SCROLL */
@@ -686,7 +684,6 @@
         .categories-section {
             position: relative;
             padding: 1.5rem 0 5.5rem;
-            scroll-margin-top: 85px;
         }
 
             /* Resplendor diagonal subtil darrere dels 4 lloms */
@@ -876,7 +873,7 @@
 </head>
 <body>
 
-    <!-- PARTÍCULES DE POLS DAURADA I GRA FI -->
+    <!-- PARTÍCULES DE POLS DAURADA I GRA CINEMATOGRÀFIC -->
     <canvas id="dustCanvas" aria-hidden="true"></canvas>
     <div class="grain-overlay" aria-hidden="true"></div>
 
@@ -914,8 +911,8 @@
             <h1 class="hero-name">Arnau <span>Balasch</span></h1>
             <p class="hero-role" data-i18n="hero_role">3D Environment and Prop Artist</p>
 
-            <!-- Baixa suaument fins a la secció de 3D, 2D, UI i Graphic Design -->
-            <a href="#projects" class="hero-cta" id="viewProjectsBtn" data-i18n="hero_cta">View projects</a>
+            <!-- De moment no porta enlloc -->
+            <a href="#" class="hero-cta" id="viewProjectsBtn" data-i18n="hero_cta">View projects</a>
 
             <div class="hero-socials">
                 <!-- SUBSTITUEIX L'ENLLAÇ DE LINKEDIN PEL TEU PERFIL REAL -->
@@ -978,8 +975,9 @@
 
                 <model-viewer id="portfolioViewer"
                               alt="3D Model Preview"
+                              auto-rotate
                               auto-rotate-delay="0"
-                              rotation-per-second="12deg"
+                              rotation-per-second="30deg"
                               camera-controls
                               bounds="tight"
                               loading="eager"
@@ -1042,6 +1040,11 @@
 
     <!-- LÒGICA: PARTÍCULES, SCROLL REVEAL, BARRA SUPERIOR, IDIOMES I CARRUSEL 3D -->
     <script>
+        // --- 0. BOTÓ "VIEW PROJECTS" SENSE DESTINACIÓ DE MOMENT ---
+        document.getElementById("viewProjectsBtn").addEventListener("click", (e) => {
+            e.preventDefault();
+        });
+
         // --- 1. PARTÍCULES DE POLS DAURADA EN MOVIMENT SUAU ---
         (function initDustParticles() {
             const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1261,7 +1264,7 @@
 
         setLanguage(localStorage.getItem("portfolio_lang") || "en");
 
-        // --- 5. CARRUSEL 3D AMB CÀRREGA PRIORITZADA, GIR LENT I CONTROL PER CURSOR ---
+        // --- 5. CARRUSEL 3D AMB CÀRREGA PRIORITZADA I PRECÀRREGA EN SEGON PLA ---
         const models = [
             "models/model.glb",
             "models/model2.glb",
@@ -1277,28 +1280,9 @@
 
         let currentIndex = 0;
         let isHolding = false;
-        let isPointerInside = false;
-        let isManipulating = false;
-        let isViewerVisible = false;
         let timerId = null;
         let modelsStarted = false;
         let preloadedRest = false;
-
-        function updateAutoRotate() {
-            const shouldRotate = isViewerVisible && !isHolding && !isManipulating;
-            viewer.autoRotate = shouldRotate;
-            if (shouldRotate) {
-                viewer.setAttribute("auto-rotate", "");
-            } else {
-                viewer.removeAttribute("auto-rotate");
-            }
-        }
-
-        function stopWhileManipulating() {
-            isManipulating = true;
-            clearTimeout(timerId);
-            updateAutoRotate();
-        }
 
         models.forEach((_, idx) => {
             const dot = document.createElement("button");
@@ -1307,9 +1291,7 @@
             dot.setAttribute("aria-label", `View model ${idx + 1}`);
             dot.addEventListener("click", () => {
                 modelsStarted = true;
-                isManipulating = false;
                 showModel(idx);
-                updateAutoRotate();
             });
             dotsContainer.appendChild(dot);
         });
@@ -1322,7 +1304,6 @@
             if (viewer.getAttribute("src") !== targetSrc) {
                 viewer.setAttribute("src", targetSrc);
             } else {
-                updateAutoRotate();
                 restartTimer();
             }
 
@@ -1332,17 +1313,16 @@
 
         function restartTimer() {
             clearTimeout(timerId);
-            if (models.length <= 1 || isHolding || isManipulating || !isViewerVisible) return;
+            if (models.length <= 1 || isHolding) return;
 
             timerId = setTimeout(() => {
-                if (!isHolding && !isManipulating && isViewerVisible) {
+                if (!isHolding) {
                     showModel(currentIndex + 1);
                 }
             }, tempsCanvi);
         }
 
         viewer.addEventListener("load", () => {
-            updateAutoRotate();
             restartTimer();
 
             if (!preloadedRest && models.length > 1) {
@@ -1359,47 +1339,22 @@
 
         prevBtn.addEventListener("click", () => {
             modelsStarted = true;
-            isManipulating = false;
             showModel(currentIndex - 1);
-            updateAutoRotate();
         });
 
         nextBtn.addEventListener("click", () => {
             modelsStarted = true;
-            isManipulating = false;
             showModel(currentIndex + 1);
-            updateAutoRotate();
         });
 
-        // Atura el gir i el canvi quan l'usuari manipula el model, i els reprèn quan surt el cursor
-        viewer.addEventListener("pointerenter", () => {
-            isPointerInside = true;
-        });
-
-        viewer.addEventListener("pointerdown", (e) => {
-            if (e.pointerType !== "touch") isPointerInside = true;
+        viewer.addEventListener("pointerdown", () => {
             isHolding = true;
-            stopWhileManipulating();
+            clearTimeout(timerId);
         });
 
-        viewer.addEventListener("wheel", () => {
-            isPointerInside = true;
-            stopWhileManipulating();
-        }, { passive: true });
-
-        viewer.addEventListener("camera-change", (event) => {
-            if (event.detail && event.detail.source === "user-interaction") {
-                stopWhileManipulating();
-            }
-        });
-
-        const releaseHold = (e) => {
-            if (!isHolding) return;
-            isHolding = false;
-
-            if ((e && e.pointerType === "touch") || !isPointerInside) {
-                isManipulating = false;
-                updateAutoRotate();
+        const releaseHold = () => {
+            if (isHolding) {
+                isHolding = false;
                 restartTimer();
             }
         };
@@ -1407,11 +1362,8 @@
         window.addEventListener("pointerup", releaseHold);
         window.addEventListener("pointercancel", releaseHold);
 
-        viewer.addEventListener("pointerleave", () => {
-            isPointerInside = false;
-            if (!isHolding && isManipulating) {
-                isManipulating = false;
-                updateAutoRotate();
+        viewer.addEventListener("camera-change", (event) => {
+            if (event.detail && event.detail.source === "user-interaction") {
                 restartTimer();
             }
         });
@@ -1422,39 +1374,12 @@
             showModel(0);
         }
 
-        // Arrenca el gir i el comptador just quan el visor apareix en fer scroll
-        if ("IntersectionObserver" in window) {
-            const viewerObserver = new IntersectionObserver(
-                (entries) => {
-                    entries.forEach((entry) => {
-                        isViewerVisible = entry.isIntersecting;
-                        if (isViewerVisible) {
-                            startModels();
-                            updateAutoRotate();
-                            restartTimer();
-                        } else {
-                            isManipulating = false;
-                            isPointerInside = false;
-                            clearTimeout(timerId);
-                            updateAutoRotate();
-                        }
-                    });
-                },
-                { threshold: 0.05 }
-            );
-            viewerObserver.observe(viewer);
-        } else {
-            isViewerVisible = true;
-            startModels();
-            updateAutoRotate();
-        }
-
-        // Precarrega el primer model en segon pla perquè ja estigui llest quan baixis
         if (!bgVideo || bgVideo.readyState >= 3) {
             startModels();
         } else {
             bgVideo.addEventListener("canplay", startModels, { once: true });
             bgVideo.addEventListener("error", startModels, { once: true });
+            window.addEventListener("scroll", startModels, { once: true, passive: true });
             setTimeout(startModels, 1000);
         }
     </script>
