@@ -708,7 +708,7 @@
             position: relative;
             z-index: 1;
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 1.5rem;
         }
 
@@ -834,6 +834,10 @@
 
             .cat-card {
                 height: 380px;
+            }
+            .cat-card:last-child{
+                grid-column: 1 / -1;
+                height: 280px;
             }
         }
 
@@ -1016,13 +1020,6 @@
                     <!-- <img src="img/portada_2d.jpg" alt="2D Art" /> -->
                     <div class="cat-content">
                         <h2>2D</h2>
-                    </div>
-                </a>
-
-                <a class="cat-card cat-ui reveal" style="--reveal-delay: 180ms;" href="ui.html">
-                    <!-- <img src="img/portada_ui.jpg" alt="UI Design" /> -->
-                    <div class="cat-content">
-                        <h2>UI</h2>
                     </div>
                 </a>
 
