@@ -1,941 +1,38 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Arnau Balasch - Portfolio</title>
-
-    <!-- Precàrrega prioritària del vídeo de capçalera -->
+    <title>Arnau Balasch — Portfolio</title>
     <link rel="preload" as="video" href="img/reel.mp4" type="video/mp4" />
-
-    <!-- Tipografies amb caràcter: Outfit (titulars) + Inter (text) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-
-    <!-- Icona de la pestanya (AB en to caramel) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%23c48a54'%3EAB%3C/text%3E%3C/svg%3E" />
-
-    <!-- Llibreria oficial de Google per al visor 3D interactiu -->
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-
-    <style>
-        :root {
-            --bg: #0e1014;
-            --surface: #161920;
-            --border: #262b36;
-            --text: #f3f5f8;
-            --muted: #98a1b0;
-            --accent: #c48a54;
-            --accent-hover: #d9a46f;
-            --accent-soft: rgba(196, 138, 84, 0.16);
-            --accent-glow: rgba(196, 138, 84, 0.42);
-            --font-display: "Outfit", system-ui, -apple-system, sans-serif;
-            --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.5;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        h1, h2, h3 {
-            font-family: var(--font-display);
-        }
-
-        /* CAPA DE PARTÍCULES DE POLS DAURADA EN SEGON PLA */
-        #dustCanvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        /* TEXTURA DE GRA MOLT FI I SUBTIL (MOSAIC NÍTID SENSE ESTIRAR-SE) */
-        .grain-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 4;
-            pointer-events: none;
-            opacity: 0.012;
-            background-size: 150px 150px;
-            background-repeat: repeat;
-            background-image: url("data:image/svg+xml,%3Csvg width='150' height='150' viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E");
-        }
-
-        /* BARRA SUPERIOR OCULTA SOBRE EL VÍDEO I VISIBLE EN FER SCROLL */
-        .top-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 50;
-            background: linear-gradient(to bottom, rgba(14, 16, 20, 0.88) 0%, rgba(14, 16, 20, 0) 100%);
-            opacity: 0;
-            transform: translateY(-10px);
-            pointer-events: none;
-            transition: transform 0.25s ease;
-        }
-
-            .top-bar.is-interactive .nav-pages,
-            .top-bar.is-interactive .lang-dropdown {
-                pointer-events: auto;
-            }
-
-        .top-bar-inner {
-            max-width: 1560px;
-            margin: 0 auto;
-            padding: 1.35rem 3rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .nav-pages {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-        }
-
-            .nav-pages a {
-                position: relative;
-                color: rgba(243, 245, 248, 0.72);
-                text-decoration: none;
-                font-size: 0.98rem;
-                font-weight: 600;
-                letter-spacing: 0.02em;
-                text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
-                transition: color 0.2s ease;
-                padding-bottom: 0.25rem;
-            }
-
-                .nav-pages a:hover,
-                .nav-pages a.active {
-                    color: var(--text);
-                }
-
-                    .nav-pages a.active::after {
-                        content: "";
-                        position: absolute;
-                        left: 0;
-                        bottom: 0;
-                        width: 100%;
-                        height: 2px;
-                        border-radius: 2px;
-                        background: var(--accent);
-                    }
-
-        /* SELECTOR D'IDIOMES DESPLEGABLE */
-        .lang-dropdown {
-            position: relative;
-        }
-
-        .lang-trigger {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            background: rgba(22, 25, 32, 0.7);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text);
-            font-family: inherit;
-            font-size: 0.86rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            padding: 0.42rem 0.75rem;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-        }
-
-            .lang-trigger:hover,
-            .lang-dropdown.open .lang-trigger {
-                border-color: var(--accent);
-                color: var(--accent);
-            }
-
-            .lang-trigger svg {
-                transition: transform 0.2s ease;
-            }
-
-        .lang-dropdown.open .lang-trigger svg {
-            transform: rotate(180deg);
-        }
-
-        .lang-menu {
-            position: absolute;
-            top: calc(100% + 6px);
-            right: 0;
-            min-width: 100%;
-            background: rgba(22, 25, 32, 0.96);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 0.3rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.15rem;
-            opacity: 0;
-            transform: translateY(-6px);
-            pointer-events: none;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-            transition: opacity 0.2s ease, transform 0.2s ease;
-        }
-
-        .lang-dropdown.open .lang-menu {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto;
-        }
-
-        .lang-option {
-            background: transparent;
-            border: none;
-            color: var(--muted);
-            font-family: inherit;
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            padding: 0.42rem 0.75rem;
-            border-radius: 6px;
-            cursor: pointer;
-            text-align: left;
-            transition: background 0.18s ease, color 0.18s ease;
-        }
-
-            .lang-option:hover {
-                background: var(--accent-soft);
-                color: var(--accent);
-            }
-
-            .lang-option.hidden {
-                display: none;
-            }
-
-        /* 1. SECCIÓ SUPERIOR: VÍDEO AMB PRESENTACIÓ CENTRAL */
-        .hero-video {
-            position: relative;
-            width: 100%;
-            height: 92vh;
-            min-height: 560px;
-            max-height: 920px;
-            overflow: hidden;
-            background-color: var(--bg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1;
-        }
-
-            .hero-video video {
-                position: absolute;
-                inset: 0;
-                width: 100%;
-                height: 100%;
-                display: block;
-                object-fit: cover;
-                z-index: 1;
-            }
-
-            .hero-video::after {
-                content: "";
-                position: absolute;
-                inset: 0 0 -2px 0;
-                background: radial-gradient(circle at center, rgba(14, 16, 20, 0.32) 0%, rgba(14, 16, 20, 0.65) 100%), linear-gradient( to bottom, rgba(14, 16, 20, 0.2) 0%, rgba(14, 16, 20, 0.12) 55%, rgba(14, 16, 20, 0.78) 85%, var(--bg) 97%, var(--bg) 100% );
-                z-index: 2;
-                pointer-events: none;
-            }
-
-        .hero-overlay {
-            position: relative;
-            z-index: 3;
-            text-align: center;
-            padding: 0 1.5rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            max-width: 900px;
-        }
-
-        .hero-name {
-            font-size: clamp(3rem, 6.5vw, 5.5rem);
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            line-height: 1.04;
-            color: var(--text);
-            text-shadow: 0 6px 28px rgba(0, 0, 0, 0.75);
-            margin-bottom: 0.65rem;
-        }
-
-            .hero-name span {
-                color: var(--accent);
-                text-shadow: 0 0 32px rgba(196, 138, 84, 0.38), 0 6px 24px rgba(0, 0, 0, 0.75);
-            }
-
-        .hero-role {
-            font-size: clamp(1.05rem, 1.8vw, 1.42rem);
-            font-weight: 600;
-            letter-spacing: 0.03em;
-            color: var(--accent-hover);
-            text-shadow: 0 3px 16px rgba(0, 0, 0, 0.8);
-            margin-bottom: 2.1rem;
-        }
-
-        .hero-cta {
-            display: inline-block;
-            background: var(--accent);
-            color: #0e1014;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.04rem;
-            letter-spacing: 0.01em;
-            padding: 0.85rem 2.25rem;
-            border-radius: 10px;
-            box-shadow: 0 8px 26px rgba(196, 138, 84, 0.32);
-            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-            margin-bottom: 1.5rem;
-        }
-
-            .hero-cta:hover {
-                background: var(--accent-hover);
-                transform: translateY(-2px);
-                box-shadow: 0 12px 32px rgba(196, 138, 84, 0.48);
-            }
-
-        .hero-socials {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1rem;
-        }
-
-        .social-circle {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            border: 1.5px solid var(--accent);
-            background: rgba(14, 16, 20, 0.55);
-            backdrop-filter: blur(6px);
-            color: var(--accent);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.86rem;
-            font-weight: 800;
-            letter-spacing: 0.03em;
-            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-            .social-circle:hover {
-                background: var(--accent);
-                color: #0e1014;
-                transform: translateY(-3px);
-                box-shadow: 0 0 22px var(--accent-glow);
-            }
-
-        .scroll-down {
-            position: absolute;
-            bottom: 26px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 4;
-            color: var(--accent);
-            width: 42px;
-            height: 42px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            opacity: 0.85;
-            animation: bounce-down 2.2s ease-in-out infinite;
-            transition: opacity 0.2s ease, color 0.2s ease;
-        }
-
-            .scroll-down:hover {
-                opacity: 1;
-                color: var(--accent-hover);
-            }
-
-        @keyframes bounce-down {
-            0%, 100% {
-                transform: translate(-50%, 0);
-            }
-
-            50% {
-                transform: translate(-50%, 7px);
-            }
-        }
-
-        /* CONTENIDOR AMPLE */
-        .container {
-            max-width: 1560px;
-            margin: 0 auto;
-            padding: 0 3rem;
-            position: relative;
-            z-index: 3;
-        }
-
-        /* MOVIMENT SUAU EN BAIXAR (SCROLL REVEAL) */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-            transition-delay: var(--reveal-delay, 0ms);
-        }
-
-            .reveal.is-visible {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-        /* 2. SECCIÓ CENTRAL SIMPLIFICADA: PERFIL + VISOR 3D AMB IL·LUMINACIÓ D'ESTUDI */
-        .intro-section {
-            position: relative;
-            display: grid;
-            grid-template-columns: 1.08fr 0.92fr;
-            gap: 3rem;
-            align-items: center;
-            padding: 4.5rem 0 5rem;
-        }
-
-        .profile-box {
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            gap: 2.8rem;
-        }
-
-        /* CERCLE CLICABLE DE LA FOTO AMB BRILLANTOR CÀLIDA */
-        .avatar-link {
-            position: relative;
-            display: block;
-            width: clamp(240px, 21vw, 330px);
-            height: clamp(240px, 21vw, 330px);
-            border-radius: 50%;
-            overflow: hidden;
-            flex-shrink: 0;
-            border: 2px solid rgba(196, 138, 84, 0.35);
-            background: var(--surface);
-            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), 0 0 38px rgba(196, 138, 84, 0.08);
-            cursor: pointer;
-            text-decoration: none;
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-            .avatar-link .avatar {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                object-position: center;
-                display: block;
-                transition: transform 0.35s ease, filter 0.3s ease;
-            }
-
-        .avatar-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(14, 16, 20, 0.52);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.25s ease;
-        }
-
-            .avatar-overlay span {
-                color: var(--text);
-                font-size: 0.95rem;
-                font-weight: 700;
-                letter-spacing: 0.08em;
-                text-transform: uppercase;
-                padding: 0.55rem 1.25rem;
-                border-radius: 999px;
-                background: rgba(14, 16, 20, 0.82);
-                border: 1px solid var(--accent);
-                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-            }
-
-        .avatar-link:hover,
-        .avatar-link:focus-visible {
-            border-color: var(--accent);
-            box-shadow: 0 0 38px var(--accent-glow);
-            transform: scale(1.03);
-            outline: none;
-        }
-
-            .avatar-link:hover .avatar,
-            .avatar-link:focus-visible .avatar {
-                transform: scale(1.07);
-                filter: brightness(0.75);
-            }
-
-            .avatar-link:hover .avatar-overlay,
-            .avatar-link:focus-visible .avatar-overlay {
-                opacity: 1;
-            }
-
-        .avatar-link:active {
-            transform: scale(0.96);
-            border-color: var(--accent-hover);
-            box-shadow: 0 0 44px rgba(196, 138, 84, 0.72);
-        }
-
-        .profile-eyebrow {
-            display: inline-block;
-            font-size: 0.82rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.7rem;
-        }
-
-        .profile-info h2 {
-            font-size: clamp(2.1rem, 2.9vw, 3.1rem);
-            font-weight: 800;
-            letter-spacing: -0.025em;
-            line-height: 1.12;
-            margin-bottom: 1rem;
-            max-width: 470px;
-        }
-
-        .profile-info p {
-            color: var(--muted);
-            font-size: clamp(1.05rem, 1.2vw, 1.2rem);
-            line-height: 1.65;
-            margin-bottom: 1.85rem;
-            max-width: 460px;
-        }
-
-        .btn-about {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.65rem;
-            padding: 0.85rem 1.7rem;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1rem;
-            background: rgba(22, 25, 32, 0.85);
-            color: var(--text);
-            border: 1px solid rgba(196, 138, 84, 0.45);
-            transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-        }
-
-            .btn-about svg {
-                transition: transform 0.2s ease;
-            }
-
-            .btn-about:hover {
-                border-color: var(--accent);
-                background: var(--accent-soft);
-                color: var(--accent-hover);
-                transform: translateY(-2px);
-                box-shadow: 0 10px 26px rgba(196, 138, 84, 0.16);
-            }
-
-                .btn-about:hover svg {
-                    transform: translateX(4px);
-                }
-
-        /* VISOR 3D GRAN AMB IL·LUMINACIÓ D'ESTUDI (FOCUS RADIAL + BASE) */
-        .viewer-wrapper {
-            position: relative;
-            width: 100%;
-            height: clamp(470px, 41vw, 610px);
-            background: transparent;
-        }
-
-            /* Focus radial càlid darrere el model */
-            .viewer-wrapper::before {
-                content: "";
-                position: absolute;
-                top: 46%;
-                left: 50%;
-                width: 88%;
-                height: 82%;
-                transform: translate(-50%, -50%);
-                background: radial-gradient( circle at center, rgba(196, 138, 84, 0.2) 0%, rgba(196, 138, 84, 0.08) 38%, rgba(196, 138, 84, 0.015) 62%, transparent 76% );
-                filter: blur(18px);
-                z-index: 0;
-                pointer-events: none;
-            }
-
-            /* Ombra / base subtil d'escenari sota el prop */
-            .viewer-wrapper::after {
-                content: "";
-                position: absolute;
-                bottom: 62px;
-                left: 50%;
-                width: 58%;
-                height: 44px;
-                transform: translateX(-50%);
-                background: radial-gradient( ellipse at center, rgba(196, 138, 84, 0.18) 0%, rgba(196, 138, 84, 0.05) 45%, transparent 75% );
-                filter: blur(6px);
-                z-index: 0;
-                pointer-events: none;
-            }
-
-        model-viewer {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            height: 100%;
-            background-color: transparent;
-            --poster-color: transparent;
-            --progress-bar-color: transparent;
-            --progress-bar-height: 0px;
-            --progress-mask: transparent;
-        }
-
-        .viewer-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 20;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 1px solid #383f4f;
-            background: rgba(22, 25, 32, 0.88);
-            backdrop-filter: blur(6px);
-            color: var(--text);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: border-color 0.2s, color 0.2s, transform 0.2s, background 0.2s;
-        }
-
-            .viewer-arrow:hover {
-                border-color: var(--accent);
-                color: var(--accent);
-                background: #1c202a;
-                transform: translateY(-50%) scale(1.08);
-            }
-
-            .viewer-arrow.prev {
-                left: 6px;
-            }
-
-            .viewer-arrow.next {
-                right: 6px;
-            }
-
-        .viewer-footer {
-            position: absolute;
-            bottom: 6px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 20;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.45rem;
-            pointer-events: none;
-            white-space: nowrap;
-        }
-
-        .viewer-dots {
-            display: flex;
-            gap: 8px;
-            pointer-events: auto;
-        }
-
-        .viewer-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #383f4f;
-            border: none;
-            cursor: pointer;
-            padding: 0;
-            transition: background 0.2s, transform 0.2s;
-        }
-
-            .viewer-dot.active {
-                background: var(--accent);
-                transform: scale(1.25);
-            }
-
-        .viewer-hint {
-            font-size: 0.76rem;
-            color: var(--muted);
-            opacity: 0.65;
-        }
-
-        /* 3. SECCIÓ INFERIOR: 3 CATEGORIES AMB 3D AL CENTRE I HOVER DE GALERIA */
-        .categories-section {
-            position: relative;
-            padding: 1.5rem 0 5.5rem;
-            scroll-margin-top: 85px;
-        }
-
-            /* Resplendor subtil darrere dels 3 pòsters */
-            .categories-section::before {
-                content: "";
-                position: absolute;
-                top: 48%;
-                left: 50%;
-                width: min(1200px, 95vw);
-                height: 520px;
-                transform: translate(-50%, -50%);
-                background: radial-gradient( ellipse at center, rgba(196, 138, 84, 0.11) 0%, rgba(196, 138, 84, 0.03) 48%, transparent 75% );
-                filter: blur(28px);
-                z-index: 0;
-                pointer-events: none;
-            }
-
-        .categories-grid {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            align-items: center;
-        }
-
-        .cat-card {
-            position: relative;
-            height: 580px;
-            border-radius: 16px;
-            overflow: hidden;
-            text-decoration: none;
-            color: var(--text);
-            background-color: var(--surface);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 2rem 1.6rem;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
-        }
-
-        .cat-3d {
-            height: 640px;
-            background: linear-gradient(170deg, #2d241c 0%, #12151c 100%);
-            border-color: rgba(196, 138, 84, 0.38);
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5), 0 0 28px rgba(196, 138, 84, 0.12);
-        }
-
-        .cat-2d {
-            background: linear-gradient(170deg, #282026 0%, #12151c 100%);
-        }
-
-        .cat-dg {
-            background: linear-gradient(170deg, #35261a 0%, #12151c 100%);
-        }
-
-        .cat-card img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.9;
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-            z-index: 0;
-        }
-
-        /* Vel fosc uniforme per assegurar llegibilitat del text centrat */
-        .cat-card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at center, rgba(10, 12, 16, 0.42) 0%, rgba(10, 12, 16, 0.62) 100%);
-            opacity: 1;
-            transition: opacity 0.35s ease;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .cat-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-            .cat-content h2 {
-                font-size: clamp(3.2rem, 4.5vw, 4.8rem);
-                font-weight: 800;
-                letter-spacing: -0.025em;
-                line-height: 1.02;
-                text-shadow: 0 6px 26px rgba(0, 0, 0, 0.78);
-            }
-
-        /* Manté Graphic Design / Disseny Gràfic / Diseño Gráfico en 2 línies centrades */
-        .cat-dg .cat-content h2 {
-            font-size: clamp(2.1rem, 3vw, 3.3rem);
-            line-height: 1.06;
-            width: min-content;
-            margin: 0 auto;
-        }
-
-        /* Només en dispositius amb ratolí: amaga el text i il·lumina la portada */
-        @media (hover: hover) {
-            .cat-card.is-visible:hover {
-                transform: translateY(-9px);
-                border-color: var(--accent);
-                box-shadow: 0 20px 42px rgba(0, 0, 0, 0.58), 0 0 28px rgba(196, 138, 84, 0.22);
-            }
-
-            .cat-card:hover img {
-                transform: scale(1.06);
-                opacity: 1;
-            }
-
-            .cat-card:hover::after {
-                opacity: 0;
-            }
-
-            .cat-card:hover .cat-content {
-                opacity: 0;
-                transform: scale(1.06);
-            }
-        }
-
-        footer {
-            position: relative;
-            z-index: 3;
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.85rem;
-            padding: 2rem 1rem;
-            border-top: 1px solid var(--border);
-        }
-
-        /* RESPECTA LA PREFERÈNCIA DE MOVIMENT REDUÏT DEL SISTEMA */
-        @media (prefers-reduced-motion: reduce) {
-            .reveal {
-                opacity: 1;
-                transform: none;
-                transition: none;
-            }
-
-            .scroll-down {
-                animation: none;
-            }
-        }
-
-        /* ADAPTACIÓ A PANTALLES MITJANES, TAULETA I MÒBIL */
-        @media (max-width: 1180px) {
-            .top-bar-inner,
-            .container {
-                padding-left: 1.75rem;
-                padding-right: 1.75rem;
-            }
-
-            .intro-section {
-                grid-template-columns: 1fr;
-                gap: 2.5rem;
-                padding: 3.5rem 0 4rem;
-            }
-
-            .profile-box {
-                justify-content: center;
-            }
-
-            .categories-grid {
-                grid-template-columns: repeat(2, 1fr);
-                align-items: stretch;
-            }
-
-            .cat-card {
-                height: 320px;
-            }
-
-            .cat-3d {
-                grid-column: 1 / -1;
-                order: -1;
-                height: 380px;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .top-bar-inner,
-            .container {
-                padding-left: 1.25rem;
-                padding-right: 1.25rem;
-            }
-
-            .nav-pages {
-                gap: 1.2rem;
-            }
-
-            .hero-video {
-                height: 85vh;
-                min-height: 500px;
-            }
-
-            .profile-box {
-                flex-direction: column;
-                text-align: center;
-                gap: 1.6rem;
-            }
-
-            .avatar-link {
-                width: 210px;
-                height: 210px;
-            }
-
-            .btn-about {
-                justify-content: center;
-            }
-
-            .viewer-wrapper {
-                height: 410px;
-            }
-
-            .categories-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .cat-card,
-            .cat-3d {
-                height: 290px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-
-    <!-- PARTÍCULES DE POLS DAURADA I GRA FI -->
     <canvas id="dustCanvas" aria-hidden="true"></canvas>
     <div class="grain-overlay" aria-hidden="true"></div>
 
-    <!-- BARRA SUPERIOR QUE APAREIX EN FER SCROLL -->
-    <header class="top-bar" id="topBar">
-        <div class="top-bar-inner">
-            <nav class="nav-pages" aria-label="Main navigation">
+    <!-- FLOATING PILL NAVIGATION -->
+    <header class="pill-header" id="pillHeader">
+        <nav class="pill-nav" aria-label="Main navigation">
+            <a href="index.html" class="nav-brand" title="Arnau Balasch">AB</a>
+            <div class="nav-links">
                 <a href="index.html" class="active" data-i18n="nav_home">Home</a>
-                <a href="about.html" data-i18n="nav_about">About Me</a>
-            </nav>
-
+                <a href="3d.html" data-i18n="nav_3d">3D</a>
+                <a href="2d.html" data-i18n="nav_2d">2D</a>
+                <a href="dg.html" data-i18n="nav_dg">Graphic Design</a>
+                <a href="about.html" data-i18n="nav_about">About</a>
+                <a href="#contact" data-i18n="nav_contact">Contact</a>
+            </div>
+            <span class="nav-divider" aria-hidden="true"></span>
             <div class="lang-dropdown" id="langDropdown">
                 <button type="button" class="lang-trigger" id="langTrigger" aria-expanded="false" aria-haspopup="listbox">
                     <span id="langCurrent">EN</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
                 </button>
@@ -945,10 +42,26 @@
                     <button type="button" class="lang-option" data-lang="es">ES</button>
                 </div>
             </div>
-        </div>
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="4" y1="7" x2="20" y2="7"></line>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="17" x2="20" y2="17"></line>
+                </svg>
+            </button>
+        </nav>
     </header>
 
-    <!-- 1. VÍDEO DE CAPÇALERA AMB PRESENTACIÓ CENTRAL -->
+    <div class="mobile-drawer" id="mobileDrawer">
+        <a href="index.html" class="active" data-i18n="nav_home">Home</a>
+        <a href="3d.html" data-i18n="nav_3d">3D</a>
+        <a href="2d.html" data-i18n="nav_2d">2D</a>
+        <a href="dg.html" data-i18n="nav_dg">Graphic Design</a>
+        <a href="about.html" data-i18n="nav_about">About</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </div>
+
+    <!-- 1. HERO VIDEO REEL -->
     <section class="hero-video" id="heroVideo">
         <video id="bgVideo" autoplay muted loop playsinline preload="auto" fetchpriority="high">
             <source src="img/reel.mp4" type="video/mp4" />
@@ -956,544 +69,232 @@
 
         <div class="hero-overlay">
             <h1 class="hero-name">Arnau <span>Balasch</span></h1>
-            <p class="hero-role" data-i18n="hero_role">3D Environment and Prop Artist</p>
 
-            <!-- Baixa suaument fins a la secció de 2D, 3D i Graphic Design -->
-            <a href="#projects" class="hero-cta" id="viewProjectsBtn" data-i18n="hero_cta">View projects</a>
+            <div class="hero-actions">
+                <a href="#projects" class="btn-primary" data-i18n="hero_cta">View Projects</a>
 
-            <div class="hero-socials">
-                <a class="social-circle" href="https://www.linkedin.com/in/arnaubalasch/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                    </svg>
-                </a>
-
-                <a class="social-circle" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer" aria-label="ArtStation" title="ArtStation">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.142-1.289H9.419L21.598 22.54l1.92-3.325c.378-.637.482-.919.482-1.467zm-11.129-3.462L7.428 4.858l-5.444 9.428h10.887z" />
-                    </svg>
-                </a>
-
-                <a class="social-circle" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="CV (PDF)" title="CV (PDF)">
-                    CV
-                </a>
+                <div class="hero-socials">
+                    <a class="social-circle" href="https://www.linkedin.com/in/arnaubalasch/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                        </svg>
+                    </a>
+                    <a class="social-circle" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer" aria-label="ArtStation" title="ArtStation">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.142-1.289H9.419L21.598 22.54l1.92-3.325c.378-.637.482-.919.482-1.467zm-11.129-3.462L7.428 4.858l-5.444 9.428h10.887z" />
+                        </svg>
+                    </a>
+                    <a class="social-circle" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="CV (PDF)" title="CV (PDF)">
+                        CV
+                    </a>
+                </div>
             </div>
         </div>
 
-        <a href="#profile" class="scroll-down" aria-label="Scroll down">
+        <a href="#projects" class="scroll-down" aria-label="Scroll to projects">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
         </a>
     </section>
 
-    <main class="container">
-        <!-- 2. PERFIL SIMPLIFICAT + CARRUSEL 3D AMB IL·LUMINACIÓ D'ESTUDI -->
-        <section class="intro-section" id="profile">
-            <div class="profile-box reveal">
-                <a href="about.html" class="avatar-link" aria-label="Go to About Me page">
-                    <img class="avatar" src="img/foto.jpg" alt="Arnau Balasch" />
-                    <div class="avatar-overlay">
-                        <span data-i18n="nav_about">About Me</span>
+    <main>
+        <!-- 2. SELECTED 3D PROJECTS (DIRECT ACCESS) -->
+        <section class="projects-section" id="projects">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <span class="eyebrow" data-i18n="sec_selected_eyebrow">Selected Work</span>
+                        <h2 class="section-title" data-i18n="sec_selected_title">Featured 3D Projects</h2>
+                        <p class="section-subtitle" data-i18n="sec_selected_sub">Game-ready environments, stylized props, and character work crafted for real-time engines.</p>
                     </div>
-                </a>
 
-                <div class="profile-info">
-                    <span class="profile-eyebrow" data-i18n="nav_about">About Me</span>
-                    <h2 data-i18n="profile_headline">Crafting stylized 3D worlds &amp; props.</h2>
-                    <p data-i18n="bio">Video Game Design &amp; Development student at CITM (UPC). Focused on game-ready environments, stylized texturing, UI, and graphic design.</p>
-                    <a class="btn-about" href="about.html">
-                        <span data-i18n="btn_about">More about me</span>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                            <polyline points="12 5 19 12 12 19"></polyline>
-                        </svg>
-                    </a>
+                    <div class="filter-bar" data-filter-bar="home3dGrid" role="tablist" aria-label="Filter 3D projects">
+                        <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter_all">All</button>
+                        <button type="button" class="filter-btn" data-filter="environment" data-i18n="filter_env">Environments</button>
+                        <button type="button" class="filter-btn" data-filter="character" data-i18n="filter_char">Character</button>
+                    </div>
                 </div>
+
+                <!-- Populated dynamically from js/data.js -->
+                <div class="projects-grid" id="home3dGrid" data-projects-grid="3d"></div>
             </div>
+        </section>
 
-            <div class="viewer-wrapper reveal" style="--reveal-delay: 140ms;">
-                <button type="button" class="viewer-arrow prev" id="prevModel" aria-label="Previous model">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="15 18 9 12 15 6"></polyline>
-                    </svg>
-                </button>
+        <!-- 3. INTERACTIVE 3D PROP INSPECTOR (FULL-WIDTH STUDIO STAGE) -->
+        <section class="prop-stage-section" id="props">
+            <div class="container prop-stage-inner">
+                <div class="prop-stage-header reveal">
+                    <div>
+                        <span class="eyebrow" data-i18n="sec_props_eyebrow">Interactive Showcase</span>
+                        <h2 class="section-title" data-i18n="sec_props_title">3D Prop Inspector</h2>
+                        <p class="section-subtitle" data-i18n="sec_props_sub">Drag to inspect real-time models, silhouette, and stylized PBR materials up close.</p>
+                    </div>
+                    <span class="viewer-hint" data-i18n="viewer_hint">Drag to rotate · Scroll to zoom</span>
+                </div>
 
-                <model-viewer id="portfolioViewer"
-                              alt="3D Model Preview"
-                              auto-rotate-delay="0"
-                              rotation-per-second="12deg"
-                              camera-controls
-                              bounds="tight"
-                              loading="eager"
-                              touch-action="pan-y"
-                              shadow-intensity="1"
-                              interaction-prompt="none">
-                    <div slot="progress-bar"></div>
-                </model-viewer>
+                <div class="viewer-stage reveal">
+                    <div class="viewer-bg-word" id="viewerBgWord" aria-hidden="true">PROP 01</div>
 
-                <button type="button" class="viewer-arrow next" id="nextModel" aria-label="Next model">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="9 18 15 12 9 6"></polyline>
-                    </svg>
-                </button>
+                    <button type="button" class="viewer-arrow prev" id="prevModel" aria-label="Previous prop">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
 
-                <div class="viewer-footer">
-                    <div class="viewer-dots" id="viewerDots"></div>
-                    <div class="viewer-hint" data-i18n="viewer_hint">Drag to rotate · Scroll to zoom</div>
+                    <model-viewer id="portfolioViewer"
+                                  alt="Interactive 3D Prop"
+                                  auto-rotate-delay="0"
+                                  rotation-per-second="12deg"
+                                  camera-controls
+                                  bounds="tight"
+                                  loading="eager"
+                                  touch-action="pan-y"
+                                  shadow-intensity="1"
+                                  interaction-prompt="none">
+                        <div slot="progress-bar"></div>
+                    </model-viewer>
+
+                    <button type="button" class="viewer-arrow next" id="nextModel" aria-label="Next prop">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="viewer-hud reveal">
+                    <div class="viewer-prop-info">
+                        <span class="viewer-prop-name" id="viewerPropName">Stylized Prop 01</span>
+                        <span class="viewer-prop-meta" id="viewerPropMeta">Game-Ready Asset</span>
+                    </div>
+
+                    <div class="viewer-controls-right">
+                        <div class="viewer-dots" id="viewerDots"></div>
+                        <a class="btn-secondary" id="viewerPropLink" href="project.html?id=medieval-tavern" data-i18n="btn_view_project">View Project</a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. LES 3 CATEGORIES CLICABLES (3D AL CENTRE + HOVER QUE AMAGA EL TEXT) -->
-        <section class="categories-section" id="projects">
-            <div class="categories-grid">
-                <a class="cat-card cat-2d reveal" style="--reveal-delay: 110ms;" href="2d.html">
-                    <img src="img/portada_2d.jpg" alt="2D Art" />
-                    <div class="cat-content">
-                        <h2>2D</h2>
+        <!-- 4. OTHER DISCIPLINES (2D & GRAPHIC DESIGN) -->
+        <section class="disciplines-section" id="disciplines">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <span class="eyebrow" data-i18n="sec_disc_eyebrow">Beyond 3D</span>
+                        <h2 class="section-title" data-i18n="sec_disc_title">Other Disciplines</h2>
                     </div>
-                </a>
+                </div>
 
-                <a class="cat-card cat-3d reveal" style="--reveal-delay: 0ms;" href="3d.html">
-                    <img src="img/portada_3d.jpg" alt="3D Art" />
-                    <div class="cat-content">
-                        <h2>3D</h2>
-                    </div>
-                </a>
+                <div class="disciplines-grid">
+                    <a class="disc-card reveal" href="2d.html">
+                        <img src="img/portada_2d.jpg" alt="2D Art" loading="lazy" onerror="handlePortfolioImgError(this, '', 'img/portada_2d.jpg')" />
+                        <div class="disc-content">
+                            <h3 data-i18n="disc_2d_title">2D Art</h3>
+                            <p data-i18n="disc_2d_desc">Illustrations, game art assets, and visual exploration.</p>
+                        </div>
+                        <span class="disc-corner-cta"><span data-i18n="btn_explore">Explore</span> →</span>
+                    </a>
 
-                <a class="cat-card cat-dg reveal" style="--reveal-delay: 110ms;" href="dg.html">
-                    <img src="img/portada_dg.jpg" alt="Graphic Design" />
-                    <div class="cat-content">
-                        <h2 data-i18n="cat_dg_title">Graphic Design</h2>
+                    <a class="disc-card reveal" style="--reveal-delay: 100ms;" href="dg.html">
+                        <img src="img/portada_dg.jpg" alt="Graphic Design" loading="lazy" onerror="handlePortfolioImgError(this, '', 'img/portada_dg.jpg')" />
+                        <div class="disc-content">
+                            <h3 data-i18n="disc_dg_title">Graphic Design</h3>
+                            <p data-i18n="disc_dg_desc">Brandbooks, sports identity, posters, and clear visual communication.</p>
+                        </div>
+                        <span class="disc-corner-cta"><span data-i18n="btn_explore">Explore</span> →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. MEET THE ARTIST + CONTACT -->
+        <section class="artist-contact-section" id="about-preview">
+            <div class="container">
+                <div class="artist-grid reveal">
+                    <div>
+                        <span class="eyebrow" data-i18n="sec_artist_eyebrow">Meet the Artist</span>
+                        <h2 class="section-title" data-i18n="sec_artist_title">Arnau Balasch</h2>
+                        <p class="artist-bio" data-i18n="artist_bio"></p>
+
+                        <div class="tools-group">
+                            <span class="tools-label" data-i18n="tools_primary_label">Main Tools</span>
+                            <div class="tools-row" id="primaryTools"></div>
+                            <span class="tools-label" data-i18n="tools_secondary_label">Secondary Tools</span>
+                            <div class="tools-row" id="secondaryTools"></div>
+                        </div>
+
+                        <a class="btn-secondary" href="about.html"><span data-i18n="btn_more_about">More about me</span> →</a>
                     </div>
-                </a>
+
+                    <div class="artist-portrait-wrap">
+                        <a class="avatar-frame" href="about.html" aria-label="About Arnau Balasch">
+                            <img src="img/foto.jpg" alt="Arnau Balasch" loading="lazy" onerror="handlePortfolioImgError(this, '', 'img/foto.jpg')" />
+                        </a>
+                    </div>
+                </div>
+
+            <div class="contact-card reveal" id="contact">
+                <div>
+                    <span class="eyebrow" data-i18n="contact_eyebrow">Get in Touch</span>
+                    <h2 class="section-title" data-i18n="contact_title">Let's work together</h2>
+                    <p class="section-subtitle" data-i18n="contact_desc">Currently open to internship opportunities in 3D Environment/Prop Art and Graphic Design. Feel free to reach out directly by email or through the form.</p>
+
+                    <div class="contact-email-box">
+                        <a class="contact-email-link" href="mailto:arnaubalasch0506@gmail.com">arnaubalasch0506@gmail.com</a>
+                        <button type="button" class="btn-copy" data-copy-email data-i18n="btn_copy">Copy</button>
+                    </div>
+
+                    <div class="contact-pills">
+                        <a class="btn-secondary" href="https://www.linkedin.com/in/arnaubalasch/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                        <a class="btn-secondary" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer">ArtStation ↗</a>
+                        <a class="btn-secondary" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV (PDF) ↗</a>
+                    </div>
+                </div>
+
+                <form class="contact-form">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="cName" data-i18n="form_name">Name</label>
+                            <input id="cName" name="name" type="text" required data-i18n-placeholder="form_name_ph" placeholder="Your name" />
+                        </div>
+                        <div class="form-field">
+                            <label for="cEmail" data-i18n="form_email">Email</label>
+                            <input id="cEmail" name="email" type="email" required data-i18n-placeholder="form_email_ph" placeholder="you@studio.com" />
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="cMsg" data-i18n="form_msg">Message</label>
+                        <textarea id="cMsg" name="message" required data-i18n-placeholder="form_msg_ph" placeholder="Tell me about your team, project, or internship opportunity..."></textarea>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+                        <button type="submit" class="btn-primary" data-i18n="form_submit">Send Message</button>
+                        <span class="form-note" data-i18n="form_note">Opens your default email client pre-filled with your message.</span>
+                    </div>
+                </form>
+            </div>
             </div>
         </section>
     </main>
 
-    <footer>
-        © 2026 Arnau Balasch
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-wordmark" aria-hidden="true">ARNAU BALASCH</div>
+            <div class="footer-bottom">
+                <span>© 2026 Arnau Balasch</span>
+                <div class="footer-links">
+                    <a href="index.html" data-i18n="nav_home">Home</a>
+                    <a href="3d.html" data-i18n="nav_3d">3D</a>
+                    <a href="2d.html" data-i18n="nav_2d">2D</a>
+                    <a href="dg.html" data-i18n="nav_dg">Graphic Design</a>
+                    <a href="about.html" data-i18n="nav_about">About</a>
+                    <a href="mailto:arnaubalasch0506@gmail.com">arnaubalasch0506@gmail.com</a>
+                </div>
+            </div>
+        </div>
     </footer>
 
-    <!-- LÒGICA: PARTÍCULES, SCROLL REVEAL, BARRA SUPERIOR, IDIOMES I CARRUSEL 3D -->
-    <script>
-        // --- 1. PARTÍCULES DE POLS DAURADA EN MOVIMENT SUAU ---
-        (function initDustParticles() {
-            const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            const canvas = document.getElementById("dustCanvas");
-            if (!canvas || prefersReduced) return;
-
-            const ctx = canvas.getContext("2d");
-            let width = 0;
-            let height = 0;
-            let particles = [];
-            let rafId = null;
-
-            function resize() {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            }
-
-            function createParticles() {
-                const count = width < 768 ? 24 : 46;
-                particles = Array.from({ length: count }, () => ({
-                    x: Math.random() * width,
-                    y: Math.random() * height,
-                    r: Math.random() * 1.9 + 0.6,
-                    vx: (Math.random() - 0.5) * 0.22,
-                    vy: -(Math.random() * 0.28 + 0.08),
-                    alpha: Math.random() * 0.35 + 0.08,
-                    phase: Math.random() * Math.PI * 2,
-                    speed: Math.random() * 0.014 + 0.005,
-                    warm: Math.random() > 0.3
-                }));
-            }
-
-            function draw() {
-                ctx.clearRect(0, 0, width, height);
-
-                for (const p of particles) {
-                    p.x += p.vx + Math.sin(p.phase) * 0.08;
-                    p.y += p.vy;
-                    p.phase += p.speed;
-
-                    if (p.y < -10) {
-                        p.y = height + 10;
-                        p.x = Math.random() * width;
-                    }
-                    if (p.x < -10) p.x = width + 10;
-                    if (p.x > width + 10) p.x = -10;
-
-                    const currentAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = p.warm
-                        ? `rgba(217, 164, 111, ${currentAlpha.toFixed(3)})`
-                        : `rgba(243, 232, 218, ${(currentAlpha * 0.7).toFixed(3)})`;
-                    ctx.fill();
-                }
-
-                rafId = requestAnimationFrame(draw);
-            }
-
-            resize();
-            createParticles();
-            draw();
-
-            window.addEventListener("resize", () => {
-                resize();
-                createParticles();
-            });
-
-            document.addEventListener("visibilitychange", () => {
-                if (document.hidden && rafId) {
-                    cancelAnimationFrame(rafId);
-                    rafId = null;
-                } else if (!document.hidden && !rafId) {
-                    draw();
-                }
-            });
-        })();
-
-        // --- 2. MOVIMENT SUAU EN BAIXAR (SCROLL REVEAL) ---
-        const revealEls = document.querySelectorAll(".reveal");
-        if ("IntersectionObserver" in window) {
-            const revealObserver = new IntersectionObserver(
-                (entries, observer) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add("is-visible");
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                },
-                { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-            );
-            revealEls.forEach((el) => revealObserver.observe(el));
-        } else {
-            revealEls.forEach((el) => el.classList.add("is-visible"));
-        }
-
-        // --- 3. APARICIÓ PROGRESSIVA DE LA BARRA SUPERIOR EN BAIXAR ---
-        const topBar = document.getElementById("topBar");
-        const heroVideo = document.getElementById("heroVideo");
-        const bgVideo = document.getElementById("bgVideo");
-        const langDropdown = document.getElementById("langDropdown");
-        const langTrigger = document.getElementById("langTrigger");
-
-        function updateTopBarOnScroll() {
-            const heroHeight = heroVideo ? heroVideo.offsetHeight : 600;
-            const startFade = heroHeight * 0.35;
-            const endFade = heroHeight * 0.78;
-            const scrollY = window.scrollY;
-
-            const progress = Math.min(Math.max((scrollY - startFade) / (endFade - startFade), 0), 1);
-            topBar.style.opacity = progress.toFixed(3);
-            topBar.style.transform = `translateY(${((1 - progress) * -10).toFixed(1)}px)`;
-
-            if (progress > 0.15) {
-                topBar.classList.add("is-interactive");
-            } else {
-                topBar.classList.remove("is-interactive");
-                langDropdown.classList.remove("open");
-                langTrigger.setAttribute("aria-expanded", "false");
-            }
-        }
-
-        window.addEventListener("scroll", updateTopBarOnScroll, { passive: true });
-        window.addEventListener("resize", updateTopBarOnScroll);
-        updateTopBarOnScroll();
-
-        if (bgVideo) {
-            bgVideo.play().catch(() => { });
-        }
-
-        // --- 4. TRADUCCIONS I DESPLEGABLE D'IDIOMES (EN / CA / ES) ---
-        const translations = {
-            en: {
-                nav_home: "Home",
-                nav_about: "About Me",
-                hero_role: "3D Environment and Prop Artist",
-                hero_cta: "View projects",
-                profile_headline: "Crafting stylized 3D worlds & props.",
-                bio: "Video Game Design & Development student at CITM (UPC). Focused on game-ready environments, stylized texturing, UI, and graphic design.",
-                btn_about: "More about me",
-                viewer_hint: "Drag to rotate · Scroll to zoom",
-                cat_dg_title: "Graphic Design"
-            },
-            ca: {
-                nav_home: "Inici",
-                nav_about: "Sobre mi",
-                hero_role: "Artista d'Entorns i Props 3D",
-                hero_cta: "Veure projectes",
-                profile_headline: "Creant mons i props 3D estilitzats.",
-                bio: "Estudiant de Disseny i Desenvolupament de Videojocs al CITM (UPC). Enfocat en entorns preparats per a motor, texturitzat estilitzat, UI i disseny gràfic.",
-                btn_about: "Més sobre mi",
-                viewer_hint: "Arrossega per girar · Roda per zoom",
-                cat_dg_title: "Disseny Gràfic"
-            },
-            es: {
-                nav_home: "Inicio",
-                nav_about: "Sobre mí",
-                hero_role: "Artista de Entornos y Props 3D",
-                hero_cta: "Ver proyectos",
-                profile_headline: "Creando mundos y props 3D estilizados.",
-                bio: "Estudiante de Diseño y Desarrollo de Videojuegos en el CITM (UPC). Enfocado en entornos listos para motor, texturizado estilizado, UI y diseño gráfico.",
-                btn_about: "Más sobre mí",
-                viewer_hint: "Arrastra para girar · Rueda para zoom",
-                cat_dg_title: "Diseño Gráfico"
-            }
-        };
-
-        const langCurrent = document.getElementById("langCurrent");
-        const langOptions = document.querySelectorAll(".lang-option");
-
-        function setLanguage(lang) {
-            const selected = translations[lang] ? lang : "en";
-            localStorage.setItem("portfolio_lang", selected);
-            document.documentElement.lang = selected;
-            langCurrent.textContent = selected.toUpperCase();
-
-            document.querySelectorAll("[data-i18n]").forEach((el) => {
-                const key = el.getAttribute("data-i18n");
-                if (translations[selected][key]) {
-                    el.textContent = translations[selected][key];
-                }
-            });
-
-            langOptions.forEach((opt) => {
-                opt.classList.toggle("hidden", opt.getAttribute("data-lang") === selected);
-            });
-        }
-
-        langTrigger.addEventListener("click", (e) => {
-            e.stopPropagation();
-            const isOpen = langDropdown.classList.toggle("open");
-            langTrigger.setAttribute("aria-expanded", String(isOpen));
-        });
-
-        langOptions.forEach((opt) => {
-            opt.addEventListener("click", () => {
-                setLanguage(opt.getAttribute("data-lang"));
-                langDropdown.classList.remove("open");
-                langTrigger.setAttribute("aria-expanded", "false");
-            });
-        });
-
-        document.addEventListener("click", (e) => {
-            if (!langDropdown.contains(e.target)) {
-                langDropdown.classList.remove("open");
-                langTrigger.setAttribute("aria-expanded", "false");
-            }
-        });
-
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") {
-                langDropdown.classList.remove("open");
-                langTrigger.setAttribute("aria-expanded", "false");
-            }
-        });
-
-        setLanguage(localStorage.getItem("portfolio_lang") || "en");
-
-        // --- 5. CARRUSEL 3D AMB CÀRREGA PRIORITZADA, GIR LENT I CONTROL PER CURSOR ---
-        const models = [
-            "models/model.glb",
-            "models/model2.glb",
-            "models/model3.glb"
-        ];
-
-        const tempsCanvi = 6000;
-
-        const viewer = document.getElementById("portfolioViewer");
-        const dotsContainer = document.getElementById("viewerDots");
-        const prevBtn = document.getElementById("prevModel");
-        const nextBtn = document.getElementById("nextModel");
-
-        let currentIndex = 0;
-        let isHolding = false;
-        let isPointerInside = false;
-        let isManipulating = false;
-        let isViewerVisible = false;
-        let timerId = null;
-        let modelsStarted = false;
-        let preloadedRest = false;
-
-        function updateAutoRotate() {
-            const shouldRotate = isViewerVisible && !isHolding && !isManipulating;
-            viewer.autoRotate = shouldRotate;
-            if (shouldRotate) {
-                viewer.setAttribute("auto-rotate", "");
-            } else {
-                viewer.removeAttribute("auto-rotate");
-            }
-        }
-
-        function stopWhileManipulating() {
-            isManipulating = true;
-            clearTimeout(timerId);
-            updateAutoRotate();
-        }
-
-        models.forEach((_, idx) => {
-            const dot = document.createElement("button");
-            dot.type = "button";
-            dot.className = "viewer-dot" + (idx === 0 ? " active" : "");
-            dot.setAttribute("aria-label", `View model ${idx + 1}`);
-            dot.addEventListener("click", () => {
-                modelsStarted = true;
-                isManipulating = false;
-                showModel(idx);
-                updateAutoRotate();
-            });
-            dotsContainer.appendChild(dot);
-        });
-
-        function showModel(index) {
-            currentIndex = (index + models.length) % models.length;
-            const targetSrc = models[currentIndex];
-            clearTimeout(timerId);
-
-            if (viewer.getAttribute("src") !== targetSrc) {
-                viewer.setAttribute("src", targetSrc);
-            } else {
-                updateAutoRotate();
-                restartTimer();
-            }
-
-            const dots = dotsContainer.querySelectorAll(".viewer-dot");
-            dots.forEach((d, i) => d.classList.toggle("active", i === currentIndex));
-        }
-
-        function restartTimer() {
-            clearTimeout(timerId);
-            if (models.length <= 1 || isHolding || isManipulating || !isViewerVisible) return;
-
-            timerId = setTimeout(() => {
-                if (!isHolding && !isManipulating && isViewerVisible) {
-                    showModel(currentIndex + 1);
-                }
-            }, tempsCanvi);
-        }
-
-        viewer.addEventListener("load", () => {
-            updateAutoRotate();
-            restartTimer();
-
-            if (!preloadedRest && models.length > 1) {
-                preloadedRest = true;
-                models.slice(1).forEach((url) => {
-                    fetch(url).catch(() => { });
-                });
-            }
-        });
-
-        viewer.addEventListener("error", () => {
-            restartTimer();
-        });
-
-        prevBtn.addEventListener("click", () => {
-            modelsStarted = true;
-            isManipulating = false;
-            showModel(currentIndex - 1);
-            updateAutoRotate();
-        });
-
-        nextBtn.addEventListener("click", () => {
-            modelsStarted = true;
-            isManipulating = false;
-            showModel(currentIndex + 1);
-            updateAutoRotate();
-        });
-
-        // Atura el gir i el canvi quan l'usuari manipula el model, i els reprèn quan surt el cursor
-        viewer.addEventListener("pointerenter", () => {
-            isPointerInside = true;
-        });
-
-        viewer.addEventListener("pointerdown", (e) => {
-            if (e.pointerType !== "touch") isPointerInside = true;
-            isHolding = true;
-            stopWhileManipulating();
-        });
-
-        viewer.addEventListener("wheel", () => {
-            isPointerInside = true;
-            stopWhileManipulating();
-        }, { passive: true });
-
-        viewer.addEventListener("camera-change", (event) => {
-            if (event.detail && event.detail.source === "user-interaction") {
-                stopWhileManipulating();
-            }
-        });
-
-        const releaseHold = (e) => {
-            if (!isHolding) return;
-            isHolding = false;
-
-            if ((e && e.pointerType === "touch") || !isPointerInside) {
-                isManipulating = false;
-                updateAutoRotate();
-                restartTimer();
-            }
-        };
-
-        window.addEventListener("pointerup", releaseHold);
-        window.addEventListener("pointercancel", releaseHold);
-
-        viewer.addEventListener("pointerleave", () => {
-            isPointerInside = false;
-            if (!isHolding && isManipulating) {
-                isManipulating = false;
-                updateAutoRotate();
-                restartTimer();
-            }
-        });
-
-        function startModels() {
-            if (modelsStarted) return;
-            modelsStarted = true;
-            showModel(0);
-        }
-
-        // Arrenca el gir i el comptador just quan el visor apareix en fer scroll
-        if ("IntersectionObserver" in window) {
-            const viewerObserver = new IntersectionObserver(
-                (entries) => {
-                    entries.forEach((entry) => {
-                        isViewerVisible = entry.isIntersecting;
-                        if (isViewerVisible) {
-                            startModels();
-                            updateAutoRotate();
-                            restartTimer();
-                        } else {
-                            isManipulating = false;
-                            isPointerInside = false;
-                            clearTimeout(timerId);
-                            updateAutoRotate();
-                        }
-                    });
-                },
-                { threshold: 0.05 }
-            );
-            viewerObserver.observe(viewer);
-        } else {
-            isViewerVisible = true;
-            startModels();
-            updateAutoRotate();
-        }
-
-        // Precarrega el primer model en segon pla perquè ja estigui llest quan baixis
-        if (!bgVideo || bgVideo.readyState >= 3) {
-            startModels();
-        } else {
-            bgVideo.addEventListener("canplay", startModels, { once: true });
-            bgVideo.addEventListener("error", startModels, { once: true });
-            setTimeout(startModels, 1000);
-        }
-    </script>
-
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

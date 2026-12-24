@@ -1,630 +1,36 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About Me · Arnau Balasch</title>
-
-    <!-- Icona de la pestanya (AB en to caramel) -->
+    <title>About Me — Arnau Balasch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%23c48a54'%3EAB%3C/text%3E%3C/svg%3E" />
-
-    <style>
-        :root {
-            --bg: #0e1014;
-            --surface: #161920;
-            --surface-hover: #1d212b;
-            --border: #262b36;
-            --text: #f3f5f8;
-            --muted: #98a1b0;
-            --accent: #c48a54;
-            --accent-hover: #d9a46f;
-            --accent-soft: rgba(196, 138, 84, 0.16);
-            --accent-glow: rgba(196, 138, 84, 0.35);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.65;
-            overflow-x: hidden;
-        }
-
-        /* BARRA SUPERIOR TRANSPARENT AMB DESPLEGABLE D'IDIOMES */
-        .top-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 50;
-            background: linear-gradient(to bottom, rgba(14, 16, 20, 0.9) 0%, rgba(14, 16, 20, 0) 100%);
-        }
-
-        .top-bar-inner {
-            max-width: 1560px;
-            margin: 0 auto;
-            padding: 1.35rem 3rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .nav-pages {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-        }
-
-            .nav-pages a {
-                position: relative;
-                color: rgba(243, 245, 248, 0.72);
-                text-decoration: none;
-                font-size: 0.98rem;
-                font-weight: 600;
-                letter-spacing: 0.02em;
-                transition: color 0.2s ease;
-                padding-bottom: 0.25rem;
-            }
-
-                .nav-pages a:hover,
-                .nav-pages a.active {
-                    color: var(--text);
-                }
-
-                    .nav-pages a.active::after {
-                        content: "";
-                        position: absolute;
-                        left: 0;
-                        bottom: 0;
-                        width: 100%;
-                        height: 2px;
-                        border-radius: 2px;
-                        background: var(--accent);
-                    }
-
-        /* SELECTOR D'IDIOMES DESPLEGABLE */
-        .lang-dropdown {
-            position: relative;
-        }
-
-        .lang-trigger {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            background: rgba(22, 25, 32, 0.75);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text);
-            font-family: inherit;
-            font-size: 0.86rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            padding: 0.42rem 0.75rem;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: border-color 0.2s ease, color 0.2s ease;
-        }
-
-            .lang-trigger:hover,
-            .lang-dropdown.open .lang-trigger {
-                border-color: var(--accent);
-                color: var(--accent);
-            }
-
-            .lang-trigger svg {
-                transition: transform 0.2s ease;
-            }
-
-        .lang-dropdown.open .lang-trigger svg {
-            transform: rotate(180deg);
-        }
-
-        .lang-menu {
-            position: absolute;
-            top: calc(100% + 6px);
-            right: 0;
-            min-width: 100%;
-            background: rgba(22, 25, 32, 0.96);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 0.3rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.15rem;
-            opacity: 0;
-            transform: translateY(-6px);
-            pointer-events: none;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-            transition: opacity 0.2s ease, transform 0.2s ease;
-        }
-
-        .lang-dropdown.open .lang-menu {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto;
-        }
-
-        .lang-option {
-            background: transparent;
-            border: none;
-            color: var(--muted);
-            font-family: inherit;
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            padding: 0.42rem 0.75rem;
-            border-radius: 6px;
-            cursor: pointer;
-            text-align: left;
-            transition: background 0.18s ease, color 0.18s ease;
-        }
-
-            .lang-option:hover {
-                background: var(--accent-soft);
-                color: var(--accent);
-            }
-
-            .lang-option.hidden {
-                display: none;
-            }
-
-        /* CONTINGUT PRINCIPAL */
-        .container {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 7.5rem 2.5rem 5.5rem;
-        }
-
-        /* 1. CAPÇALERA PERSONAL (CERCLE A L'ESQUERRA + PRESENTACIÓ A LA DRETA) */
-        .about-hero {
-            display: grid;
-            grid-template-columns: 290px 1fr;
-            gap: 3.5rem;
-            align-items: center;
-            padding-bottom: 4rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .about-avatar {
-            width: 290px;
-            height: 290px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--accent);
-            box-shadow: 0 0 32px rgba(196, 138, 84, 0.24);
-            background: var(--surface);
-        }
-
-        .eyebrow {
-            display: inline-block;
-            font-size: 0.86rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.55rem;
-        }
-
-        .about-hero h1 {
-            font-size: clamp(2.4rem, 3.8vw, 3.35rem);
-            font-weight: 800;
-            letter-spacing: -0.025em;
-            line-height: 1.1;
-            margin-bottom: 1rem;
-        }
-
-        .about-hero p {
-            color: var(--muted);
-            font-size: 1.14rem;
-            max-width: 650px;
-            margin-bottom: 1.9rem;
-        }
-
-        .cta-group {
-            display: flex;
-            gap: 0.95rem;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 0.85rem 1.75rem;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1rem;
-            transition: transform 0.2s, border-color 0.2s, background 0.2s, color 0.2s;
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: #0e1014;
-        }
-
-            .btn-primary:hover {
-                transform: translateY(-2px);
-                background: var(--accent-hover);
-            }
-
-        .btn-secondary {
-            background: var(--surface);
-            color: var(--text);
-            border: 1px solid var(--border);
-        }
-
-            .btn-secondary:hover {
-                transform: translateY(-2px);
-                border-color: var(--accent);
-                color: var(--accent);
-            }
-
-        /* TÍTOLS DE SECCIÓ SUBRATLLATS EN CARAMEL (COM A L'ESBÓS) */
-        .section {
-            margin-top: 4.2rem;
-        }
-
-        .section-title {
-            position: relative;
-            display: inline-block;
-            font-size: 1.65rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin-bottom: 2rem;
-            padding-bottom: 0.45rem;
-        }
-
-            .section-title::after {
-                content: "";
-                position: absolute;
-                left: 0;
-                bottom: 0;
-                width: 68%;
-                height: 4px;
-                border-radius: 4px;
-                background: var(--accent);
-            }
-
-        /* 2. TOOLS: DUES FILES D'ICONES EN MOVIMENT HORITZONTAL CONTINU */
-        .tools-marquee-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-        }
-
-        .marquee-row {
-            overflow: hidden;
-            width: 100%;
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
-            mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
-        }
-
-        .marquee-track {
-            display: flex;
-            width: max-content;
-            animation: scroll-left 28s linear infinite;
-        }
-
-        .marquee-row.reverse .marquee-track {
-            animation: scroll-right 30s linear infinite;
-        }
-
-        .marquee-row:hover .marquee-track {
-            animation-play-state: paused;
-        }
-
-        .marquee-group {
-            display: flex;
-            gap: 1.25rem;
-            padding-right: 1.25rem;
-        }
-
-        .tool-tile {
-            width: 155px;
-            height: 112px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-            padding: 0.9rem;
-            flex-shrink: 0;
-            transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
-        }
-
-            .tool-tile:hover {
-                border-color: var(--accent);
-                background: var(--surface-hover);
-                transform: translateY(-3px);
-            }
-
-        .tool-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            background: var(--accent-soft);
-            border: 1px solid rgba(196, 138, 84, 0.35);
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 0.95rem;
-            letter-spacing: -0.02em;
-        }
-
-            .tool-icon img {
-                width: 28px;
-                height: 28px;
-                object-fit: contain;
-            }
-
-        .tool-name {
-            font-size: 0.86rem;
-            font-weight: 600;
-            color: var(--text);
-            text-align: center;
-            line-height: 1.2;
-        }
-
-        @keyframes scroll-left {
-            from {
-                transform: translateX(0);
-            }
-
-            to {
-                transform: translateX(-50%);
-            }
-        }
-
-        @keyframes scroll-right {
-            from {
-                transform: translateX(-50%);
-            }
-
-            to {
-                transform: translateX(0);
-            }
-        }
-
-        /* 3. EDUCATION: CAIXETES HORITZONTALS APILADES AMB MÉS DETALL */
-        .education-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 1.4rem;
-        }
-
-        .edu-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 1.9rem 2.1rem;
-            display: grid;
-            grid-template-columns: 165px 1fr;
-            gap: 2rem;
-            align-items: start;
-            transition: border-color 0.25s ease, transform 0.25s ease;
-        }
-
-            .edu-card:hover {
-                border-color: var(--accent);
-                transform: translateY(-2px);
-            }
-
-        .edu-year {
-            display: inline-block;
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            color: var(--accent);
-            background: var(--accent-soft);
-            border: 1px solid rgba(196, 138, 84, 0.3);
-            padding: 0.42rem 0.9rem;
-            border-radius: 999px;
-            text-align: center;
-            width: fit-content;
-        }
-
-        .edu-body h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 0.25rem;
-        }
-
-        .edu-school {
-            display: block;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--accent);
-            margin-bottom: 0.8rem;
-        }
-
-        .edu-body p {
-            color: var(--muted);
-            font-size: 0.98rem;
-            margin-bottom: 1rem;
-        }
-
-        .edu-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.55rem;
-        }
-
-        .edu-tag {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--text);
-            background: #1d222d;
-            border: 1px solid var(--border);
-            padding: 0.3rem 0.75rem;
-            border-radius: 999px;
-        }
-
-        /* 4. WHAT I LOVE: 3 CAIXES AMB IMATGE EN FILA */
-        .love-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-        }
-
-        .love-card {
-            position: relative;
-            aspect-ratio: 4 / 3;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            background: linear-gradient(155deg, #2b231c 0%, #14171f 100%);
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 1.5rem;
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-            .love-card:nth-child(2) {
-                background: linear-gradient(155deg, #25222c 0%, #14171f 100%);
-            }
-
-            .love-card:nth-child(3) {
-                background: linear-gradient(155deg, #29221d 0%, #14171f 100%);
-            }
-
-            .love-card img {
-                position: absolute;
-                inset: 0;
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                opacity: 0.72;
-                transition: transform 0.45s ease, opacity 0.3s ease;
-                z-index: 0;
-            }
-
-            .love-card::after {
-                content: "";
-                position: absolute;
-                inset: 0;
-                background: linear-gradient(to top, rgba(10, 12, 16, 0.94) 0%, rgba(10, 12, 16, 0.35) 55%, rgba(10, 12, 16, 0.08) 100%);
-                z-index: 1;
-            }
-
-        .love-content {
-            position: relative;
-            z-index: 2;
-        }
-
-            .love-content h3 {
-                font-size: 1.2rem;
-                font-weight: 700;
-                margin-bottom: 0.3rem;
-            }
-
-            .love-content p {
-                font-size: 0.9rem;
-                color: rgba(243, 245, 248, 0.78);
-                line-height: 1.45;
-            }
-
-        .love-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--accent);
-            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.48);
-        }
-
-            .love-card:hover img {
-                transform: scale(1.07);
-                opacity: 0.88;
-            }
-
-        footer {
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.85rem;
-            padding: 2rem 1rem;
-            border-top: 1px solid var(--border);
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 1180px) {
-            .top-bar-inner {
-                padding-left: 1.75rem;
-                padding-right: 1.75rem;
-            }
-        }
-
-        @media (max-width: 880px) {
-            .about-hero {
-                grid-template-columns: 1fr;
-                text-align: center;
-                justify-items: center;
-                gap: 1.8rem;
-            }
-
-            .cta-group {
-                justify-content: center;
-            }
-
-            .edu-card {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-                padding: 1.6rem;
-            }
-
-            .love-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .love-card {
-                aspect-ratio: 16 / 10;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .top-bar-inner {
-                padding-left: 1.25rem;
-                padding-right: 1.25rem;
-            }
-
-            .nav-pages {
-                gap: 1.2rem;
-            }
-
-            .container {
-                padding: 6rem 1.25rem 4rem;
-            }
-
-            .about-avatar {
-                width: 210px;
-                height: 210px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+    <canvas id="dustCanvas" aria-hidden="true"></canvas>
+    <div class="grain-overlay" aria-hidden="true"></div>
 
-    <!-- BARRA SUPERIOR AMB DESPLEGABLE D'IDIOMES -->
-    <header class="top-bar">
-        <div class="top-bar-inner">
-            <nav class="nav-pages" aria-label="Main navigation">
+    <!-- FLOATING PILL NAVIGATION -->
+    <header class="pill-header" id="pillHeader">
+        <nav class="pill-nav" aria-label="Main navigation">
+            <a href="index.html" class="nav-brand" title="Arnau Balasch">AB</a>
+            <div class="nav-links">
                 <a href="index.html" data-i18n="nav_home">Home</a>
-                <a href="about.html" class="active" data-i18n="nav_about">About Me</a>
-            </nav>
-
+                <a href="3d.html" data-i18n="nav_3d">3D</a>
+                <a href="2d.html" data-i18n="nav_2d">2D</a>
+                <a href="dg.html" data-i18n="nav_dg">Graphic Design</a>
+                <a href="about.html" class="active" data-i18n="nav_about">About</a>
+                <a href="#contact" data-i18n="nav_contact">Contact</a>
+            </div>
+            <span class="nav-divider" aria-hidden="true"></span>
             <div class="lang-dropdown" id="langDropdown">
                 <button type="button" class="lang-trigger" id="langTrigger" aria-expanded="false" aria-haspopup="listbox">
                     <span id="langCurrent">EN</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
                 </button>
@@ -634,392 +40,151 @@
                     <button type="button" class="lang-option" data-lang="es">ES</button>
                 </div>
             </div>
-        </div>
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="4" y1="7" x2="20" y2="7"></line>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="17" x2="20" y2="17"></line>
+                </svg>
+            </button>
+        </nav>
     </header>
 
-    <main class="container">
+    <div class="mobile-drawer" id="mobileDrawer">
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="3d.html" data-i18n="nav_3d">3D</a>
+        <a href="2d.html" data-i18n="nav_2d">2D</a>
+        <a href="dg.html" data-i18n="nav_dg">Graphic Design</a>
+        <a href="about.html" class="active" data-i18n="nav_about">About</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </div>
 
-        <!-- 1. CAPÇALERA PERSONAL -->
-        <section class="about-hero">
-            <img class="about-avatar" src="img/foto.jpg" alt="Arnau Balasch" />
-            <div>
-                <span class="eyebrow" data-i18n="eyebrow">About Me</span>
-                <h1 data-i18n="hero_title">Hi, I'm Arnau Balasch</h1>
-                <p data-i18n="hero_bio">
-                    I'm a 3D Prop &amp; Environment Artist and Video Game Design &amp; Development student at CITM (UPC).
-                    I enjoy bringing stylized worlds to life—from initial 2D concepts and clean game-ready topology to
-                    hand-crafted textures, UI, and graphic design.
-                </p>
-                <div class="cta-group">
-                    <a class="btn btn-primary" href="https://www.artstation.com/balar05" target="_blank">ArtStation</a>
-                    <a class="btn btn-secondary" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" data-i18n="btn_cv">Download CV (PDF)</a>
+    <section class="page-hero">
+        <div class="container">
+            <span class="eyebrow" data-i18n="about_eyebrow">About Me</span>
+            <h1 class="page-hero-title"><span style="color:var(--text);" data-i18n="about_title">Bridging 3D Worlds &amp;</span> <span data-i18n="about_title_accent">Graphic Design</span></h1>
+        </div>
+    </section>
+
+    <main>
+        <section class="container" style="padding-bottom: 4.5rem;">
+            <div class="artist-grid reveal">
+                <div>
+                    <p class="artist-bio" style="margin-top:0;" data-i18n="artist_bio"></p>
+
+                    <div class="tools-group">
+                        <span class="tools-label" data-i18n="tools_primary_label">Main Tools</span>
+                        <div class="tools-row" id="primaryTools"></div>
+                        <span class="tools-label" data-i18n="tools_secondary_label">Secondary Tools</span>
+                        <div class="tools-row" id="secondaryTools"></div>
+                    </div>
+
+                    <div class="page-hero-actions" style="margin-top:1.5rem;">
+                        <a class="btn-primary" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download CV (PDF) ↗</a>
+                        <a class="btn-secondary" href="https://www.linkedin.com/in/arnaubalasch/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                        <a class="btn-secondary" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer">ArtStation ↗</a>
+                    </div>
+                </div>
+
+                <div class="artist-portrait-wrap">
+                    <div class="avatar-frame">
+                        <img src="img/foto.jpg" alt="Arnau Balasch" onerror="handlePortfolioImgError(this, '', 'img/foto.jpg')" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- EDUCATION -->
+            <div class="about-card reveal" style="margin-bottom: 3.5rem;">
+                <span class="eyebrow" data-i18n="about_edu_eyebrow">Education</span>
+                <h2 style="font-size:clamp(1.45rem,2.4vw,2rem); margin-bottom:0.35rem;" data-i18n="about_edu_title">Bachelor's Degree in Video Game Design &amp; Development</h2>
+                <p style="color:var(--accent-hover); font-weight:600; margin-bottom:0.75rem;" data-i18n="about_edu_place">CITM — Universitat Politècnica de Catalunya (UPC)</p>
+                <p style="color:var(--muted); max-width:74ch;" data-i18n="about_edu_desc"></p>
+            </div>
+
+            <!-- WHAT INSPIRES ME -->
+            <div class="reveal">
+                <span class="eyebrow" data-i18n="about_love_eyebrow">Outside the Screen</span>
+                <h2 class="section-title" data-i18n="about_love_title">What Inspires Me</h2>
+                <div class="about-cards-grid">
+                    <div class="about-card">
+                        <h3 data-i18n="love_1_title">Football</h3>
+                        <p data-i18n="love_1_desc"></p>
+                    </div>
+                    <div class="about-card">
+                        <h3 data-i18n="love_2_title">Music</h3>
+                        <p data-i18n="love_2_desc"></p>
+                    </div>
+                    <div class="about-card">
+                        <h3 data-i18n="love_3_title">Video Games</h3>
+                        <p data-i18n="love_3_desc"></p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. TOOLS (2 FILES D'ICONES EN MOVIMENT HORITZONTAL) -->
-        <section class="section">
-            <h2 class="section-title" data-i18n="tools_title">Tools</h2>
-            <div class="tools-marquee-wrapper">
+        <section class="artist-contact-section" style="padding-top: 2rem;">
+            <div class="container">
+            <div class="contact-card reveal" id="contact">
+                <div>
+                    <span class="eyebrow" data-i18n="contact_eyebrow">Get in Touch</span>
+                    <h2 class="section-title" data-i18n="contact_title">Let's work together</h2>
+                    <p class="section-subtitle" data-i18n="contact_desc">Currently open to internship opportunities in 3D Environment/Prop Art and Graphic Design. Feel free to reach out directly by email or through the form.</p>
 
-                <!-- FILA 1 (ES MOU CAP A L'ESQUERRA): 3D & MOTORS -->
-                <div class="marquee-row">
-                    <div class="marquee-track">
-                        <div class="marquee-group">
-                            <div class="tool-tile">
-                                <div class="tool-icon">Ma</div>
-                                <span class="tool-name">Autodesk Maya</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Pt</div>
-                                <span class="tool-name">Substance Painter</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Zb</div>
-                                <span class="tool-name">ZBrush</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Bl</div>
-                                <span class="tool-name">Blender</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Un</div>
-                                <span class="tool-name">Unity</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">UE</div>
-                                <span class="tool-name">Unreal Engine</span>
-                            </div>
-                        </div>
-                        <!-- DUPLICAT PER AL BUCLE INFINIT SENSE SALTS -->
-                        <div class="marquee-group" aria-hidden="true">
-                            <div class="tool-tile">
-                                <div class="tool-icon">Ma</div>
-                                <span class="tool-name">Autodesk Maya</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Pt</div>
-                                <span class="tool-name">Substance Painter</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Zb</div>
-                                <span class="tool-name">ZBrush</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Bl</div>
-                                <span class="tool-name">Blender</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Un</div>
-                                <span class="tool-name">Unity</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">UE</div>
-                                <span class="tool-name">Unreal Engine</span>
-                            </div>
-                        </div>
+                    <div class="contact-email-box">
+                        <a class="contact-email-link" href="mailto:arnaubalasch0506@gmail.com">arnaubalasch0506@gmail.com</a>
+                        <button type="button" class="btn-copy" data-copy-email data-i18n="btn_copy">Copy</button>
+                    </div>
+
+                    <div class="contact-pills">
+                        <a class="btn-secondary" href="https://www.linkedin.com/in/arnaubalasch/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                        <a class="btn-secondary" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer">ArtStation ↗</a>
+                        <a class="btn-secondary" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV (PDF) ↗</a>
                     </div>
                 </div>
 
-                <!-- FILA 2 (ES MOU CAP A LA DRETA): 2D, UI & DISSENY GRÀFIC -->
-                <div class="marquee-row reverse">
-                    <div class="marquee-track">
-                        <div class="marquee-group">
-                            <div class="tool-tile">
-                                <div class="tool-icon">Ps</div>
-                                <span class="tool-name">Photoshop</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Ai</div>
-                                <span class="tool-name">Illustrator</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Fg</div>
-                                <span class="tool-name">Figma</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Pr</div>
-                                <span class="tool-name">Premiere Pro</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Ae</div>
-                                <span class="tool-name">After Effects</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Id</div>
-                                <span class="tool-name">InDesign</span>
-                            </div>
+                <form class="contact-form">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="cName" data-i18n="form_name">Name</label>
+                            <input id="cName" name="name" type="text" required data-i18n-placeholder="form_name_ph" placeholder="Your name" />
                         </div>
-                        <!-- DUPLICAT PER AL BUCLE INFINIT SENSE SALTS -->
-                        <div class="marquee-group" aria-hidden="true">
-                            <div class="tool-tile">
-                                <div class="tool-icon">Ps</div>
-                                <span class="tool-name">Photoshop</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Ai</div>
-                                <span class="tool-name">Illustrator</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Fg</div>
-                                <span class="tool-name">Figma</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Pr</div>
-                                <span class="tool-name">Premiere Pro</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Ae</div>
-                                <span class="tool-name">After Effects</span>
-                            </div>
-                            <div class="tool-tile">
-                                <div class="tool-icon">Id</div>
-                                <span class="tool-name">InDesign</span>
-                            </div>
+                        <div class="form-field">
+                            <label for="cEmail" data-i18n="form_email">Email</label>
+                            <input id="cEmail" name="email" type="email" required data-i18n-placeholder="form_email_ph" placeholder="you@studio.com" />
                         </div>
                     </div>
-                </div>
-
+                    <div class="form-field">
+                        <label for="cMsg" data-i18n="form_msg">Message</label>
+                        <textarea id="cMsg" name="message" required data-i18n-placeholder="form_msg_ph" placeholder="Tell me about your team, project, or internship opportunity..."></textarea>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+                        <button type="submit" class="btn-primary" data-i18n="form_submit">Send Message</button>
+                        <span class="form-note" data-i18n="form_note">Opens your default email client pre-filled with your message.</span>
+                    </div>
+                </form>
+            </div>
             </div>
         </section>
-
-        <!-- 3. EDUCATION (2 CAIXES HORITZONTALS APILADES AMB DETALLS) -->
-        <section class="section">
-            <h2 class="section-title" data-i18n="edu_title">Education</h2>
-            <div class="education-stack">
-
-                <article class="edu-card">
-                    <div class="edu-year" data-i18n="edu1_year">2023 – Present</div>
-                    <div class="edu-body">
-                        <h3 data-i18n="edu1_title">Bachelor's Degree in Video Game Design &amp; Development</h3>
-                        <span class="edu-school">CITM · Universitat Politècnica de Catalunya (UPC)</span>
-                        <p data-i18n="edu1_desc">
-                            Specialized training in 3D asset pipelines, stylized prop and environment art, game UI, and
-                            multidisciplinary team production using real-time game engines.
-                        </p>
-                        <div class="edu-tags">
-                            <span class="edu-tag" data-i18n="edu1_t1">3D Art Pipeline</span>
-                            <span class="edu-tag" data-i18n="edu1_t2">Stylized Texturing</span>
-                            <span class="edu-tag" data-i18n="edu1_t3">Game UI</span>
-                            <span class="edu-tag" data-i18n="edu1_t4">Team Production</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="edu-card">
-                    <div class="edu-year" data-i18n="edu2_year">Self-Taught</div>
-                    <div class="edu-body">
-                        <h3 data-i18n="edu2_title">Personal Projects &amp; Visual Design Focus</h3>
-                        <span class="edu-school" data-i18n="edu2_school">Continuous Practice &amp; Portfolio Studies</span>
-                        <p data-i18n="edu2_desc">
-                            Ongoing refinement of high-to-low poly workflows, UV optimization, lighting, hand-painted materials,
-                            and graphic design fundamentals applied to cohesive game worlds.
-                        </p>
-                        <div class="edu-tags">
-                            <span class="edu-tag" data-i18n="edu2_t1">High-to-Low Poly</span>
-                            <span class="edu-tag" data-i18n="edu2_t2">UV Optimization</span>
-                            <span class="edu-tag" data-i18n="edu2_t3">Lighting</span>
-                            <span class="edu-tag" data-i18n="edu2_t4">Graphic Design</span>
-                        </div>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- 4. WHAT I LOVE (3 CAIXES AMB IMATGE EN FILA) -->
-        <section class="section">
-            <h2 class="section-title" data-i18n="love_title">What I Love</h2>
-            <div class="love-grid">
-
-                <!-- Posa les teves 3 imatges a img/love1.jpg, img/love2.jpg i img/love3.jpg -->
-                <article class="love-card">
-                    <img src="img/love1.jpg" alt="Stylized Worlds" onerror="this.style.display='none'" />
-                    <div class="love-content">
-                        <h3 data-i18n="love1_title">Stylized Worlds</h3>
-                        <p data-i18n="love1_desc">Exploring expressive shapes, warm lighting, and handcrafted fantasy environments.</p>
-                    </div>
-                </article>
-
-                <article class="love-card">
-                    <img src="img/love2.jpg" alt="Environmental Storytelling" onerror="this.style.display='none'" />
-                    <div class="love-content">
-                        <h3 data-i18n="love2_title">Environmental Storytelling</h3>
-                        <p data-i18n="love2_desc">Telling stories through weathered props, textures, and small world details.</p>
-                    </div>
-                </article>
-
-                <article class="love-card">
-                    <img src="img/love3.jpg" alt="Visual & UI Design" onerror="this.style.display='none'" />
-                    <div class="love-content">
-                        <h3 data-i18n="love3_title">Visual &amp; UI Design</h3>
-                        <p data-i18n="love3_desc">Blending graphic design, typography, and clear game interfaces into one identity.</p>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
     </main>
 
-    <footer>
-        © 2026 Arnau Balasch
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-wordmark" aria-hidden="true">ARNAU BALASCH</div>
+            <div class="footer-bottom">
+                <span>© 2026 Arnau Balasch</span>
+                <div class="footer-links">
+                    <a href="index.html" data-i18n="nav_home">Home</a>
+                    <a href="3d.html" data-i18n="nav_3d">3D</a>
+                    <a href="2d.html" data-i18n="nav_2d">2D</a>
+                    <a href="dg.html" data-i18n="nav_dg">Graphic Design</a>
+                    <a href="about.html" data-i18n="nav_about">About</a>
+                    <a href="mailto:arnaubalasch0506@gmail.com">arnaubalasch0506@gmail.com</a>
+                </div>
+            </div>
+        </div>
     </footer>
 
-    <!-- LÒGICA DEL DESPLEGABLE D'IDIOMES (SINCRONITZADA AMB LA PORTADA) -->
-    <script>
-        const translations = {
-            en: {
-                nav_home: "Home",
-                nav_about: "About Me",
-                eyebrow: "About Me",
-                hero_title: "Hi, I'm Arnau Balasch",
-                hero_bio: "I'm a 3D Prop & Environment Artist and Video Game Design & Development student at CITM (UPC). I enjoy bringing stylized worlds to life—from initial 2D concepts and clean game-ready topology to hand-crafted textures, UI, and graphic design.",
-                btn_cv: "Download CV (PDF)",
-                tools_title: "Tools",
-                edu_title: "Education",
-                edu1_year: "2023 – Present",
-                edu1_title: "Bachelor's Degree in Video Game Design & Development",
-                edu1_desc: "Specialized training in 3D asset pipelines, stylized prop and environment art, game UI, and multidisciplinary team production using real-time game engines.",
-                edu1_t1: "3D Art Pipeline",
-                edu1_t2: "Stylized Texturing",
-                edu1_t3: "Game UI",
-                edu1_t4: "Team Production",
-                edu2_year: "Self-Taught",
-                edu2_title: "Personal Projects & Visual Design Focus",
-                edu2_school: "Continuous Practice & Portfolio Studies",
-                edu2_desc: "Ongoing refinement of high-to-low poly workflows, UV optimization, lighting, hand-painted materials, and graphic design fundamentals applied to cohesive game worlds.",
-                edu2_t1: "High-to-Low Poly",
-                edu2_t2: "UV Optimization",
-                edu2_t3: "Lighting",
-                edu2_t4: "Graphic Design",
-                love_title: "What I Love",
-                love1_title: "Stylized Worlds",
-                love1_desc: "Exploring expressive shapes, warm lighting, and handcrafted fantasy environments.",
-                love2_title: "Environmental Storytelling",
-                love2_desc: "Telling stories through weathered props, textures, and small world details.",
-                love3_title: "Visual & UI Design",
-                love3_desc: "Blending graphic design, typography, and clear game interfaces into one identity."
-            },
-            ca: {
-                nav_home: "Inici",
-                nav_about: "Sobre mi",
-                eyebrow: "Sobre mi",
-                hero_title: "Hola, soc l'Arnau Balasch",
-                hero_bio: "Soc artista de Props i Entorns 3D i estudiant de Disseny i Desenvolupament de Videojocs al CITM (UPC). M'apassiona donar vida a mons estilitzats: des dels primers concepts en 2D i una topologia neta per a motor fins a textures cuidades, UI i disseny gràfic.",
-                btn_cv: "Descarregar CV (PDF)",
-                tools_title: "Eines",
-                edu_title: "Educació",
-                edu1_year: "2023 – Actualitat",
-                edu1_title: "Grau en Disseny i Desenvolupament de Videojocs",
-                edu1_desc: "Formació especialitzada en pipelines d'assets 3D, art de props i entorns estilitzats, UI de videojocs i producció en equips multidisciplinaris amb motors en temps real.",
-                edu1_t1: "Pipeline d'Art 3D",
-                edu1_t2: "Texturitzat Estilitzat",
-                edu1_t3: "UI de Joc",
-                edu1_t4: "Producció en Equip",
-                edu2_year: "Autodidacta",
-                edu2_title: "Projectes Personals i Disseny Visual",
-                edu2_school: "Pràctica contínua i estudis de portfoli",
-                edu2_desc: "Perfeccionament constant del flux high-to-low poly, optimització d'UVs, il·luminació, materials hand-painted i fonaments de disseny gràfic aplicats a mons coherents.",
-                edu2_t1: "High-to-Low Poly",
-                edu2_t2: "Optimització d'UVs",
-                edu2_t3: "Il·luminació",
-                edu2_t4: "Disseny Gràfic",
-                love_title: "Què m'agrada",
-                love1_title: "Mons Estilitzats",
-                love1_desc: "Explorar formes expressives, il·luminació càlida i entorns de fantasia artesanals.",
-                love2_title: "Narrativa Ambiental",
-                love2_desc: "Explicar històries a través de props desgastats, textures i petits detalls de l'escenari.",
-                love3_title: "Disseny Visual i UI",
-                love3_desc: "Combinar disseny gràfic, tipografia i interfícies clares dins d'una mateixa identitat."
-            },
-            es: {
-                nav_home: "Inicio",
-                nav_about: "Sobre mí",
-                eyebrow: "Sobre mí",
-                hero_title: "Hola, soy Arnau Balasch",
-                hero_bio: "Soy artista de Props y Entornos 3D y estudiante de Diseño y Desarrollo de Videojuegos en el CITM (UPC). Me apasiona dar vida a mundos estilizados: desde los primeros concepts 2D y una topología limpia para motor hasta texturas cuidadas, UI y diseño gráfico.",
-                btn_cv: "Descargar CV (PDF)",
-                tools_title: "Herramientas",
-                edu_title: "Educación",
-                edu1_year: "2023 – Actualidad",
-                edu1_title: "Grado en Diseño y Desarrollo de Videojuegos",
-                edu1_desc: "Formación especializada en pipelines de assets 3D, arte de props y entornos estilizados, UI de videojuegos y producción en equipos multidisciplinares con motores en tiempo real.",
-                edu1_t1: "Pipeline de Arte 3D",
-                edu1_t2: "Texturizado Estilizado",
-                edu1_t3: "UI de Juego",
-                edu1_t4: "Producción en Equipo",
-                edu2_year: "Autodidacta",
-                edu2_title: "Proyectos Personales y Diseño Visual",
-                edu2_school: "Práctica continua y estudios de portafolio",
-                edu2_desc: "Perfeccionamiento constante del flujo high-to-low poly, optimización de UVs, iluminación, materiales hand-painted y fundamentos de diseño gráfico aplicados a mundos coherentes.",
-                edu2_t1: "High-to-Low Poly",
-                edu2_t2: "Optimización de UVs",
-                edu2_t3: "Iluminación",
-                edu2_t4: "Diseño Gráfico",
-                love_title: "Qué me gusta",
-                love1_title: "Mundos Estilizados",
-                love1_desc: "Explorar formas expresivas, iluminación cálida y entornos de fantasía artesanales.",
-                love2_title: "Narrativa Ambiental",
-                love2_desc: "Contar historias a través de props desgastados, texturas y pequeños detalles del escenario.",
-                love3_title: "Diseño Visual y UI",
-                love3_desc: "Combinar diseño gráfico, tipografía e interfaces claras bajo una misma identidad."
-            }
-        };
-
-        const langDropdown = document.getElementById("langDropdown");
-        const langTrigger = document.getElementById("langTrigger");
-        const langCurrent = document.getElementById("langCurrent");
-        const langOptions = document.querySelectorAll(".lang-option");
-
-        function setLanguage(lang) {
-            const selected = translations[lang] ? lang : "en";
-            localStorage.setItem("portfolio_lang", selected);
-            document.documentElement.lang = selected;
-            langCurrent.textContent = selected.toUpperCase();
-
-            document.querySelectorAll("[data-i18n]").forEach((el) => {
-                const key = el.getAttribute("data-i18n");
-                if (translations[selected][key]) {
-                    el.textContent = translations[selected][key];
-                }
-            });
-
-            langOptions.forEach((opt) => {
-                opt.classList.toggle("hidden", opt.getAttribute("data-lang") === selected);
-            });
-        }
-
-        langTrigger.addEventListener("click", (e) => {
-            e.stopPropagation();
-            const isOpen = langDropdown.classList.toggle("open");
-            langTrigger.setAttribute("aria-expanded", String(isOpen));
-        });
-
-        langOptions.forEach((opt) => {
-            opt.addEventListener("click", () => {
-                setLanguage(opt.getAttribute("data-lang"));
-                langDropdown.classList.remove("open");
-                langTrigger.setAttribute("aria-expanded", "false");
-            });
-        });
-
-        document.addEventListener("click", (e) => {
-            if (!langDropdown.contains(e.target)) {
-                langDropdown.classList.remove("open");
-                langTrigger.setAttribute("aria-expanded", "false");
-            }
-        });
-
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") {
-                langDropdown.classList.remove("open");
-                langTrigger.setAttribute("aria-expanded", "false");
-            }
-        });
-
-        setLanguage(localStorage.getItem("portfolio_lang") || "en");
-    </script>
-
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

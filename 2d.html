@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2D Art — Arnau Balasch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%23c48a54'%3EAB%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+    <canvas id="dustCanvas" aria-hidden="true"></canvas>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- FLOATING PILL NAVIGATION -->
+    <header class="pill-header" id="pillHeader">
+        <nav class="pill-nav" aria-label="Main navigation">
+            <a href="index.html" class="nav-brand" title="Arnau Balasch">AB</a>
+            <div class="nav-links">
+                <a href="index.html" data-i18n="nav_home">Home</a>
+                <a href="3d.html" data-i18n="nav_3d">3D</a>
+                <a href="2d.html" class="active" data-i18n="nav_2d">2D</a>
+                <a href="dg.html" data-i18n="nav_dg">Graphic Design</a>
+                <a href="about.html" data-i18n="nav_about">About</a>
+                <a href="#contact" data-i18n="nav_contact">Contact</a>
+            </div>
+            <span class="nav-divider" aria-hidden="true"></span>
+            <div class="lang-dropdown" id="langDropdown">
+                <button type="button" class="lang-trigger" id="langTrigger" aria-expanded="false" aria-haspopup="listbox">
+                    <span id="langCurrent">EN</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+                <div class="lang-menu" role="listbox" aria-label="Select language">
+                    <button type="button" class="lang-option" data-lang="en">EN</button>
+                    <button type="button" class="lang-option" data-lang="ca">CA</button>
+                    <button type="button" class="lang-option" data-lang="es">ES</button>
+                </div>
+            </div>
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="4" y1="7" x2="20" y2="7"></line>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="17" x2="20" y2="17"></line>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="3d.html" data-i18n="nav_3d">3D</a>
+        <a href="2d.html" class="active" data-i18n="nav_2d">2D</a>
+        <a href="dg.html" data-i18n="nav_dg">Graphic Design</a>
+        <a href="about.html" data-i18n="nav_about">About</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </div>
+
+    <section class="page-hero">
+        <div class="container">
+            <span class="eyebrow" data-i18n="page_2d_eyebrow">2D Art Gallery</span>
+            <h1 class="page-hero-title"><span style="color:var(--text);" data-i18n="page_2d_title">2D Art &amp;</span> <span data-i18n="page_2d_title_accent">Visuals</span></h1>
+            <p class="page-hero-lead" data-i18n="page_2d_lead">2D game art, character sprites, layouts, and illustration pieces. Click any piece to view full screen.</p>
+        </div>
+    </section>
+
+    <main>
+        <section class="container">
+            <div class="art2d-grid" id="art2dGrid"></div>
+        </section>
+
+        <section class="artist-contact-section" style="padding-top: 2.5rem;">
+            <div class="container">
+            <div class="contact-card reveal" id="contact">
+                <div>
+                    <span class="eyebrow" data-i18n="contact_eyebrow">Get in Touch</span>
+                    <h2 class="section-title" data-i18n="contact_title">Let's work together</h2>
+                    <p class="section-subtitle" data-i18n="contact_desc">Currently open to internship opportunities in 3D Environment/Prop Art and Graphic Design. Feel free to reach out directly by email or through the form.</p>
+
+                    <div class="contact-email-box">
+                        <a class="contact-email-link" href="mailto:arnaubalasch0506@gmail.com">arnaubalasch0506@gmail.com</a>
+                        <button type="button" class="btn-copy" data-copy-email data-i18n="btn_copy">Copy</button>
+                    </div>
+
+                    <div class="contact-pills">
+                        <a class="btn-secondary" href="https://www.linkedin.com/in/arnaubalasch/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                        <a class="btn-secondary" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer">ArtStation ↗</a>
+                        <a class="btn-secondary" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV (PDF) ↗</a>
+                    </div>
+                </div>
+
+                <form class="contact-form">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="cName" data-i18n="form_name">Name</label>
+                            <input id="cName" name="name" type="text" required data-i18n-placeholder="form_name_ph" placeholder="Your name" />
+                        </div>
+                        <div class="form-field">
+                            <label for="cEmail" data-i18n="form_email">Email</label>
+                            <input id="cEmail" name="email" type="email" required data-i18n-placeholder="form_email_ph" placeholder="you@studio.com" />
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="cMsg" data-i18n="form_msg">Message</label>
+                        <textarea id="cMsg" name="message" required data-i18n-placeholder="form_msg_ph" placeholder="Tell me about your team, project, or internship opportunity..."></textarea>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+                        <button type="submit" class="btn-primary" data-i18n="form_submit">Send Message</button>
+                        <span class="form-note" data-i18n="form_note">Opens your default email client pre-filled with your message.</span>
+                    </div>
+                </form>
+            </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+        <img id="lightboxImg" src="" alt="" />
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-wordmark" aria-hidden="true">ARNAU BALASCH</div>
+            <div class="footer-bottom">
+                <span>© 2026 Arnau Balasch</span>
+                <div class="footer-links">
+                    <a href="index.html" data-i18n="nav_home">Home</a>
+                    <a href="3d.html" data-i18n="nav_3d">3D</a>
+                    <a href="2d.html" data-i18n="nav_2d">2D</a>
+                    <a href="dg.html" data-i18n="nav_dg">Graphic Design</a>
+                    <a href="about.html" data-i18n="nav_about">About</a>
+                    <a href="mailto:arnaubalasch0506@gmail.com">arnaubalasch0506@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

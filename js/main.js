@@ -1,0 +1,718 @@
+/* ==========================================================================
+   ARNAU BALASCH — SHARED PORTFOLIO ENGINE
+   Handles: Dust particles, Floating pill nav, i18n (EN/CA/ES), Scroll reveal,
+   Dynamic project cards, 3D prop inspector, Project detail page, Lightbox, Contact.
+   ========================================================================== */
+
+(function () {
+    const DATA = window.PORTFOLIO_DATA;
+    if (!DATA) return;
+
+    let currentLang = localStorage.getItem("portfolio_lang") || "en";
+    if (!DATA.i18n[currentLang]) currentLang = "en";
+
+    function t(key) {
+        return (DATA.i18n[currentLang] && DATA.i18n[currentLang][key]) || DATA.i18n.en[key] || key;
+    }
+
+    function loc(val) {
+        if (!val) return "";
+        if (typeof val === "string") return val;
+        return val[currentLang] || val.en || "";
+    }
+
+    // --- GRACEFUL IMAGE LOADER WITH OPTIONAL FALLBACK OR CLEAN FILENAME PLACEHOLDER ---
+    window.handlePortfolioImgError = function (img, fallbackSrc, expectedPath) {
+        if (fallbackSrc && !img.dataset.triedFallback) {
+            img.dataset.triedFallback = "1";
+            img.src = fallbackSrc;
+            return;
+        }
+        img.style.display = "none";
+        const parent = img.parentElement;
+        if (!parent || parent.querySelector(".img-missing-badge")) return;
+        const badge = document.createElement("div");
+        badge.className = "img-missing-badge";
+        badge.innerHTML = `<span>Image placeholder</span><code>${expectedPath}</code>`;
+        parent.appendChild(badge);
+    };
+
+    // --- 1. AMBIENT GOLDEN DUST PARTICLES ---
+    function initDust() {
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const canvas = document.getElementById("dustCanvas");
+        if (!canvas || prefersReduced) return;
+
+        const ctx = canvas.getContext("2d");
+        let width = 0, height = 0, particles = [], rafId = null;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        function create() {
+            const count = width < 768 ? 20 : 42;
+            particles = Array.from({ length: count }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 1.8 + 0.55,
+                vx: (Math.random() - 0.5) * 0.2,
+                vy: -(Math.random() * 0.24 + 0.07),
+                alpha: Math.random() * 0.32 + 0.08,
+                phase: Math.random() * Math.PI * 2,
+                speed: Math.random() * 0.013 + 0.005,
+                warm: Math.random() > 0.3
+            }));
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+            for (const p of particles) {
+                p.x += p.vx + Math.sin(p.phase) * 0.07;
+                p.y += p.vy;
+                p.phase += p.speed;
+                if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+                if (p.x < -10) p.x = width + 10;
+                if (p.x > width + 10) p.x = -10;
+                const a = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.warm
+                    ? `rgba(217, 164, 111, ${a.toFixed(3)})`
+                    : `rgba(243, 232, 218, ${(a * 0.65).toFixed(3)})`;
+                ctx.fill();
+            }
+            rafId = requestAnimationFrame(draw);
+        }
+
+        resize();
+        create();
+        draw();
+
+        window.addEventListener("resize", () => { resize(); create(); });
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = null; }
+            else if (!document.hidden && !rafId) { draw(); }
+        });
+    }
+
+    // --- 2. SCROLL REVEAL ---
+    function initReveal() {
+        const els = document.querySelectorAll(".reveal:not(.is-visible)");
+        if (!els.length) return;
+        if ("IntersectionObserver" in window) {
+            const obs = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+            els.forEach((el) => obs.observe(el));
+        } else {
+            els.forEach((el) => el.classList.add("is-visible"));
+        }
+    }
+
+    // --- 3. SHARED FLOATING PILL NAV + LANGUAGE + MOBILE DRAWER ---
+    function initNav() {
+        const header = document.getElementById("pillHeader");
+        const langDropdown = document.getElementById("langDropdown");
+        const langTrigger = document.getElementById("langTrigger");
+        const navToggle = document.getElementById("navToggle");
+        const mobileDrawer = document.getElementById("mobileDrawer");
+
+        if (header) {
+            const onScroll = () => {
+                header.classList.toggle("is-scrolled", window.scrollY > 40);
+            };
+            window.addEventListener("scroll", onScroll, { passive: true });
+            onScroll();
+        }
+
+        if (langTrigger && langDropdown) {
+            langTrigger.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const isOpen = langDropdown.classList.toggle("open");
+                langTrigger.setAttribute("aria-expanded", String(isOpen));
+            });
+
+            document.querySelectorAll(".lang-option").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    setLanguage(btn.dataset.lang);
+                    langDropdown.classList.remove("open");
+                    langTrigger.setAttribute("aria-expanded", "false");
+                });
+            });
+
+            document.addEventListener("click", (e) => {
+                if (!langDropdown.contains(e.target)) {
+                    langDropdown.classList.remove("open");
+                    langTrigger.setAttribute("aria-expanded", "false");
+                }
+            });
+        }
+
+        if (navToggle && mobileDrawer) {
+            navToggle.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const isOpen = mobileDrawer.classList.toggle("open");
+                navToggle.setAttribute("aria-expanded", String(isOpen));
+            });
+            mobileDrawer.querySelectorAll("a").forEach((a) => {
+                a.addEventListener("click", () => {
+                    mobileDrawer.classList.remove("open");
+                    navToggle.setAttribute("aria-expanded", "false");
+                });
+            });
+            document.addEventListener("click", (e) => {
+                if (!mobileDrawer.contains(e.target) && !navToggle.contains(e.target)) {
+                    mobileDrawer.classList.remove("open");
+                    navToggle.setAttribute("aria-expanded", "false");
+                }
+            });
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                if (langDropdown) langDropdown.classList.remove("open");
+                if (mobileDrawer) mobileDrawer.classList.remove("open");
+                closeLightbox();
+            }
+        });
+    }
+
+    // --- 4. APPLY TRANSLATIONS & RE-RENDER DYNAMIC BLOCKS ---
+    function setLanguage(lang) {
+        currentLang = DATA.i18n[lang] ? lang : "en";
+        localStorage.setItem("portfolio_lang", currentLang);
+        document.documentElement.lang = currentLang;
+
+        const langCurrent = document.getElementById("langCurrent");
+        if (langCurrent) langCurrent.textContent = currentLang.toUpperCase();
+
+        document.querySelectorAll(".lang-option").forEach((opt) => {
+            opt.classList.toggle("hidden", opt.dataset.lang === currentLang);
+        });
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const key = el.getAttribute("data-i18n");
+            if (DATA.i18n[currentLang][key]) {
+                el.textContent = DATA.i18n[currentLang][key];
+            }
+        });
+
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+            const key = el.getAttribute("data-i18n-placeholder");
+            if (DATA.i18n[currentLang][key]) {
+                el.setAttribute("placeholder", DATA.i18n[currentLang][key]);
+            }
+        });
+
+        // Re-render dynamic page sections in active language
+        renderProjectGrids();
+        updatePropHud();
+        render2DGallery();
+        renderProjectDetail();
+        initReveal();
+    }
+
+    // --- 5. RENDER PROJECT GRIDS (index.html, 3d.html, dg.html) ---
+    function renderProjectGrids() {
+        document.querySelectorAll("[data-projects-grid]").forEach((grid) => {
+            const discipline = grid.getAttribute("data-projects-grid");
+            const activeFilter = grid.dataset.activeFilter || "all";
+            const items = DATA.projects.filter((p) => !p.hidden && (discipline === "all" || p.discipline === discipline));
+
+            grid.innerHTML = items.map((p, idx) => {
+                const num = String(idx + 1).padStart(2, "0");
+                const hideClass = (activeFilter !== "all" && p.filterKey !== activeFilter) ? " hidden-by-filter" : "";
+                const fallback = p.fallbackCover || "";
+                const tagsHtml = p.software.map((s) => `<span class="pill-tag">${s}</span>`).join("");
+
+                return `
+                    <a class="project-card ${p.spanClass || ""}${hideClass} reveal is-visible"
+                       href="project.html?id=${encodeURIComponent(p.id)}"
+                       data-filter="${p.filterKey}">
+                        <div class="project-media">
+                            <img src="${p.cover}"
+                                 alt="${p.title}"
+                                 loading="lazy"
+                                 onerror="handlePortfolioImgError(this, '${fallback}', '${p.cover}')" />
+                        </div>
+                        <div class="project-top-bar">
+                            <span class="project-index">${num} · ${loc(p.type)}</span>
+                            <span class="project-arrow-circle" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span>${p.year}</span>
+                                <span>·</span>
+                                <span>${loc(p.duration)}</span>
+                            </div>
+                            <h3 class="project-title">${p.title}</h3>
+                            <p class="project-excerpt">${loc(p.excerpt)}</p>
+                            <div class="project-tags">${tagsHtml}</div>
+                        </div>
+                    </a>
+                `;
+            }).join("");
+        });
+    }
+
+    function initFilters() {
+        document.querySelectorAll("[data-filter-bar]").forEach((bar) => {
+            const targetId = bar.getAttribute("data-filter-bar");
+            const grid = document.getElementById(targetId);
+            if (!grid) return;
+
+            bar.querySelectorAll(".filter-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const f = btn.dataset.filter;
+                    grid.dataset.activeFilter = f;
+                    bar.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+                    grid.querySelectorAll(".project-card").forEach((card) => {
+                        const match = f === "all" || card.dataset.filter === f;
+                        card.classList.toggle("hidden-by-filter", !match);
+                    });
+                });
+            });
+        });
+    }
+
+    // --- 6. INTERACTIVE 3D PROP INSPECTOR (index.html) ---
+    let currentPropIndex = 0;
+
+    function updatePropHud() {
+        const bgWord = document.getElementById("viewerBgWord");
+        const nameEl = document.getElementById("viewerPropName");
+        const metaEl = document.getElementById("viewerPropMeta");
+        const linkEl = document.getElementById("viewerPropLink");
+        const prop = DATA.props[currentPropIndex];
+        if (!prop) return;
+
+        if (bgWord) bgWord.textContent = prop.bgWord;
+        if (nameEl) nameEl.textContent = loc(prop.name);
+        if (metaEl) metaEl.textContent = loc(prop.meta);
+        if (linkEl) {
+            if (prop.projectId) {
+                linkEl.href = `project.html?id=${encodeURIComponent(prop.projectId)}`;
+                linkEl.style.display = "inline-flex";
+            } else {
+                linkEl.style.display = "none";
+            }
+        }
+    }
+
+    function initPropInspector() {
+        const viewer = document.getElementById("portfolioViewer");
+        const dotsContainer = document.getElementById("viewerDots");
+        const prevBtn = document.getElementById("prevModel");
+        const nextBtn = document.getElementById("nextModel");
+        if (!viewer || !DATA.props.length) return;
+
+        const autoChangeMs = 7000;
+        let isHolding = false;
+        let isPointerInside = false;
+        let isManipulating = false;
+        let isVisible = false;
+        let timerId = null;
+        let started = false;
+        let preloaded = false;
+
+        function updateAutoRotate() {
+            const shouldRotate = isVisible && !isHolding && !isManipulating;
+            viewer.autoRotate = shouldRotate;
+            if (shouldRotate) viewer.setAttribute("auto-rotate", "");
+            else viewer.removeAttribute("auto-rotate");
+        }
+
+        function stopWhileManipulating() {
+            isManipulating = true;
+            clearTimeout(timerId);
+            updateAutoRotate();
+        }
+
+        function restartTimer() {
+            clearTimeout(timerId);
+            if (DATA.props.length <= 1 || isHolding || isManipulating || !isVisible) return;
+            timerId = setTimeout(() => {
+                if (!isHolding && !isManipulating && isVisible) showModel(currentPropIndex + 1);
+            }, autoChangeMs);
+        }
+
+        function showModel(index) {
+            currentPropIndex = (index + DATA.props.length) % DATA.props.length;
+            const targetSrc = DATA.props[currentPropIndex].src;
+            clearTimeout(timerId);
+
+            if (viewer.getAttribute("src") !== targetSrc) {
+                viewer.setAttribute("src", targetSrc);
+            } else {
+                updateAutoRotate();
+                restartTimer();
+            }
+
+            updatePropHud();
+
+            if (dotsContainer) {
+                dotsContainer.querySelectorAll(".viewer-dot").forEach((d, i) => {
+                    d.classList.toggle("active", i === currentPropIndex);
+                });
+            }
+        }
+
+        if (dotsContainer) {
+            dotsContainer.innerHTML = "";
+            DATA.props.forEach((_, idx) => {
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = "viewer-dot" + (idx === 0 ? " active" : "");
+                dot.setAttribute("aria-label", `View prop ${idx + 1}`);
+                dot.addEventListener("click", () => {
+                    started = true;
+                    isManipulating = false;
+                    showModel(idx);
+                    updateAutoRotate();
+                });
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        viewer.addEventListener("load", () => {
+            updateAutoRotate();
+            restartTimer();
+            if (!preloaded && DATA.props.length > 1) {
+                preloaded = true;
+                DATA.props.slice(1).forEach((p) => fetch(p.src).catch(() => {}));
+            }
+        });
+
+        viewer.addEventListener("error", () => restartTimer());
+
+        if (prevBtn) prevBtn.addEventListener("click", () => { started = true; isManipulating = false; showModel(currentPropIndex - 1); updateAutoRotate(); });
+        if (nextBtn) nextBtn.addEventListener("click", () => { started = true; isManipulating = false; showModel(currentPropIndex + 1); updateAutoRotate(); });
+
+        viewer.addEventListener("pointerenter", () => { isPointerInside = true; });
+        viewer.addEventListener("pointerdown", (e) => {
+            if (e.pointerType !== "touch") isPointerInside = true;
+            isHolding = true;
+            stopWhileManipulating();
+        });
+        viewer.addEventListener("wheel", () => { isPointerInside = true; stopWhileManipulating(); }, { passive: true });
+        viewer.addEventListener("camera-change", (ev) => {
+            if (ev.detail && ev.detail.source === "user-interaction") stopWhileManipulating();
+        });
+
+        const release = (e) => {
+            if (!isHolding) return;
+            isHolding = false;
+            if ((e && e.pointerType === "touch") || !isPointerInside) {
+                isManipulating = false;
+                updateAutoRotate();
+                restartTimer();
+            }
+        };
+        window.addEventListener("pointerup", release);
+        window.addEventListener("pointercancel", release);
+
+        viewer.addEventListener("pointerleave", () => {
+            isPointerInside = false;
+            if (!isHolding && isManipulating) {
+                isManipulating = false;
+                updateAutoRotate();
+                restartTimer();
+            }
+        });
+
+        function start() {
+            if (started) return;
+            started = true;
+            showModel(0);
+        }
+
+        if ("IntersectionObserver" in window) {
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    isVisible = entry.isIntersecting;
+                    if (isVisible) { start(); updateAutoRotate(); restartTimer(); }
+                    else { isManipulating = false; isPointerInside = false; clearTimeout(timerId); updateAutoRotate(); }
+                });
+            }, { threshold: 0.08 });
+            obs.observe(viewer);
+        } else {
+            isVisible = true;
+            start();
+        }
+
+        updatePropHud();
+    }
+
+    // --- 7. TOOLS RENDERER (index.html & about.html) ---
+    function renderTools() {
+        const prim = document.getElementById("primaryTools");
+        const sec = document.getElementById("secondaryTools");
+        if (prim) prim.innerHTML = DATA.tools.primary.map((tool) => `<span class="pill-tag accent">${tool}</span>`).join("");
+        if (sec) sec.innerHTML = DATA.tools.secondary.map((tool) => `<span class="pill-tag muted">${tool}</span>`).join("");
+    }
+
+    // --- 8. 2D GALLERY RENDERER (2d.html) ---
+    function render2DGallery() {
+        const grid = document.getElementById("art2dGrid");
+        if (!grid) return;
+
+        grid.innerHTML = DATA.art2d.map((item) => {
+            const title = loc(item.title);
+            const cat = loc(item.category);
+            const fallback = item.fallback || "";
+            return `
+                <article class="art2d-card reveal is-visible" data-lightbox-src="${item.img}" data-lightbox-fallback="${fallback}" data-lightbox-caption="${title} — ${cat}">
+                    <div class="art2d-media">
+                        <span class="zoom-badge" aria-hidden="true">+</span>
+                        <img src="${item.img}" alt="${title}" loading="lazy" onerror="handlePortfolioImgError(this, '${fallback}', '${item.img}')" />
+                    </div>
+                    <div class="art2d-info">
+                        <h3>${title}</h3>
+                        <p>${cat}</p>
+                    </div>
+                </article>
+            `;
+        }).join("");
+
+        bindLightboxTriggers();
+    }
+
+    // --- 9. PROJECT DETAIL RENDERER (project.html) ---
+    function renderProjectDetail() {
+        const root = document.getElementById("projectDetailRoot");
+        if (!root) return;
+
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+        const visibleProjects = DATA.projects.filter((p) => !p.hidden);
+        let project = DATA.projects.find((p) => p.id === id) || visibleProjects[0];
+        if (!project) return;
+
+        document.title = `${project.title} — Arnau Balasch`;
+
+        // Sibling projects in the same discipline for Previous / Next
+        const sameDisc = visibleProjects.filter((p) => p.discipline === project.discipline);
+        const curIdx = sameDisc.findIndex((p) => p.id === project.id);
+        const prevProj = sameDisc.length > 1 ? sameDisc[(curIdx - 1 + sameDisc.length) % sameDisc.length] : null;
+        const nextProj = sameDisc.length > 1 ? sameDisc[(curIdx + 1) % sameDisc.length] : null;
+        const backHref = project.discipline === "dg" ? "dg.html" : "3d.html";
+        const discLabel = project.discipline === "dg" ? t("nav_dg") : "3D";
+        const counterText = curIdx >= 0
+            ? `${discLabel} · ${String(curIdx + 1).padStart(2, "0")} / ${String(sameDisc.length).padStart(2, "0")}`
+            : discLabel;
+
+        const heroMediaHtml = project.heroVideo
+            ? `<video autoplay muted loop playsinline controls poster="${project.cover}"><source src="${project.heroVideo}" type="video/mp4" /></video>`
+            : `<img src="${project.cover}" alt="${project.title}" onerror="handlePortfolioImgError(this, '${project.fallbackCover || ""}', '${project.cover}')" />`;
+
+        const artstationBtn = project.artstation
+            ? `<div class="sidebar-block"><a class="btn-primary" style="width:100%;" href="${project.artstation}" target="_blank" rel="noopener noreferrer">${t("btn_artstation")} ↗</a></div>`
+            : "";
+
+        const modelViewerBlock = project.model
+            ? `
+                <section>
+                    <h2 class="content-block-title">${t("proj_viewer_title")}</h2>
+                    <div class="viewer-stage" style="height:460px; background:var(--surface); border-radius:var(--radius-md); border:1px solid var(--border-subtle);">
+                        <model-viewer src="${project.model}" alt="${project.title} 3D Model" auto-rotate camera-controls bounds="tight" shadow-intensity="1" interaction-prompt="none"></model-viewer>
+                    </div>
+                </section>
+            `
+            : "";
+
+        const stepsBlock = (project.steps && project.steps.length)
+            ? `
+                <section>
+                    <h2 class="content-block-title">${t("proj_process_title")}</h2>
+                    <div class="steps-grid">
+                        ${project.steps.map((s) => `
+                            <article class="step-card" data-lightbox-src="${s.img}" data-lightbox-fallback="" data-lightbox-caption="${loc(s.title)} — ${loc(s.desc)}">
+                                <div class="step-media">
+                                    <img src="${s.img}" alt="${loc(s.title)}" loading="lazy" onerror="handlePortfolioImgError(this, '', '${s.img}')" />
+                                </div>
+                                <div class="step-caption">
+                                    <strong>${loc(s.title)}</strong>
+                                    <span>${loc(s.desc)}</span>
+                                </div>
+                            </article>
+                        `).join("")}
+                    </div>
+                </section>
+            `
+            : "";
+
+        const galleryBlock = (project.gallery && project.gallery.length)
+            ? `
+                <section>
+                    <h2 class="content-block-title">${t("proj_gallery_title")}</h2>
+                    <div class="gallery-grid">
+                        ${project.gallery.map((g) => `
+                            <figure class="gallery-item ${g.wide ? "wide" : ""}" data-lightbox-src="${g.img}" data-lightbox-fallback="${g.fallback || ""}" data-lightbox-caption="${loc(g.caption)}">
+                                <span class="zoom-badge" aria-hidden="true">+</span>
+                                <img src="${g.img}" alt="${loc(g.caption)}" loading="lazy" onerror="handlePortfolioImgError(this, '${g.fallback || ""}', '${g.img}')" />
+                            </figure>
+                        `).join("")}
+                    </div>
+                </section>
+            `
+            : "";
+
+        const pagerHtml = (prevProj || nextProj)
+            ? `
+                <nav class="project-pager" aria-label="Project navigation">
+                    ${prevProj ? `<a class="pager-link prev" href="project.html?id=${encodeURIComponent(prevProj.id)}"><span class="pager-label">← ${t("pager_prev")}</span><span class="pager-title">${prevProj.title}</span></a>` : `<div></div>`}
+                    ${nextProj ? `<a class="pager-link next" href="project.html?id=${encodeURIComponent(nextProj.id)}"><span class="pager-label">${t("pager_next")} →</span><span class="pager-title">${nextProj.title}</span></a>` : `<div></div>`}
+                </nav>
+            `
+            : "";
+
+        root.innerHTML = `
+            <div class="project-topbar">
+                <a class="back-link" href="${backHref}">← ${t("proj_back")}</a>
+                <span class="pill-tag accent">${counterText}</span>
+            </div>
+
+            <div class="project-hero-media">${heroMediaHtml}</div>
+
+            <div class="project-headline">
+                <div>
+                    <span class="eyebrow">${loc(project.type)} · ${project.year}</span>
+                    <h1>${project.title}</h1>
+                </div>
+                <div class="project-tags">
+                    ${project.software.map((s) => `<span class="pill-tag">${s}</span>`).join("")}
+                </div>
+            </div>
+
+            <div class="project-split">
+                <aside class="project-sidebar">
+                    <div class="sidebar-block">
+                        <h3>${t("proj_overview")}</h3>
+                        <p>${loc(project.description)}</p>
+                    </div>
+                    <div class="sidebar-block">
+                        <h3>${t("proj_role")}</h3>
+                        <p>${loc(project.role)}</p>
+                    </div>
+                    <div class="sidebar-block">
+                        <h3>${t("proj_specs")}</h3>
+                        <ul class="specs-list">
+                            <li><span>${t("spec_year")}</span><span>${project.year}</span></li>
+                            <li><span>${t("spec_duration")}</span><span>${loc(project.duration)}</span></li>
+                            <li><span>${t("spec_type")}</span><span>${loc(project.type)}</span></li>
+                            <li><span>${t("spec_team")}</span><span>${loc(project.team)}</span></li>
+                        </ul>
+                    </div>
+                    ${artstationBtn}
+                </aside>
+
+                <div class="project-content">
+                    ${modelViewerBlock}
+                    ${stepsBlock}
+                    ${galleryBlock}
+                </div>
+            </div>
+
+            ${pagerHtml}
+        `;
+
+        bindLightboxTriggers();
+    }
+
+    // --- 10. LIGHTBOX MODAL ---
+    function openLightbox(src, fallback, caption) {
+        const lb = document.getElementById("lightbox");
+        const img = document.getElementById("lightboxImg");
+        const cap = document.getElementById("lightboxCaption");
+        if (!lb || !img) return;
+
+        img.onerror = () => {
+            if (fallback && img.src.indexOf(fallback) === -1) img.src = fallback;
+        };
+        img.src = src;
+        img.alt = caption || "";
+        if (cap) cap.textContent = caption || "";
+        lb.classList.add("open");
+    }
+
+    function closeLightbox() {
+        const lb = document.getElementById("lightbox");
+        if (lb) lb.classList.remove("open");
+    }
+
+    function bindLightboxTriggers() {
+        document.querySelectorAll("[data-lightbox-src]").forEach((el) => {
+            if (el.dataset.lbBound) return;
+            el.dataset.lbBound = "1";
+            el.addEventListener("click", () => {
+                const imgEl = el.querySelector("img");
+                // Only open if an image actually loaded
+                if (imgEl && imgEl.style.display === "none") return;
+                const activeSrc = (imgEl && imgEl.currentSrc) ? imgEl.currentSrc : el.dataset.lightboxSrc;
+                openLightbox(activeSrc, el.dataset.lightboxFallback, el.dataset.lightboxCaption);
+            });
+        });
+    }
+
+    function initLightbox() {
+        const lb = document.getElementById("lightbox");
+        const closeBtn = document.getElementById("lightboxClose");
+        if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+        if (lb) lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+    }
+
+    // --- 11. COPY EMAIL & CONTACT FORM (MAILTO) ---
+    function initContact() {
+        document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const email = DATA.email;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(email).then(() => {
+                        btn.textContent = t("btn_copied");
+                        setTimeout(() => { btn.textContent = t("btn_copy"); }, 2200);
+                    }).catch(() => {});
+                }
+            });
+        });
+
+        document.querySelectorAll(".contact-form").forEach((form) => {
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const name = (form.querySelector("[name='name']")?.value || "").trim();
+                const email = (form.querySelector("[name='email']")?.value || "").trim();
+                const msg = (form.querySelector("[name='message']")?.value || "").trim();
+                const subject = encodeURIComponent(`Portfolio Contact — ${name || "New Message"}`);
+                const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
+                window.location.href = `mailto:${DATA.email}?subject=${subject}&body=${body}`;
+            });
+        });
+    }
+
+    // --- BOOTSTRAP ---
+    document.addEventListener("DOMContentLoaded", () => {
+        initDust();
+        initNav();
+        renderTools();
+        initFilters();
+        initPropInspector();
+        initLightbox();
+        initContact();
+        setLanguage(currentLang);
+        initReveal();
+
+        const bgVideo = document.getElementById("bgVideo");
+        if (bgVideo) bgVideo.play().catch(() => {});
+    });
+})();
