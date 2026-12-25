@@ -1,10 +1,16 @@
 /* ==========================================================================
    ARNAU BALASCH — PORTFOLIO DATA & TRANSLATIONS (EN / CA / ES)
-   Edita aquí els projectes, els 3 props del visor 3D i els textos.
+   Edita aquí els projectes, els 3 props, les eines i l'enllaç de Formspree.
    ========================================================================== */
 
 window.PORTFOLIO_DATA = {
     email: "arnaubalasch0506@gmail.com",
+
+    /* Quan tinguis el teu compte de Formspree (https://formspree.io), enganxa
+       aquí el teu endpoint (ex: "https://formspree.io/f/xxxxxxxx").
+       Mentre estigui buit, el formulari obrirà el gestor de correu preomplert. */
+    formspreeEndpoint: "",
+
     socials: {
         linkedin: "https://www.linkedin.com/in/arnaubalasch/",
         artstation: "https://www.artstation.com/balar05",
@@ -12,40 +18,55 @@ window.PORTFOLIO_DATA = {
     },
 
     tools: {
-        primary: ["Maya", "ZBrush", "Substance 3D Painter", "Unity", "Photoshop", "DaVinci Resolve"],
-        secondary: ["Unreal Engine", "Figma", "Canva"]
+        primary: [
+            { code: "MY", name: "Maya" },
+            { code: "ZB", name: "ZBrush" },
+            { code: "SP", name: "Substance 3D Painter" },
+            { code: "UN", name: "Unity" },
+            { code: "PS", name: "Photoshop" },
+            { code: "DR", name: "DaVinci Resolve" }
+        ],
+        secondary: [
+            { code: "UE", name: "Unreal Engine" },
+            { code: "FG", name: "Figma" },
+            { code: "CV", name: "Canva" }
+        ]
     },
 
     /* ----------------------------------------------------------------------
-       INTERACTIVE 3D PROP INSPECTOR (models/model.glb, model2.glb, model3.glb)
-       Canvia el 'name', 'meta' i 'projectId' amb els noms reals dels teus 3 props.
+       INTERACTIVE 3D PROP STAGE (models/model.glb, model2.glb, model3.glb)
+       'previewImg' és opcional: si hi poses una captura PNG amb fons transparent
+       del prop (ex: "img/3d/prop_axe.png"), es veurà treure el cap pels costats.
        ---------------------------------------------------------------------- */
     props: [
         {
             src: "models/model.glb",
-            bgWord: "PROP 01",
-            name: { en: "Stylized Prop 01", ca: "Prop Estilitzat 01", es: "Prop Estilizado 01" },
-            meta: { en: "Game-Ready Asset · Maya & Substance 3D Painter", ca: "Asset Game-Ready · Maya i Substance 3D Painter", es: "Asset Game-Ready · Maya y Substance 3D Painter" },
+            previewImg: "",
+            bgWord: "AXE",
+            name: { en: "Stylized Axe", ca: "Destral Estilitzada", es: "Hacha Estilizada" },
+            meta: { en: "Game-Ready Prop · Maya & Substance 3D Painter", ca: "Prop Game-Ready · Maya i Substance 3D Painter", es: "Prop Game-Ready · Maya y Substance 3D Painter" },
             projectId: "medieval-tavern"
         },
         {
             src: "models/model2.glb",
+            previewImg: "",
             bgWord: "PROP 02",
             name: { en: "Stylized Prop 02", ca: "Prop Estilitzat 02", es: "Prop Estilizado 02" },
-            meta: { en: "Game-Ready Asset · PBR Textures", ca: "Asset Game-Ready · Textures PBR", es: "Asset Game-Ready · Texturas PBR" },
+            meta: { en: "Game-Ready Prop · Stylized PBR Materials", ca: "Prop Game-Ready · Materials PBR Estilitzats", es: "Prop Game-Ready · Materiales PBR Estilizados" },
             projectId: "son-of-ithaca"
         },
         {
             src: "models/model3.glb",
+            previewImg: "",
             bgWord: "PROP 03",
             name: { en: "Stylized Prop 03", ca: "Prop Estilitzat 03", es: "Prop Estilizado 03" },
-            meta: { en: "Game-Ready Asset · Stylized Sculpt & Bake", ca: "Asset Game-Ready · Esculpit i Bake", es: "Asset Game-Ready · Esculpido y Bake" },
+            meta: { en: "Game-Ready Prop · Sculpt & Bake", ca: "Prop Game-Ready · Esculpit i Bake", es: "Prop Game-Ready · Esculpido y Bake" },
             projectId: "medieval-tavern"
         }
     ],
 
     /* ----------------------------------------------------------------------
-       PROJECTS DATABASE (3D + GRAPHIC DESIGN)
+       PROJECTS DATABASE (img/3d/ per a 3D · img/dg/ per a Disseny Gràfic)
        Quan acabis 'Medieval Alley' o el 'TFG', canvia hidden: true -> false.
        ---------------------------------------------------------------------- */
     projects: [
@@ -55,22 +76,16 @@ window.PORTFOLIO_DATA = {
             discipline: "3d",
             filterKey: "environment",
             hidden: false,
-            priority: "high",
             spanClass: "span-7",
             title: "Son of Ithaca",
             year: "2026",
             duration: { en: "4 months", ca: "4 mesos", es: "4 meses" },
-            type: { en: "Videogame · Props & Environment", ca: "Videojoc · Props i Entorn", es: "Videojuego · Props y Entorno" },
+            type: { en: "3D Environment & Props", ca: "Entorn 3D i Props", es: "Entorno 3D y Props" },
             software: ["Maya", "ZBrush", "Substance 3D Painter", "Wave Engine"],
             artstation: "https://www.artstation.com/artwork/Wdl30G",
             cover: "img/3d/son_of_ithaca_cover.jpg",
-            heroVideo: "", // Opcional: posa "img/3d/son_of_ithaca_loop.mp4" si tens vídeo
-            model: "",     // Opcional: posa "models/model2.glb" si vols un visor dins la fitxa
-            excerpt: {
-                en: "Action-adventure game based on The Odyssey. Stylized props, modular architecture, custom moss tools in Substance, and level dressing in our custom Wave Engine.",
-                ca: "Videojoc d'acció i aventura basat en L'Odissea. Props estilitzats, arquitectura modular, eines pròpies de molsa a Substance i integració al motor propi Wave Engine.",
-                es: "Videojuego de acción y aventura basado en La Odisea. Props estilizados, arquitectura modular, herramientas propias de musgo en Substance e integración en Wave Engine."
-            },
+            heroVideo: "", // Opcional: "img/3d/son_of_ithaca_loop.mp4"
+            model: "",     // Opcional: "models/model2.glb"
             description: {
                 en: "Son of Ithaca is an action-adventure game inspired by The Odyssey, where you play as Telemachus searching for his lost father, Odysseus. Guided by Athena, goddess of wisdom, players explore a mysterious island to earn divine powers through equippable masks, unlock the portal to the Underworld, and face the final trials.",
                 ca: "Son of Ithaca és un videojoc d'acció i aventura inspirat en L'Odissea, on encarnes Telèmac a la recerca del seu pare desaparegut, Odisseu. Amb l'ajuda d'Atena, explores una illa misteriosa per aconseguir poders divins mitjançant màscares equipables, obrir el portal a l'Inframon i afrontar els reptes finals.",
@@ -110,23 +125,17 @@ window.PORTFOLIO_DATA = {
             discipline: "3d",
             filterKey: "environment",
             hidden: false,
-            priority: "high",
             spanClass: "span-5",
             title: "Medieval Tavern",
             year: "2025",
             duration: { en: "3 weeks", ca: "3 setmanes", es: "3 semanas" },
-            type: { en: "Environment", ca: "Entorn 3D", es: "Entorno 3D" },
+            type: { en: "3D Environment", ca: "Entorn 3D", es: "Entorno 3D" },
             software: ["Unity", "Maya", "ZBrush", "Substance 3D Painter"],
             artstation: "https://www.artstation.com/artwork/WdlrLQ",
             cover: "img/3d/tavern_cover.jpg",
             fallbackCover: "img/portada_3d.jpg",
             heroVideo: "", // Opcional: "img/3d/tavern_loop.mp4"
             model: "",     // Opcional: "models/model.glb"
-            excerpt: {
-                en: "Warm stylized tavern built in Unity. Low/high-poly props, tileable textures, 2D floorplan design, particle systems, and full baked lightmaps.",
-                ca: "Taverna medieval estilitzada muntada a Unity. Props low/high poly, textures tileables, plànol 2D, sistema de partícules i il·luminació amb lightmaps.",
-                es: "Taberna medieval estilizada montada en Unity. Props low/high poly, texturas tileables, plano 2D, sistema de partículas e iluminación con lightmaps."
-            },
             description: {
                 en: "Created as the final assignment for the 3D Environments course in the degree, developed collaboratively with three classmates (Martí Mira, Marc Blánquez, and Manel Montes). The goal was to build an atmospheric, game-ready medieval interior with warm candlelit mood and cohesive stylized texturing.",
                 ca: "Creat com a projecte final de l'assignatura d'Entorns 3D del grau, juntament amb tres companys (Martí Mira, Marc Blánquez i Manel Montes). L'objectiu era construir un interior medieval preparat per a motor, amb atmosfera càlida d'espelmes i texturitzat estilitzat coherent.",
@@ -166,7 +175,6 @@ window.PORTFOLIO_DATA = {
             discipline: "3d",
             filterKey: "character",
             hidden: false,
-            priority: "low",
             spanClass: "span-12",
             title: "Dry Bowser",
             year: "2024",
@@ -177,13 +185,8 @@ window.PORTFOLIO_DATA = {
             cover: "img/3d/dry_bowser_cover.jpg",
             heroVideo: "",
             model: "",
-            excerpt: {
-                en: "High-detail character sculpt and polypaint created entirely in ZBrush from reference, focusing on skeletal forms, shell silhouettes, and stylized proportions.",
-                ca: "Esculpit de personatge i pintat creats íntegrament a ZBrush a partir de referències, enfocat en anatomia òssia, silueta i proporcions estilitzades.",
-                es: "Esculpido de personaje y pintado creados íntegramente en ZBrush a partir de referencias, centrado en anatomía ósea, silueta y proporciones estilizadas."
-            },
             description: {
-                en: "Created as an assignment for the 3D Modeling course during the degree. Dry Bowser was sculpted and painted entirely in ZBrush using turnaround and character references, serving as an exercise in organic hard-surface forms, bony anatomy, and bold silhouette readability.",
+                en: "Created as an assignment for the 3D Modeling course during the degree. Dry Bowser was sculpted and polypainted entirely in ZBrush using turnaround and character references, focusing on skeletal anatomy, shell silhouette, and bold stylized proportions.",
                 ca: "Creat com a pràctica de l'assignatura de Modelat 3D del grau. Dry Bowser va ser esculpit i pintat completament a ZBrush a partir de referències visuals, treballant formes òssies, closca, proporcions i força de silueta.",
                 es: "Creado como práctica de la asignatura de Modelado 3D del grado. Dry Bowser fue esculpido y pintado íntegramente en ZBrush a partir de referencias visuales, trabajando formas óseas, caparazón, proporciones y silueta."
             },
@@ -200,12 +203,11 @@ window.PORTFOLIO_DATA = {
             ]
         },
         {
-            /* OCULT FINS QUE L'ACABIS — Canvia hidden: false i ajusta spanClass de Dry Bowser a span-5 i aquest a span-7 */
+            /* OCULT FINS QUE L'ACABIS — Canvia hidden: false (i posa spanClass: "span-5" a Dry Bowser) */
             id: "medieval-alley",
             discipline: "3d",
-            filterKey: "prop",
+            filterKey: "environment",
             hidden: true,
-            priority: "medium",
             spanClass: "span-7",
             title: "Medieval Alley",
             year: "2026",
@@ -216,11 +218,6 @@ window.PORTFOLIO_DATA = {
             cover: "img/3d/medieval_alley_cover.jpg",
             heroVideo: "",
             model: "",
-            excerpt: {
-                en: "Stylized medieval vignette assembled in Unity showcasing hero props, atmospheric lighting, and composition.",
-                ca: "Petita escena medieval muntada a Unity amb props protagonistes, il·luminació atmosfèrica i composició.",
-                es: "Escena medieval montada en Unity con props protagonistas, iluminación atmosférica y composición."
-            },
             description: { en: "Details coming soon.", ca: "Detalls pròximament.", es: "Detalles próximamente." },
             role: { en: "Solo Project", ca: "Projecte individual", es: "Proyecto individual" },
             team: { en: "Solo Project", ca: "Projecte individual", es: "Proyecto individual" },
@@ -234,7 +231,6 @@ window.PORTFOLIO_DATA = {
             discipline: "dg",
             filterKey: "branding",
             hidden: false,
-            priority: "high",
             spanClass: "span-7",
             title: "Farigola — Brandbook",
             year: "2025",
@@ -246,20 +242,15 @@ window.PORTFOLIO_DATA = {
             fallbackCover: "img/portada_dg.jpg",
             heroVideo: "",
             model: "",
-            excerpt: {
-                en: "Complete visual identity manual and brandbook system: logo construction, botanical pattern language, typography hierarchy, color palette, and stationery applications.",
-                ca: "Manual complet d'identitat visual i brandbook: construcció de marca, patró botànic, jerarquia tipogràfica, paleta cromàtica i aplicacions de papereria.",
-                es: "Manual completo de identidad visual y brandbook: construcción de marca, patrón botánico, jerarquía tipográfica, paleta cromática y aplicaciones de papelería."
-            },
             description: {
-                en: "A comprehensive brand identity project built around organic simplicity and Mediterranean warmth. The brandbook defines logo usage rules, grid systems, color combinations, custom repeating patterns, and real-world stationery mockups designed for clear, timeless communication.",
-                ca: "Projecte integral d'identitat de marca basat en la senzillesa orgànica i l'essència mediterrània. El brandbook estableix les normes d'ús del logotip, retícules, paleta de colors, patrons gràfics propis i aplicacions reals de papereria.",
-                es: "Proyecto integral de identidad de marca basado en la sencillez orgánica y la esencia mediterránea. El brandbook define las normas de uso del logotipo, retículas, paleta cromática, patrones propios y aplicaciones reales de papelería."
+                en: "Complete visual identity manual and brandbook system built around organic simplicity and Mediterranean character. Defines logo rules, grid systems, color palette, custom botanical patterns, and stationery applications.",
+                ca: "Manual complet d'identitat visual i brandbook basat en la senzillesa orgànica i l'essència mediterrània. Estableix normes d'ús del logotip, retícules, paleta de colors, patrons botànics propis i aplicacions de papereria.",
+                es: "Manual completo de identidad visual y brandbook basado en la sencillez orgánica y la esencia mediterránea. Define normas de uso del logotipo, retículas, paleta cromática, patrones botánicos y aplicaciones de papelería."
             },
             role: {
-                en: "Brand strategy translation, visual identity design, pattern creation, editorial layout of the brandbook, and mockup presentation. (Edita aquest text a js/data.js amb els detalls exactes).",
-                ca: "Disseny d'identitat visual, creació del patró gràfic, maquetació editorial del brandbook i presentació en mockups. (Edita aquest text a js/data.js amb els detalls exactes).",
-                es: "Diseño de identidad visual, creación de patrones, maquetación editorial del brandbook y presentación en mockups. (Edita este texto en js/data.js con los detalles exactos)."
+                en: "Visual identity design, botanical pattern creation, editorial layout of the brandbook, and stationery mockups. (Edita els detalls finals a js/data.js).",
+                ca: "Disseny d'identitat visual, creació del patró botànic, maquetació editorial del brandbook i presentació en mockups. (Edita els detalls finals a js/data.js).",
+                es: "Diseño de identidad visual, creación del patrón botánico, maquetación editorial del brandbook y presentación en mockups. (Edita los detalles finales en js/data.js)."
             },
             team: { en: "Solo Project", ca: "Projecte individual", es: "Proyecto individual" },
             steps: [
@@ -290,31 +281,25 @@ window.PORTFOLIO_DATA = {
             discipline: "dg",
             filterKey: "sports",
             hidden: false,
-            priority: "high",
             spanClass: "span-5",
             title: "La Seu FC",
             year: "2025",
             duration: { en: "Club Visual Design", ca: "Disseny Visual del Club", es: "Diseño Visual del Club" },
-            type: { en: "Sports Branding & Social Media", ca: "Disseny Esportiu i Xarxes", es: "Diseño Deportivo y Redes" },
+            type: { en: "Sports Identity & Social Media", ca: "Identitat Esportiva i Xarxes", es: "Identidad Deportiva y Redes" },
             software: ["Photoshop", "Figma", "Canva"],
             artstation: "",
             cover: "img/dg/laseufc_cover.jpg",
             heroVideo: "",
             model: "",
-            excerpt: {
-                en: "Complete visual communication and graphic design package created for La Seu FC: matchday graphics, social media templates, posters, and cohesive club identity.",
-                ca: "Sistema complet de comunicació visual i disseny gràfic per a La Seu FC: cartells de partit, plantilles de xarxes socials i identitat coherent del club.",
-                es: "Sistema completo de comunicación visual y diseño gráfico para La Seu FC: carteles de partido, plantillas de redes sociales e identidad coherente del club."
-            },
             description: {
-                en: "Real-world graphic design work developed for football club La Seu FC. Focused on creating a bold, recognizable visual system capable of scaling smoothly across weekly matchday announcements, results, lineups, posters, and club communications.",
-                ca: "Treball real de disseny gràfic desenvolupat per al club de futbol La Seu FC. Enfocat a crear un sistema visual reconeixible i dinàmic per a anuncis de partit, resultats, convocatòries, cartelleria i comunicació del club.",
-                es: "Trabajo real de diseño gráfico desarrollado para el club de fútbol La Seu FC. Enfocado en crear un sistema visual reconocible y dinámico para anuncios de partido, resultados, convocatorias, cartelería y comunicación del club."
+                en: "Real-world graphic design work developed for football club La Seu FC. Built around a cohesive, bold visual system tailored for weekly matchday announcements, results, lineups, posters, and club communications.",
+                ca: "Treball real de disseny gràfic desenvolupat per al club de futbol La Seu FC. Basat en un sistema visual reconeixible i dinàmic per a cartells de partit, resultats, convocatòries i comunicació del club.",
+                es: "Trabajo real de diseño gráfico desarrollado para el club de fútbol La Seu FC. Basado en un sistema visual reconocible y dinámico para carteles de partido, resultados, convocatorias y comunicación del club."
             },
             role: {
-                en: "Art direction, social media template architecture, matchday posters, typography hierarchy, and ongoing visual assets for the club. (Edita aquest text a js/data.js amb els detalls exactes).",
-                ca: "Direcció d'art, sistema de plantilles per a xarxes socials, cartells de partit, jerarquia tipogràfica i peces visuals del club. (Edita aquest text a js/data.js amb els detalls exactes).",
-                es: "Dirección de arte, sistema de plantillas para redes sociales, carteles de partido, jerarquía tipográfica y piezas visuales del club. (Edita este texto en js/data.js con los detalles exactos)."
+                en: "Art direction, modular social media template system, matchday posters, typography hierarchy, and club visual assets. (Edita els detalls finals a js/data.js).",
+                ca: "Direcció d'art, sistema modular de plantilles per a xarxes socials, cartells de partit, jerarquia tipogràfica i peces del club. (Edita els detalls finals a js/data.js).",
+                es: "Dirección de arte, sistema modular de plantillas para redes sociales, carteles de partido, jerarquía tipográfica y piezas del club. (Edita los detalles finales en js/data.js)."
             },
             team: { en: "Client Project · La Seu FC", ca: "Projecte real · La Seu FC", es: "Proyecto real · La Seu FC" },
             steps: [
@@ -326,7 +311,7 @@ window.PORTFOLIO_DATA = {
                 {
                     img: "img/dg/laseufc_step2.jpg",
                     title: { en: "02 · Matchday & Results", ca: "02 · Cartells de Partit i Resultats", es: "02 · Carteles de Partido y Resultados" },
-                    desc: { en: "High-contrast compositions designed to stand out on mobile feeds.", ca: "Composicions d'alt contrast pensades per destacar a les xarxes.", es: "Composiciones de alto contraste pensadas para destacar en redes." }
+                    desc: { en: "High-contrast compositions designed for mobile feeds and print posters.", ca: "Composicions d'alt contrast pensades per a xarxes i cartelleria.", es: "Composiciones de alto contraste pensadas para redes y cartelería." }
                 }
             ],
             gallery: [
@@ -341,7 +326,6 @@ window.PORTFOLIO_DATA = {
             discipline: "dg",
             filterKey: "branding",
             hidden: true,
-            priority: "high",
             spanClass: "span-12",
             title: "TFG — Final Degree Project",
             year: "2026",
@@ -352,7 +336,6 @@ window.PORTFOLIO_DATA = {
             cover: "img/dg/tfg_cover.jpg",
             heroVideo: "",
             model: "",
-            excerpt: { en: "Major graphic design project coming soon.", ca: "Gran projecte de disseny gràfic pròximament.", es: "Gran proyecto de diseño gráfico próximamente." },
             description: { en: "Coming soon.", ca: "Pròximament.", es: "Próximamente." },
             role: { en: "Solo Project", ca: "Projecte individual", es: "Proyecto individual" },
             team: { en: "CITM – UPC", ca: "CITM – UPC", es: "CITM – UPC" },
@@ -363,14 +346,13 @@ window.PORTFOLIO_DATA = {
 
     /* ----------------------------------------------------------------------
        2D ART GALLERY ITEMS (2d.html)
-       Substitueix títols i afegeix les imatges a img/2d/
        ---------------------------------------------------------------------- */
     art2d: [
         {
             img: "img/2d/2d_01.jpg",
             fallback: "img/portada_2d.jpg",
             title: { en: "2D Game Art & Environment", ca: "Art 2D i Escenari de Videojoc", es: "Arte 2D y Escenario de Videojuego" },
-            category: { en: "2025 · Game Art & Characters", ca: "2025 · Art de Videojoc i Personatges", es: "2025 · Arte de Videojuego y Personajes" }
+            category: { en: "2025 · Game Art", ca: "2025 · Art de Videojoc", es: "2025 · Arte de Videojuego" }
         },
         {
             img: "img/2d/2d_02.jpg",
@@ -379,8 +361,8 @@ window.PORTFOLIO_DATA = {
         },
         {
             img: "img/2d/2d_03.jpg",
-            title: { en: "Illustration Piece", ca: "Peça d'Il·lustració", es: "Pieza de Ilustración" },
-            category: { en: "2024 · Digital Illustration", ca: "2024 · Il·lustració Digital", es: "2024 · Ilustración Digital" }
+            title: { en: "Digital Illustration", ca: "Il·lustració Digital", es: "Ilustración Digital" },
+            category: { en: "2024 · Illustration", ca: "2024 · Il·lustració", es: "2024 · Ilustración" }
         }
     ],
 
@@ -396,43 +378,44 @@ window.PORTFOLIO_DATA = {
             nav_about: "About",
             nav_contact: "Contact",
 
+            hero_role: "3D Prop & Environment Artist",
             hero_cta: "View Projects",
+            hero_scroll: "Scroll",
 
-            sec_selected_eyebrow: "Selected Work",
-            sec_selected_title: "Featured 3D Projects",
-            sec_selected_sub: "Game-ready environments, stylized props, and character work crafted for real-time engines.",
+            sec_projects_title: "Projects",
             filter_all: "All",
             filter_env: "Environments",
-            filter_props: "Props",
             filter_char: "Character",
-            btn_all_3d: "All 3D Work",
+            btn_all_projects: "All 3D Projects",
 
-            sec_props_eyebrow: "Interactive Showcase",
-            sec_props_title: "3D Prop Inspector",
-            sec_props_sub: "Drag to inspect real-time models, silhouette, and stylized PBR materials up close.",
+            sec_props_title: "Props",
             viewer_hint: "Drag to rotate · Scroll to zoom",
+            prop_prev_label: "Previous",
+            prop_next_label: "Next",
             btn_view_project: "View Project",
 
-            sec_disc_eyebrow: "Beyond 3D",
-            sec_disc_title: "Other Disciplines",
+            sec_disc_eyebrow: "Other Disciplines",
+            disc_2d_tag: "01 / 2D Art",
             disc_2d_title: "2D Art",
-            disc_2d_desc: "Illustrations, game art assets, and visual exploration.",
+            disc_2d_desc: "Game art assets, visual layouts, and digital illustration.",
+            disc_dg_tag: "02 / Visual Identity",
             disc_dg_title: "Graphic Design",
-            disc_dg_desc: "Brandbooks, sports identity, posters, and clear visual communication.",
+            disc_dg_desc: "Brandbooks, sports identity for La Seu FC, and structured visual design.",
             btn_explore: "Explore",
 
-            sec_artist_eyebrow: "Meet the Artist",
-            sec_artist_title: "Arnau Balasch",
-            artist_bio: "I am a 3D artist and graphic designer finishing a Bachelor's Degree in Video Game Design and Development at CITM (UPC). On the 3D side, I specialize in creating stylized environments and props that bring game worlds to life. On the graphic design side, I enjoy crafting clear, engaging visuals that communicate ideas effectively. Outside of work, I love playing football, listening to music, and playing video games—all of which inspire my projects as I aim to immerse the audience.",
+            about_hi: "Hi,",
+            about_im: "I'm",
+            artist_bio_p1: "I am a 3D artist and graphic designer finishing a Bachelor's Degree in Video Game Design and Development at CITM (UPC). On the 3D side, I specialize in creating stylized environments and props that bring game worlds to life.",
+            artist_bio_p2: "On the graphic design side, I enjoy crafting clear, engaging visuals that communicate ideas effectively. Outside of work, I love playing football, listening to music, and playing video games—all of which inspire my projects as I aim to immerse the audience.",
             tools_primary_label: "Main Tools",
             tools_secondary_label: "Secondary Tools",
-            btn_more_about: "More about me",
+            btn_more_about: "Full About & Education",
 
-            contact_eyebrow: "Get in Touch",
-            contact_title: "Let's work together",
-            contact_desc: "Currently open to internship opportunities in 3D Environment/Prop Art and Graphic Design. Feel free to reach out directly by email or through the form.",
+            contact_eyebrow: "Contact",
+            contact_title: "Let's work together.",
+            contact_desc: "Open to internship opportunities in 3D Environment / Prop Art and Graphic Design. Write directly by email or send a message below.",
             btn_copy: "Copy",
-            btn_copied: "Copied!",
+            btn_copied: "Copied",
             form_name: "Name",
             form_email: "Email",
             form_msg: "Message",
@@ -440,35 +423,38 @@ window.PORTFOLIO_DATA = {
             form_email_ph: "you@studio.com",
             form_msg_ph: "Tell me about your team, project, or internship opportunity...",
             form_submit: "Send Message",
-            form_note: "Opens your default email client pre-filled with your message.",
+            form_note_mailto: "Opens your email client pre-filled.",
+            form_sending: "Sending...",
+            form_sent: "Message sent. Thank you!",
+            form_error: "Could not send. Please email me directly.",
 
             page_3d_eyebrow: "3D Portfolio",
             page_3d_title: "3D Environments &",
             page_3d_title_accent: "Props",
-            page_3d_lead: "Stylized game-ready environments, modular architecture, props, and character sculpts developed in Maya, ZBrush, Substance 3D Painter, Unity, and custom engines.",
+            page_3d_lead: "Stylized game-ready environments, modular architecture, props, and character sculpts built in Maya, ZBrush, Substance 3D Painter, Unity, and custom engines.",
 
             page_dg_eyebrow: "Graphic Design Portfolio",
             page_dg_title: "Graphic Designer &",
             page_dg_title_accent: "Visual Artist",
             page_dg_lead: "Clear, structured visual communication across brandbooks, visual identity systems, and sports club design—enhanced by 3D production skills.",
             dg_cta_work: "View Design Projects",
-            dg_bonus_eyebrow: "Additional Skillset",
-            dg_bonus_title: "Need 3D visuals, mockups, or stylized assets too?",
-            dg_bonus_desc: "Alongside graphic design and branding, I create stylized 3D environments and props—ideal for bespoke product visuals and cross-disciplinary teams.",
-            dg_bonus_btn: "Explore 3D Portfolio",
+            dg_bonus_eyebrow: "Cross-Disciplinary Skillset",
+            dg_bonus_title: "Also creating 3D assets, scenes & stylized visuals.",
+            dg_bonus_desc: "Alongside branding and graphic design, I model and light stylized 3D environments and props—ideal for custom visual campaigns and multidisciplinary studios.",
+            dg_bonus_btn: "View 3D Portfolio",
 
             page_2d_eyebrow: "2D Art Gallery",
             page_2d_title: "2D Art &",
             page_2d_title_accent: "Visuals",
-            page_2d_lead: "2D game art, character sprites, layouts, and illustration pieces. Click any piece to view full screen.",
+            page_2d_lead: "2D game art, layouts, and illustration studies. Click any frame to inspect full screen.",
 
-            about_eyebrow: "About Me",
+            about_eyebrow: "About",
             about_title: "Bridging 3D Worlds &",
             about_title_accent: "Graphic Design",
-            about_edu_eyebrow: "Education",
+            about_edu_label: "Education",
             about_edu_title: "Bachelor's Degree in Video Game Design & Development",
             about_edu_place: "CITM — Universitat Politècnica de Catalunya (UPC)",
-            about_edu_desc: "Focused on 3D environments, prop pipelines, real-time lighting, stylized texturing, visual communication, and multidisciplinary team production.",
+            about_edu_desc: "Focused on stylized 3D environments, prop pipelines, real-time lighting, PBR texturing, visual communication, and multidisciplinary team production.",
             about_love_eyebrow: "Outside the Screen",
             about_love_title: "What Inspires Me",
             love_1_title: "Football",
@@ -481,7 +467,7 @@ window.PORTFOLIO_DATA = {
             proj_back: "Back to Portfolio",
             proj_overview: "Overview",
             proj_role: "My Role",
-            proj_specs: "Project Details",
+            proj_specs: "Specifications",
             spec_year: "Year",
             spec_duration: "Duration",
             spec_type: "Category",
@@ -501,51 +487,55 @@ window.PORTFOLIO_DATA = {
             nav_about: "Sobre mi",
             nav_contact: "Contacte",
 
+            hero_role: "Artista 3D de Props i Entorns",
             hero_cta: "Veure Projectes",
+            hero_scroll: "Baixar",
 
-            sec_selected_eyebrow: "Treballs Seleccionats",
-            sec_selected_title: "Projectes 3D Destacats",
-            sec_selected_sub: "Entorns preparats per a motor, props estilitzats i modelat de personatges creats per a temps real.",
+            sec_projects_title: "Projectes",
             filter_all: "Tots",
             filter_env: "Entorns",
-            filter_props: "Props",
             filter_char: "Personatges",
-            btn_all_3d: "Tots els projectes 3D",
+            btn_all_projects: "Tots els projectes 3D",
 
-            sec_props_eyebrow: "Visor Interactiu",
-            sec_props_title: "Inspector de Props 3D",
-            sec_props_sub: "Arrossega per inspeccionar els models en temps real, la silueta i els materials PBR estilitzats de prop.",
+            sec_props_title: "Props",
             viewer_hint: "Arrossega per girar · Roda per zoom",
+            prop_prev_label: "Anterior",
+            prop_next_label: "Següent",
             btn_view_project: "Veure Projecte",
 
-            sec_disc_eyebrow: "Més enllà del 3D",
-            sec_disc_title: "Altres Disciplines",
+            sec_disc_eyebrow: "Altres Disciplines",
+            disc_2d_tag: "01 / Art 2D",
             disc_2d_title: "Art 2D",
-            disc_2d_desc: "Il·lustracions, art per a videojocs 2D i exploració visual.",
+            disc_2d_desc: "Art per a videojocs 2D, composicions visuals i il·lustració digital.",
+            disc_dg_tag: "02 / Identitat Visual",
             disc_dg_title: "Disseny Gràfic",
-            disc_dg_desc: "Brandbooks, identitat esportiva, cartelleria i comunicació visual clara.",
+            disc_dg_desc: "Brandbooks, disseny esportiu per a La Seu FC i comunicació visual clara.",
             btn_explore: "Explorar",
 
-            sec_artist_eyebrow: "Sobre l'Artista",
-            sec_artist_title: "Arnau Balasch",
-            artist_bio: "Sóc artista 3D i dissenyador gràfic acabant el Grau en Disseny i Desenvolupament de Videojocs al CITM (UPC). En l'àmbit del 3D m'especialitzo en entorns i props estilitzats perquè els mons cobrin vida. En disseny gràfic gaudeixo creant visuals atractius i clars que comuniquin bé la idea. Fora de la pantalla m'apassiona jugar a futbol, escoltar música i jugar a videojocs—tot això nodreix els meus projectes per inspirar i submergir qui els mira.",
+            about_hi: "Hola,",
+            about_im: "sóc l'",
+            artist_bio_p1: "Sóc artista 3D i dissenyador gràfic acabant el Grau en Disseny i Desenvolupament de Videojocs al CITM (UPC). En l'àmbit del 3D m'especialitzo en entorns i props estilitzats perquè els mons de joc cobrin vida.",
+            artist_bio_p2: "En disseny gràfic gaudeixo creant visuals clars i atractius que comuniquin bé la idea. Fora de la pantalla m'apassiona jugar a futbol, escoltar música i jugar a videojocs—tot això nodreix els meus projectes buscant inspirar i submergir qui els mira.",
             tools_primary_label: "Eines Principals",
             tools_secondary_label: "Eines Secundàries",
-            btn_more_about: "Més sobre mi",
+            btn_more_about: "Més sobre mi i formació",
 
             contact_eyebrow: "Contacte",
-            contact_title: "Parlem-ne",
-            contact_desc: "Actualment obert a oportunitats de pràctiques tant en Art 3D (Entorns i Props) com en Disseny Gràfic. Escriu-me directament per correu o mitjançant el formulari.",
+            contact_title: "Treballem junts.",
+            contact_desc: "Actualment obert a oportunitats de pràctiques en Art 3D (Entorns i Props) i Disseny Gràfic. Escriu-me directament per correu o mitjançant el formulari.",
             btn_copy: "Copiar",
-            btn_copied: "Copiat!",
+            btn_copied: "Copiat",
             form_name: "Nom",
-            form_email: "Correu electrònic",
+            form_email: "Correu",
             form_msg: "Missatge",
             form_name_ph: "El teu nom",
             form_email_ph: "tu@estudi.com",
             form_msg_ph: "Explica'm sobre el teu equip, projecte o oferta de pràctiques...",
             form_submit: "Enviar Missatge",
-            form_note: "Obre el teu gestor de correu amb el missatge ja preparat.",
+            form_note_mailto: "Obre el teu gestor de correu preomplert.",
+            form_sending: "Enviant...",
+            form_sent: "Missatge enviat. Moltes gràcies!",
+            form_error: "No s'ha pogut enviar. Escriu-me directament al correu.",
 
             page_3d_eyebrow: "Portfoli 3D",
             page_3d_title: "Entorns 3D i",
@@ -557,23 +547,23 @@ window.PORTFOLIO_DATA = {
             page_dg_title_accent: "Artista Visual",
             page_dg_lead: "Comunicació visual clara i estructurada en brandbooks, identitats visuals i disseny per a clubs esportius—potenciada amb coneixements de producció 3D.",
             dg_cta_work: "Veure Projectes de Disseny",
-            dg_bonus_eyebrow: "Valor Afegit",
-            dg_bonus_title: "També necessiteu visuals 3D, mockups o peces estilitzades?",
-            dg_bonus_desc: "A més del disseny gràfic i el branding, creo entorns i props en 3D—un plus ideal per a visuals a mida i equips multidisciplinaris.",
-            dg_bonus_btn: "Explorar Portfoli 3D",
+            dg_bonus_eyebrow: "Perfil Multidisciplinari",
+            dg_bonus_title: "També creo assets, escenes i visuals en 3D.",
+            dg_bonus_desc: "A més del disseny gràfic i el branding, modelo i il·lumino entorns i props estilitzats en 3D—un valor afegit ideal per a campanyes visuals a mida i equips creatius.",
+            dg_bonus_btn: "Veure Portfoli 3D",
 
             page_2d_eyebrow: "Galeria d'Art 2D",
             page_2d_title: "Art 2D i",
             page_2d_title_accent: "Visuals",
-            page_2d_lead: "Art 2D per a videojocs, personatges, layouts i il·lustració. Clica qualsevol peça per veure-la en gran.",
+            page_2d_lead: "Art 2D per a videojocs, layouts i estudis d'il·lustració. Clica qualsevol peça per inspeccionar-la a pantalla completa.",
 
             about_eyebrow: "Sobre mi",
             about_title: "Unint Mons 3D i",
             about_title_accent: "Disseny Gràfic",
-            about_edu_eyebrow: "Formació",
+            about_edu_label: "Formació",
             about_edu_title: "Grau en Disseny i Desenvolupament de Videojocs",
             about_edu_place: "CITM — Universitat Politècnica de Catalunya (UPC)",
-            about_edu_desc: "Enfocat en entorns 3D, fluxos de treball de props, il·luminació en temps real, texturitzat estilitzat, comunicació visual i producció en equips multidisciplinaris.",
+            about_edu_desc: "Enfocat en entorns 3D estilitzats, fluxos de treball de props, il·luminació en temps real, texturitzat PBR, comunicació visual i producció en equips multidisciplinaris.",
             about_love_eyebrow: "Fora de la Pantalla",
             about_love_title: "Què m'Inspira",
             love_1_title: "Futbol",
@@ -586,7 +576,7 @@ window.PORTFOLIO_DATA = {
             proj_back: "Tornar al Portfoli",
             proj_overview: "Descripció",
             proj_role: "El meu rol",
-            proj_specs: "Fitxa del projecte",
+            proj_specs: "Fitxa tècnica",
             spec_year: "Any",
             spec_duration: "Durada",
             spec_type: "Categoria",
@@ -606,51 +596,55 @@ window.PORTFOLIO_DATA = {
             nav_about: "Sobre mí",
             nav_contact: "Contacto",
 
+            hero_role: "Artista 3D de Props y Entornos",
             hero_cta: "Ver Proyectos",
+            hero_scroll: "Bajar",
 
-            sec_selected_eyebrow: "Trabajos Seleccionados",
-            sec_selected_title: "Proyectos 3D Destacados",
-            sec_selected_sub: "Entornos listos para motor, props estilizados y esculpido de personajes creados para tiempo real.",
+            sec_projects_title: "Proyectos",
             filter_all: "Todos",
             filter_env: "Entornos",
-            filter_props: "Props",
             filter_char: "Personajes",
-            btn_all_3d: "Todos los proyectos 3D",
+            btn_all_projects: "Todos los proyectos 3D",
 
-            sec_props_eyebrow: "Visor Interactivo",
-            sec_props_title: "Inspector de Props 3D",
-            sec_props_sub: "Arrastra para inspeccionar los modelos en tiempo real, su silueta y materiales PBR estilizados de cerca.",
+            sec_props_title: "Props",
             viewer_hint: "Arrastra para girar · Rueda para zoom",
+            prop_prev_label: "Anterior",
+            prop_next_label: "Siguiente",
             btn_view_project: "Ver Proyecto",
 
-            sec_disc_eyebrow: "Más allá del 3D",
-            sec_disc_title: "Otras Disciplinas",
+            sec_disc_eyebrow: "Otras Disciplinas",
+            disc_2d_tag: "01 / Arte 2D",
             disc_2d_title: "Arte 2D",
-            disc_2d_desc: "Ilustraciones, arte para videojuegos 2D y exploración visual.",
+            disc_2d_desc: "Arte para videojuegos 2D, layouts visuales e ilustración digital.",
+            disc_dg_tag: "02 / Identidad Visual",
             disc_dg_title: "Diseño Gráfico",
-            disc_dg_desc: "Brandbooks, identidad deportiva, cartelería y comunicación visual clara.",
+            disc_dg_desc: "Brandbooks, identidad deportiva para La Seu FC y comunicación visual clara.",
             btn_explore: "Explorar",
 
-            sec_artist_eyebrow: "Sobre el Artista",
-            sec_artist_title: "Arnau Balasch",
-            artist_bio: "Soy artista 3D y diseñador gráfico terminando el Grado en Diseño y Desarrollo de Videojuegos en el CITM (UPC). En 3D me especializo en entornos y props estilizados para dar vida a mundos de juego. En diseño gráfico disfruto creando visuales atractivos y claros que comuniquen la idea con eficacia. Fuera del trabajo me encanta jugar al fútbol, escuchar música y jugar a videojuegos—todo ello alimenta mis proyectos buscando inspirar y sumergir al espectador.",
+            about_hi: "Hola,",
+            about_im: "soy",
+            artist_bio_p1: "Soy artista 3D y diseñador gráfico terminando el Grado en Diseño y Desarrollo de Videojuegos en el CITM (UPC). En 3D me especializo en entornos y props estilizados que dan vida a mundos de juego.",
+            artist_bio_p2: "En diseño gráfico disfruto creando visuales claros y atractivos que comuniquen la idea con eficacia. Fuera del trabajo me encanta jugar al fútbol, escuchar música y jugar a videojuegos—todo ello inspira mis proyectos buscando sumergir al espectador.",
             tools_primary_label: "Herramientas Principales",
             tools_secondary_label: "Herramientas Secundarias",
-            btn_more_about: "Más sobre mí",
+            btn_more_about: "Más sobre mí y formación",
 
             contact_eyebrow: "Contacto",
-            contact_title: "Hablemos",
-            contact_desc: "Actualmente abierto a oportunidades de prácticas en Arte 3D (Entornos y Props) y Diseño Gráfico. Escríbeme directamente por correo o mediante el formulario.",
+            contact_title: "Trabajemos juntos.",
+            contact_desc: "Abierto a oportunidades de prácticas en Arte 3D (Entornos y Props) y Diseño Gráfico. Escríbeme directamente por correo o mediante el formulario.",
             btn_copy: "Copiar",
-            btn_copied: "¡Copiado!",
+            btn_copied: "Copiado",
             form_name: "Nombre",
-            form_email: "Correo electrónico",
+            form_email: "Correo",
             form_msg: "Mensaje",
             form_name_ph: "Tu nombre",
             form_email_ph: "tu@estudio.com",
             form_msg_ph: "Cuéntame sobre tu equipo, proyecto o prácticas...",
             form_submit: "Enviar Mensaje",
-            form_note: "Abre tu cliente de correo con el mensaje ya preparado.",
+            form_note_mailto: "Abre tu cliente de correo prellenado.",
+            form_sending: "Enviando...",
+            form_sent: "Mensaje enviado. ¡Muchas gracias!",
+            form_error: "No se pudo enviar. Escríbeme directamente al correo.",
 
             page_3d_eyebrow: "Portafolio 3D",
             page_3d_title: "Entornos 3D y",
@@ -662,23 +656,23 @@ window.PORTFOLIO_DATA = {
             page_dg_title_accent: "Artista Visual",
             page_dg_lead: "Comunicación visual clara y estructurada en brandbooks, identidad visual y diseño para clubes deportivos—potenciada con producción 3D.",
             dg_cta_work: "Ver Proyectos de Diseño",
-            dg_bonus_eyebrow: "Valor Añadido",
-            dg_bonus_title: "¿También necesitáis visuales 3D, mockups o assets estilizados?",
-            dg_bonus_desc: "Además de diseño gráfico y branding, creo entornos y props 3D—ideal para visuales de producto a medida y equipos multidisciplinares.",
-            dg_bonus_btn: "Explorar Portafolio 3D",
+            dg_bonus_eyebrow: "Perfil Multidisciplinar",
+            dg_bonus_title: "También creo assets, escenas y visuales en 3D.",
+            dg_bonus_desc: "Además de diseño gráfico y branding, modelo e ilumino entornos y props estilizados en 3D—ideal para campañas visuales a medida y equipos creativos.",
+            dg_bonus_btn: "Ver Portafolio 3D",
 
             page_2d_eyebrow: "Galería de Arte 2D",
             page_2d_title: "Arte 2D y",
             page_2d_title_accent: "Visuales",
-            page_2d_lead: "Arte 2D para videojuegos, sprites, layouts e ilustración. Haz clic en cualquier pieza para verla en pantalla completa.",
+            page_2d_lead: "Arte 2D para videojuegos, layouts y estudios de ilustración. Haz clic en cualquier pieza para verla en pantalla completa.",
 
             about_eyebrow: "Sobre mí",
             about_title: "Uniendo Mundos 3D y",
             about_title_accent: "Diseño Gráfico",
-            about_edu_eyebrow: "Formación",
+            about_edu_label: "Formación",
             about_edu_title: "Grado en Diseño y Desarrollo de Videojuegos",
             about_edu_place: "CITM — Universitat Politècnica de Catalunya (UPC)",
-            about_edu_desc: "Enfocado en entornos 3D, pipelines de props, iluminación en tiempo real, texturizado estilizado, comunicación visual y producción en equipos multidisciplinares.",
+            about_edu_desc: "Enfocado en entornos 3D estilizados, pipelines de props, iluminación en tiempo real, texturizado PBR, comunicación visual y producción en equipos multidisciplinares.",
             about_love_eyebrow: "Fuera de la Pantalla",
             about_love_title: "Qué me Inspira",
             love_1_title: "Fútbol",
@@ -691,7 +685,7 @@ window.PORTFOLIO_DATA = {
             proj_back: "Volver al Portafolio",
             proj_overview: "Descripción",
             proj_role: "Mi rol",
-            proj_specs: "Ficha del proyecto",
+            proj_specs: "Ficha técnica",
             spec_year: "Año",
             spec_duration: "Duración",
             spec_type: "Categoría",
@@ -701,7 +695,7 @@ window.PORTFOLIO_DATA = {
             proj_gallery_title: "Galería y Detalles",
             proj_viewer_title: "Vista Previa 3D Interactiva",
             pager_prev: "Proyecto Anterior",
-            pager_next: "Siguiente Proyecto"
+            pager_next: "Proyecto Siguiente"
         }
     }
 };

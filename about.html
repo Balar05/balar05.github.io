@@ -3,34 +3,36 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About Me — Arnau Balasch</title>
+    <title>About — Arnau Balasch</title>
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%23c48a54'%3EAB%3C/text%3E%3C/svg%3E" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e1014'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%23c48a54'%3EAB%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
     <canvas id="dustCanvas" aria-hidden="true"></canvas>
     <div class="grain-overlay" aria-hidden="true"></div>
 
-    <!-- FLOATING PILL NAVIGATION -->
-    <header class="pill-header" id="pillHeader">
-        <nav class="pill-nav" aria-label="Main navigation">
-            <a href="index.html" class="nav-brand" title="Arnau Balasch">AB</a>
-            <div class="nav-links">
+    <header class="site-header" id="siteHeader">
+        <a href="index.html" class="brand-mark">Arnau <span>Balasch</span></a>
+
+        <div class="nav-right">
+            <nav class="nav-links" aria-label="Main navigation">
                 <a href="index.html" data-i18n="nav_home">Home</a>
                 <a href="3d.html" data-i18n="nav_3d">3D</a>
                 <a href="2d.html" data-i18n="nav_2d">2D</a>
                 <a href="dg.html" data-i18n="nav_dg">Graphic Design</a>
                 <a href="about.html" class="active" data-i18n="nav_about">About</a>
                 <a href="#contact" data-i18n="nav_contact">Contact</a>
-            </div>
-            <span class="nav-divider" aria-hidden="true"></span>
+            </nav>
+
             <div class="lang-dropdown" id="langDropdown">
                 <button type="button" class="lang-trigger" id="langTrigger" aria-expanded="false" aria-haspopup="listbox">
                     <span id="langCurrent">EN</span>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
                 </button>
@@ -40,14 +42,14 @@
                     <button type="button" class="lang-option" data-lang="es">ES</button>
                 </div>
             </div>
+
             <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                    <line x1="4" y1="7" x2="20" y2="7"></line>
-                    <line x1="4" y1="12" x2="20" y2="12"></line>
-                    <line x1="4" y1="17" x2="20" y2="17"></line>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="4" y1="8" x2="20" y2="8"></line>
+                    <line x1="4" y1="16" x2="20" y2="16"></line>
                 </svg>
             </button>
-        </nav>
+        </div>
     </header>
 
     <div class="mobile-drawer" id="mobileDrawer">
@@ -60,115 +62,127 @@
     </div>
 
     <section class="page-hero">
-        <div class="container">
-            <span class="eyebrow" data-i18n="about_eyebrow">About Me</span>
+        <div class="wrap">
+            <span class="eyebrow" data-i18n="about_eyebrow">About</span>
             <h1 class="page-hero-title"><span style="color:var(--text);" data-i18n="about_title">Bridging 3D Worlds &amp;</span> <span data-i18n="about_title_accent">Graphic Design</span></h1>
         </div>
     </section>
 
     <main>
-        <section class="container" style="padding-bottom: 4.5rem;">
-            <div class="artist-grid reveal">
-                <div>
-                    <p class="artist-bio" style="margin-top:0;" data-i18n="artist_bio"></p>
+        <section class="about-band" style="border-top:none; padding-top:4rem;">
+            <div class="wrap">
+                <div class="about-editorial-grid reveal">
+                    <div>
+                        <div class="bio-prose">
+                            <p data-i18n="artist_bio_p1"></p>
+                            <p data-i18n="artist_bio_p2"></p>
+                        </div>
 
-                    <div class="tools-group">
-                        <span class="tools-label" data-i18n="tools_primary_label">Main Tools</span>
-                        <div class="tools-row" id="primaryTools"></div>
-                        <span class="tools-label" data-i18n="tools_secondary_label">Secondary Tools</span>
-                        <div class="tools-row" id="secondaryTools"></div>
+                        <div class="page-hero-actions" style="margin-top: 2rem;">
+                            <a class="btn-solid" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV (PDF) ↗</a>
+                            <a class="link-editorial" href="https://www.linkedin.com/in/arnaubalasch/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                            <a class="link-editorial" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer">ArtStation ↗</a>
+                        </div>
                     </div>
 
-                    <div class="page-hero-actions" style="margin-top:1.5rem;">
-                        <a class="btn-primary" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download CV (PDF) ↗</a>
-                        <a class="btn-secondary" href="https://www.linkedin.com/in/arnaubalasch/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                        <a class="btn-secondary" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer">ArtStation ↗</a>
+                    <div class="about-portrait-col">
+                        <div class="portrait-circle">
+                            <img src="img/foto.jpg" alt="Arnau Balasch" onerror="handlePortfolioImgError(this, '', 'img/foto.jpg')" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tools-ledger reveal">
+                    <span class="tools-ledger-label" data-i18n="tools_primary_label">Main Tools</span>
+                    <div class="tools-grid" id="primaryTools"></div>
+
+                    <span class="tools-ledger-label" data-i18n="tools_secondary_label">Secondary Tools</span>
+                    <div class="tools-grid" id="secondaryTools"></div>
+                </div>
+
+                <div class="edu-row reveal">
+                    <span class="tools-ledger-label" data-i18n="about_edu_label">Education</span>
+                    <div>
+                        <h2 style="font-size:clamp(1.45rem,2.4vw,2rem); margin-bottom:0.35rem;" data-i18n="about_edu_title"></h2>
+                        <p class="mono" style="color:var(--accent-hover); margin-bottom:0.85rem;" data-i18n="about_edu_place"></p>
+                        <p style="color:var(--text-soft); max-width:64ch;" data-i18n="about_edu_desc"></p>
                     </div>
                 </div>
 
-                <div class="artist-portrait-wrap">
-                    <div class="avatar-frame">
-                        <img src="img/foto.jpg" alt="Arnau Balasch" onerror="handlePortfolioImgError(this, '', 'img/foto.jpg')" />
-                    </div>
-                </div>
-            </div>
+                <div class="reveal">
+                    <span class="eyebrow" data-i18n="about_love_eyebrow">Outside the Screen</span>
+                    <h2 style="font-size:clamp(2rem,3.4vw,3rem);" data-i18n="about_love_title">What Inspires Me</h2>
 
-            <!-- EDUCATION -->
-            <div class="about-card reveal" style="margin-bottom: 3.5rem;">
-                <span class="eyebrow" data-i18n="about_edu_eyebrow">Education</span>
-                <h2 style="font-size:clamp(1.45rem,2.4vw,2rem); margin-bottom:0.35rem;" data-i18n="about_edu_title">Bachelor's Degree in Video Game Design &amp; Development</h2>
-                <p style="color:var(--accent-hover); font-weight:600; margin-bottom:0.75rem;" data-i18n="about_edu_place">CITM — Universitat Politècnica de Catalunya (UPC)</p>
-                <p style="color:var(--muted); max-width:74ch;" data-i18n="about_edu_desc"></p>
-            </div>
-
-            <!-- WHAT INSPIRES ME -->
-            <div class="reveal">
-                <span class="eyebrow" data-i18n="about_love_eyebrow">Outside the Screen</span>
-                <h2 class="section-title" data-i18n="about_love_title">What Inspires Me</h2>
-                <div class="about-cards-grid">
-                    <div class="about-card">
-                        <h3 data-i18n="love_1_title">Football</h3>
-                        <p data-i18n="love_1_desc"></p>
-                    </div>
-                    <div class="about-card">
-                        <h3 data-i18n="love_2_title">Music</h3>
-                        <p data-i18n="love_2_desc"></p>
-                    </div>
-                    <div class="about-card">
-                        <h3 data-i18n="love_3_title">Video Games</h3>
-                        <p data-i18n="love_3_desc"></p>
+                    <div class="about-list-grid">
+                        <div class="about-list-cell">
+                            <span class="mono" style="color:var(--accent);">01</span>
+                            <h3 data-i18n="love_1_title">Football</h3>
+                            <p data-i18n="love_1_desc"></p>
+                        </div>
+                        <div class="about-list-cell">
+                            <span class="mono" style="color:var(--accent);">02</span>
+                            <h3 data-i18n="love_2_title">Music</h3>
+                            <p data-i18n="love_2_desc"></p>
+                        </div>
+                        <div class="about-list-cell">
+                            <span class="mono" style="color:var(--accent);">03</span>
+                            <h3 data-i18n="love_3_title">Video Games</h3>
+                            <p data-i18n="love_3_desc"></p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="artist-contact-section" style="padding-top: 2rem;">
-            <div class="container">
-            <div class="contact-card reveal" id="contact">
-                <div>
-                    <span class="eyebrow" data-i18n="contact_eyebrow">Get in Touch</span>
-                    <h2 class="section-title" data-i18n="contact_title">Let's work together</h2>
-                    <p class="section-subtitle" data-i18n="contact_desc">Currently open to internship opportunities in 3D Environment/Prop Art and Graphic Design. Feel free to reach out directly by email or through the form.</p>
+        <section class="contact-section" id="contact">
+            <div class="wrap">
+                <div class="contact-grid reveal">
+                    <div>
+                        <span class="eyebrow" data-i18n="contact_eyebrow">Contact</span>
+                        <h2 class="contact-heading" data-i18n="contact_title">Let's work together.</h2>
+                        <p class="contact-lead" data-i18n="contact_desc">Open to internship opportunities in 3D Environment / Prop Art and Graphic Design. Write directly by email or send a message below.</p>
 
-                    <div class="contact-email-box">
-                        <a class="contact-email-link" href="mailto:arnaubalasch0506@gmail.com">arnaubalasch0506@gmail.com</a>
-                        <button type="button" class="btn-copy" data-copy-email data-i18n="btn_copy">Copy</button>
+                        <div class="contact-email-row">
+                            <a class="contact-email-big" href="mailto:arnaubalasch0506@gmail.com">arnaubalasch0506@gmail.com</a>
+                            <button type="button" class="btn-copy-inline" data-copy-email data-i18n="btn_copy">Copy</button>
+                        </div>
+
+                        <div class="contact-links-row">
+                            <a class="link-editorial" href="https://www.linkedin.com/in/arnaubalasch/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                            <a class="link-editorial" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer">ArtStation ↗</a>
+                            <a class="link-editorial" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV (PDF) ↗</a>
+                        </div>
                     </div>
 
-                    <div class="contact-pills">
-                        <a class="btn-secondary" href="https://www.linkedin.com/in/arnaubalasch/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                        <a class="btn-secondary" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer">ArtStation ↗</a>
-                        <a class="btn-secondary" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV (PDF) ↗</a>
-                    </div>
+                    <form class="editorial-form">
+                        <div class="form-split">
+                            <div class="line-field">
+                                <label for="cName" data-i18n="form_name">Name</label>
+                                <input id="cName" name="name" type="text" required data-i18n-placeholder="form_name_ph" placeholder="Your name" />
+                            </div>
+                            <div class="line-field">
+                                <label for="cEmail" data-i18n="form_email">Email</label>
+                                <input id="cEmail" name="email" type="email" required data-i18n-placeholder="form_email_ph" placeholder="you@studio.com" />
+                            </div>
+                        </div>
+
+                        <div class="line-field">
+                            <label for="cMsg" data-i18n="form_msg">Message</label>
+                            <textarea id="cMsg" name="message" required data-i18n-placeholder="form_msg_ph" placeholder="Tell me about your team, project, or internship opportunity..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-solid" data-i18n="form_submit">Send Message</button>
+                            <span class="form-status" data-default-note></span>
+                        </div>
+                    </form>
                 </div>
-
-                <form class="contact-form">
-                    <div class="form-row">
-                        <div class="form-field">
-                            <label for="cName" data-i18n="form_name">Name</label>
-                            <input id="cName" name="name" type="text" required data-i18n-placeholder="form_name_ph" placeholder="Your name" />
-                        </div>
-                        <div class="form-field">
-                            <label for="cEmail" data-i18n="form_email">Email</label>
-                            <input id="cEmail" name="email" type="email" required data-i18n-placeholder="form_email_ph" placeholder="you@studio.com" />
-                        </div>
-                    </div>
-                    <div class="form-field">
-                        <label for="cMsg" data-i18n="form_msg">Message</label>
-                        <textarea id="cMsg" name="message" required data-i18n-placeholder="form_msg_ph" placeholder="Tell me about your team, project, or internship opportunity..."></textarea>
-                    </div>
-                    <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
-                        <button type="submit" class="btn-primary" data-i18n="form_submit">Send Message</button>
-                        <span class="form-note" data-i18n="form_note">Opens your default email client pre-filled with your message.</span>
-                    </div>
-                </form>
-            </div>
             </div>
         </section>
     </main>
 
     <footer class="site-footer">
-        <div class="container">
+        <div class="wrap">
             <div class="footer-wordmark" aria-hidden="true">ARNAU BALASCH</div>
             <div class="footer-bottom">
                 <span>© 2026 Arnau Balasch</span>
@@ -178,7 +192,7 @@
                     <a href="2d.html" data-i18n="nav_2d">2D</a>
                     <a href="dg.html" data-i18n="nav_dg">Graphic Design</a>
                     <a href="about.html" data-i18n="nav_about">About</a>
-                    <a href="mailto:arnaubalasch0506@gmail.com">arnaubalasch0506@gmail.com</a>
+                    <a href="mailto:arnaubalasch0506@gmail.com">Email</a>
                 </div>
             </div>
         </div>

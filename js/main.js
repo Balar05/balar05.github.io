@@ -1,7 +1,5 @@
 /* ==========================================================================
-   ARNAU BALASCH — SHARED PORTFOLIO ENGINE
-   Handles: Dust particles, Floating pill nav, i18n (EN/CA/ES), Scroll reveal,
-   Dynamic project cards, 3D prop inspector, Project detail page, Lightbox, Contact.
+   ARNAU BALASCH — PORTFOLIO INTERACTION ENGINE
    ========================================================================== */
 
 (function () {
@@ -21,7 +19,7 @@
         return val[currentLang] || val.en || "";
     }
 
-    // --- GRACEFUL IMAGE LOADER WITH OPTIONAL FALLBACK OR CLEAN FILENAME PLACEHOLDER ---
+    // --- GRACEFUL IMAGE LOADER ---
     window.handlePortfolioImgError = function (img, fallbackSrc, expectedPath) {
         if (fallbackSrc && !img.dataset.triedFallback) {
             img.dataset.triedFallback = "1";
@@ -33,54 +31,51 @@
         if (!parent || parent.querySelector(".img-missing-badge")) return;
         const badge = document.createElement("div");
         badge.className = "img-missing-badge";
-        badge.innerHTML = `<span>Image placeholder</span><code>${expectedPath}</code>`;
+        badge.innerHTML = `<span>MEDIA SLOT</span><code>${expectedPath}</code>`;
         parent.appendChild(badge);
     };
 
-    // --- 1. AMBIENT GOLDEN DUST PARTICLES ---
+    // --- 1. SUBTLE ATMOSPHERIC DUST ---
     function initDust() {
         const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const canvas = document.getElementById("dustCanvas");
         if (!canvas || prefersReduced) return;
 
         const ctx = canvas.getContext("2d");
-        let width = 0, height = 0, particles = [], rafId = null;
+        let w = 0, h = 0, pts = [], rafId = null;
 
         function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
         }
 
         function create() {
-            const count = width < 768 ? 20 : 42;
-            particles = Array.from({ length: count }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                r: Math.random() * 1.8 + 0.55,
-                vx: (Math.random() - 0.5) * 0.2,
-                vy: -(Math.random() * 0.24 + 0.07),
-                alpha: Math.random() * 0.32 + 0.08,
-                phase: Math.random() * Math.PI * 2,
-                speed: Math.random() * 0.013 + 0.005,
-                warm: Math.random() > 0.3
+            const count = w < 768 ? 14 : 28;
+            pts = Array.from({ length: count }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 1.4 + 0.45,
+                vx: (Math.random() - 0.5) * 0.16,
+                vy: -(Math.random() * 0.2 + 0.05),
+                a: Math.random() * 0.24 + 0.06,
+                ph: Math.random() * Math.PI * 2,
+                sp: Math.random() * 0.01 + 0.004
             }));
         }
 
         function draw() {
-            ctx.clearRect(0, 0, width, height);
-            for (const p of particles) {
-                p.x += p.vx + Math.sin(p.phase) * 0.07;
+            ctx.clearRect(0, 0, w, h);
+            for (const p of pts) {
+                p.x += p.vx + Math.sin(p.ph) * 0.05;
                 p.y += p.vy;
-                p.phase += p.speed;
-                if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
-                if (p.x < -10) p.x = width + 10;
-                if (p.x > width + 10) p.x = -10;
-                const a = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
+                p.ph += p.sp;
+                if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+                if (p.x < -10) p.x = w + 10;
+                if (p.x > w + 10) p.x = -10;
+                const alpha = p.a * (0.65 + 0.35 * Math.sin(p.ph));
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = p.warm
-                    ? `rgba(217, 164, 111, ${a.toFixed(3)})`
-                    : `rgba(243, 232, 218, ${(a * 0.65).toFixed(3)})`;
+                ctx.fillStyle = `rgba(210, 158, 102, ${alpha.toFixed(3)})`;
                 ctx.fill();
             }
             rafId = requestAnimationFrame(draw);
@@ -109,25 +104,23 @@
                         observer.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+            }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
             els.forEach((el) => obs.observe(el));
         } else {
             els.forEach((el) => el.classList.add("is-visible"));
         }
     }
 
-    // --- 3. SHARED FLOATING PILL NAV + LANGUAGE + MOBILE DRAWER ---
+    // --- 3. TOP NAVIGATION + LANGUAGE + MOBILE DRAWER ---
     function initNav() {
-        const header = document.getElementById("pillHeader");
+        const header = document.getElementById("siteHeader");
         const langDropdown = document.getElementById("langDropdown");
         const langTrigger = document.getElementById("langTrigger");
         const navToggle = document.getElementById("navToggle");
         const mobileDrawer = document.getElementById("mobileDrawer");
 
         if (header) {
-            const onScroll = () => {
-                header.classList.toggle("is-scrolled", window.scrollY > 40);
-            };
+            const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 36);
             window.addEventListener("scroll", onScroll, { passive: true });
             onScroll();
         }
@@ -135,8 +128,8 @@
         if (langTrigger && langDropdown) {
             langTrigger.addEventListener("click", (e) => {
                 e.stopPropagation();
-                const isOpen = langDropdown.classList.toggle("open");
-                langTrigger.setAttribute("aria-expanded", String(isOpen));
+                const open = langDropdown.classList.toggle("open");
+                langTrigger.setAttribute("aria-expanded", String(open));
             });
 
             document.querySelectorAll(".lang-option").forEach((btn) => {
@@ -158,8 +151,8 @@
         if (navToggle && mobileDrawer) {
             navToggle.addEventListener("click", (e) => {
                 e.stopPropagation();
-                const isOpen = mobileDrawer.classList.toggle("open");
-                navToggle.setAttribute("aria-expanded", String(isOpen));
+                const open = mobileDrawer.classList.toggle("open");
+                navToggle.setAttribute("aria-expanded", String(open));
             });
             mobileDrawer.querySelectorAll("a").forEach((a) => {
                 a.addEventListener("click", () => {
@@ -184,7 +177,7 @@
         });
     }
 
-    // --- 4. APPLY TRANSLATIONS & RE-RENDER DYNAMIC BLOCKS ---
+    // --- 4. LANGUAGE SWITCHER ---
     function setLanguage(lang) {
         currentLang = DATA.i18n[lang] ? lang : "en";
         localStorage.setItem("portfolio_lang", currentLang);
@@ -199,27 +192,31 @@
 
         document.querySelectorAll("[data-i18n]").forEach((el) => {
             const key = el.getAttribute("data-i18n");
-            if (DATA.i18n[currentLang][key]) {
+            if (DATA.i18n[currentLang][key] !== undefined) {
                 el.textContent = DATA.i18n[currentLang][key];
             }
         });
 
         document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
             const key = el.getAttribute("data-i18n-placeholder");
-            if (DATA.i18n[currentLang][key]) {
+            if (DATA.i18n[currentLang][key] !== undefined) {
                 el.setAttribute("placeholder", DATA.i18n[currentLang][key]);
             }
         });
 
-        // Re-render dynamic page sections in active language
+        // Update mailto note visibility
+        document.querySelectorAll(".form-status[data-default-note]").forEach((el) => {
+            el.textContent = DATA.formspreeEndpoint ? "" : t("form_note_mailto");
+        });
+
         renderProjectGrids();
-        updatePropHud();
+        updatePropStageUI();
         render2DGallery();
         renderProjectDetail();
         initReveal();
     }
 
-    // --- 5. RENDER PROJECT GRIDS (index.html, 3d.html, dg.html) ---
+    // --- 5. SHARP EDITORIAL PROJECT GRIDS ---
     function renderProjectGrids() {
         document.querySelectorAll("[data-projects-grid]").forEach((grid) => {
             const discipline = grid.getAttribute("data-projects-grid");
@@ -230,36 +227,23 @@
                 const num = String(idx + 1).padStart(2, "0");
                 const hideClass = (activeFilter !== "all" && p.filterKey !== activeFilter) ? " hidden-by-filter" : "";
                 const fallback = p.fallbackCover || "";
-                const tagsHtml = p.software.map((s) => `<span class="pill-tag">${s}</span>`).join("");
 
                 return `
-                    <a class="project-card ${p.spanClass || ""}${hideClass} reveal is-visible"
+                    <a class="project-item ${p.spanClass || ""}${hideClass}"
                        href="project.html?id=${encodeURIComponent(p.id)}"
                        data-filter="${p.filterKey}">
-                        <div class="project-media">
+                        <div class="project-frame">
                             <img src="${p.cover}"
                                  alt="${p.title}"
                                  loading="lazy"
                                  onerror="handlePortfolioImgError(this, '${fallback}', '${p.cover}')" />
                         </div>
-                        <div class="project-top-bar">
-                            <span class="project-index">${num} · ${loc(p.type)}</span>
-                            <span class="project-arrow-circle" aria-hidden="true">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                                    <polyline points="7 7 17 7 17 17"></polyline>
-                                </svg>
-                            </span>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-meta">
-                                <span>${p.year}</span>
-                                <span>·</span>
-                                <span>${loc(p.duration)}</span>
+                        <div class="project-caption">
+                            <div class="project-caption-left">
+                                <span class="project-cat">${num} / ${loc(p.type)}</span>
+                                <h3 class="project-name">${p.title}</h3>
                             </div>
-                            <h3 class="project-title">${p.title}</h3>
-                            <p class="project-excerpt">${loc(p.excerpt)}</p>
-                            <div class="project-tags">${tagsHtml}</div>
+                            <span class="project-year">${p.year}</span>
                         </div>
                     </a>
                 `;
@@ -278,29 +262,39 @@
                     const f = btn.dataset.filter;
                     grid.dataset.activeFilter = f;
                     bar.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
-                    grid.querySelectorAll(".project-card").forEach((card) => {
-                        const match = f === "all" || card.dataset.filter === f;
-                        card.classList.toggle("hidden-by-filter", !match);
+                    grid.querySelectorAll(".project-item").forEach((item) => {
+                        const match = f === "all" || item.dataset.filter === f;
+                        item.classList.toggle("hidden-by-filter", !match);
                     });
                 });
             });
         });
     }
 
-    // --- 6. INTERACTIVE 3D PROP INSPECTOR (index.html) ---
+    // --- 6. PROPS STUDIO STAGE WITH SIDE-PEEK TRIGGERS ---
     let currentPropIndex = 0;
 
-    function updatePropHud() {
-        const bgWord = document.getElementById("viewerBgWord");
-        const nameEl = document.getElementById("viewerPropName");
-        const metaEl = document.getElementById("viewerPropMeta");
-        const linkEl = document.getElementById("viewerPropLink");
+    function updatePropStageUI() {
+        const bgWord = document.getElementById("propBgWord");
+        const counter = document.getElementById("propCounter");
+        const nameEl = document.getElementById("propActiveName");
+        const metaEl = document.getElementById("propActiveMeta");
+        const linkEl = document.getElementById("propActiveLink");
+        const prevBtn = document.getElementById("prevProp");
+        const nextBtn = document.getElementById("nextProp");
+
+        const total = DATA.props.length;
         const prop = DATA.props[currentPropIndex];
-        if (!prop) return;
+        if (!prop || !total) return;
+
+        const prevProp = DATA.props[(currentPropIndex - 1 + total) % total];
+        const nextProp = DATA.props[(currentPropIndex + 1) % total];
 
         if (bgWord) bgWord.textContent = prop.bgWord;
+        if (counter) counter.textContent = `${String(currentPropIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
         if (nameEl) nameEl.textContent = loc(prop.name);
         if (metaEl) metaEl.textContent = loc(prop.meta);
+
         if (linkEl) {
             if (prop.projectId) {
                 linkEl.href = `project.html?id=${encodeURIComponent(prop.projectId)}`;
@@ -309,16 +303,32 @@
                 linkEl.style.display = "none";
             }
         }
+
+        if (prevBtn && prevProp) {
+            prevBtn.innerHTML = `
+                ${prevProp.previewImg ? `<img class="prop-peek-img" src="${prevProp.previewImg}" alt="" />` : ""}
+                <span class="prop-peek-dir">← ${t("prop_prev_label")}</span>
+                <span class="prop-peek-name">${loc(prevProp.name)}</span>
+            `;
+        }
+
+        if (nextBtn && nextProp) {
+            nextBtn.innerHTML = `
+                ${nextProp.previewImg ? `<img class="prop-peek-img" src="${nextProp.previewImg}" alt="" />` : ""}
+                <span class="prop-peek-dir">${t("prop_next_label")} →</span>
+                <span class="prop-peek-name">${loc(nextProp.name)}</span>
+            `;
+        }
     }
 
-    function initPropInspector() {
+    function initPropStage() {
         const viewer = document.getElementById("portfolioViewer");
-        const dotsContainer = document.getElementById("viewerDots");
-        const prevBtn = document.getElementById("prevModel");
-        const nextBtn = document.getElementById("nextModel");
+        const stepsContainer = document.getElementById("propSteps");
+        const prevBtn = document.getElementById("prevProp");
+        const nextBtn = document.getElementById("nextProp");
         if (!viewer || !DATA.props.length) return;
 
-        const autoChangeMs = 7000;
+        const autoChangeMs = 7500;
         let isHolding = false;
         let isPointerInside = false;
         let isManipulating = false;
@@ -360,29 +370,29 @@
                 restartTimer();
             }
 
-            updatePropHud();
+            updatePropStageUI();
 
-            if (dotsContainer) {
-                dotsContainer.querySelectorAll(".viewer-dot").forEach((d, i) => {
-                    d.classList.toggle("active", i === currentPropIndex);
+            if (stepsContainer) {
+                stepsContainer.querySelectorAll(".prop-step-btn").forEach((b, i) => {
+                    b.classList.toggle("active", i === currentPropIndex);
                 });
             }
         }
 
-        if (dotsContainer) {
-            dotsContainer.innerHTML = "";
+        if (stepsContainer) {
+            stepsContainer.innerHTML = "";
             DATA.props.forEach((_, idx) => {
-                const dot = document.createElement("button");
-                dot.type = "button";
-                dot.className = "viewer-dot" + (idx === 0 ? " active" : "");
-                dot.setAttribute("aria-label", `View prop ${idx + 1}`);
-                dot.addEventListener("click", () => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "prop-step-btn" + (idx === 0 ? " active" : "");
+                btn.setAttribute("aria-label", `Inspect prop ${idx + 1}`);
+                btn.addEventListener("click", () => {
                     started = true;
                     isManipulating = false;
                     showModel(idx);
                     updateAutoRotate();
                 });
-                dotsContainer.appendChild(dot);
+                stepsContainer.appendChild(btn);
             });
         }
 
@@ -452,18 +462,26 @@
             start();
         }
 
-        updatePropHud();
+        updatePropStageUI();
     }
 
-    // --- 7. TOOLS RENDERER (index.html & about.html) ---
+    // --- 7. MONOCHROME TOOLS LEDGER ---
     function renderTools() {
         const prim = document.getElementById("primaryTools");
         const sec = document.getElementById("secondaryTools");
-        if (prim) prim.innerHTML = DATA.tools.primary.map((tool) => `<span class="pill-tag accent">${tool}</span>`).join("");
-        if (sec) sec.innerHTML = DATA.tools.secondary.map((tool) => `<span class="pill-tag muted">${tool}</span>`).join("");
+        if (prim) {
+            prim.innerHTML = DATA.tools.primary.map((tool) =>
+                `<span class="tool-item"><span class="tool-code">${tool.code}</span>${tool.name}</span>`
+            ).join("");
+        }
+        if (sec) {
+            sec.innerHTML = DATA.tools.secondary.map((tool) =>
+                `<span class="tool-item secondary"><span class="tool-code">${tool.code}</span>${tool.name}</span>`
+            ).join("");
+        }
     }
 
-    // --- 8. 2D GALLERY RENDERER (2d.html) ---
+    // --- 8. 2D GALLERY ---
     function render2DGallery() {
         const grid = document.getElementById("art2dGrid");
         if (!grid) return;
@@ -473,12 +491,11 @@
             const cat = loc(item.category);
             const fallback = item.fallback || "";
             return `
-                <article class="art2d-card reveal is-visible" data-lightbox-src="${item.img}" data-lightbox-fallback="${fallback}" data-lightbox-caption="${title} — ${cat}">
+                <article class="art2d-item" data-lightbox-src="${item.img}" data-lightbox-fallback="${fallback}" data-lightbox-caption="${title} — ${cat}">
                     <div class="art2d-media">
-                        <span class="zoom-badge" aria-hidden="true">+</span>
                         <img src="${item.img}" alt="${title}" loading="lazy" onerror="handlePortfolioImgError(this, '${fallback}', '${item.img}')" />
                     </div>
-                    <div class="art2d-info">
+                    <div class="art2d-meta">
                         <h3>${title}</h3>
                         <p>${cat}</p>
                     </div>
@@ -489,7 +506,7 @@
         bindLightboxTriggers();
     }
 
-    // --- 9. PROJECT DETAIL RENDERER (project.html) ---
+    // --- 9. PROJECT DETAIL CASE STUDY ---
     function renderProjectDetail() {
         const root = document.getElementById("projectDetailRoot");
         if (!root) return;
@@ -497,12 +514,11 @@
         const params = new URLSearchParams(window.location.search);
         const id = params.get("id");
         const visibleProjects = DATA.projects.filter((p) => !p.hidden);
-        let project = DATA.projects.find((p) => p.id === id) || visibleProjects[0];
+        const project = DATA.projects.find((p) => p.id === id) || visibleProjects[0];
         if (!project) return;
 
         document.title = `${project.title} — Arnau Balasch`;
 
-        // Sibling projects in the same discipline for Previous / Next
         const sameDisc = visibleProjects.filter((p) => p.discipline === project.discipline);
         const curIdx = sameDisc.findIndex((p) => p.id === project.id);
         const prevProj = sameDisc.length > 1 ? sameDisc[(curIdx - 1 + sameDisc.length) % sameDisc.length] : null;
@@ -518,14 +534,14 @@
             : `<img src="${project.cover}" alt="${project.title}" onerror="handlePortfolioImgError(this, '${project.fallbackCover || ""}', '${project.cover}')" />`;
 
         const artstationBtn = project.artstation
-            ? `<div class="sidebar-block"><a class="btn-primary" style="width:100%;" href="${project.artstation}" target="_blank" rel="noopener noreferrer">${t("btn_artstation")} ↗</a></div>`
+            ? `<div class="ledger-block"><a class="btn-solid" style="width:100%;" href="${project.artstation}" target="_blank" rel="noopener noreferrer">${t("btn_artstation")} ↗</a></div>`
             : "";
 
         const modelViewerBlock = project.model
             ? `
                 <section>
-                    <h2 class="content-block-title">${t("proj_viewer_title")}</h2>
-                    <div class="viewer-stage" style="height:460px; background:var(--surface); border-radius:var(--radius-md); border:1px solid var(--border-subtle);">
+                    <h2 class="block-heading">${t("proj_viewer_title")}</h2>
+                    <div style="height:460px; background:var(--surface); border:1px solid var(--line);">
                         <model-viewer src="${project.model}" alt="${project.title} 3D Model" auto-rotate camera-controls bounds="tight" shadow-intensity="1" interaction-prompt="none"></model-viewer>
                     </div>
                 </section>
@@ -535,7 +551,7 @@
         const stepsBlock = (project.steps && project.steps.length)
             ? `
                 <section>
-                    <h2 class="content-block-title">${t("proj_process_title")}</h2>
+                    <h2 class="block-heading">${t("proj_process_title")}</h2>
                     <div class="steps-grid">
                         ${project.steps.map((s) => `
                             <article class="step-card" data-lightbox-src="${s.img}" data-lightbox-fallback="" data-lightbox-caption="${loc(s.title)} — ${loc(s.desc)}">
@@ -556,11 +572,10 @@
         const galleryBlock = (project.gallery && project.gallery.length)
             ? `
                 <section>
-                    <h2 class="content-block-title">${t("proj_gallery_title")}</h2>
+                    <h2 class="block-heading">${t("proj_gallery_title")}</h2>
                     <div class="gallery-grid">
                         ${project.gallery.map((g) => `
                             <figure class="gallery-item ${g.wide ? "wide" : ""}" data-lightbox-src="${g.img}" data-lightbox-fallback="${g.fallback || ""}" data-lightbox-caption="${loc(g.caption)}">
-                                <span class="zoom-badge" aria-hidden="true">+</span>
                                 <img src="${g.img}" alt="${loc(g.caption)}" loading="lazy" onerror="handlePortfolioImgError(this, '${g.fallback || ""}', '${g.img}')" />
                             </figure>
                         `).join("")}
@@ -580,35 +595,35 @@
 
         root.innerHTML = `
             <div class="project-topbar">
-                <a class="back-link" href="${backHref}">← ${t("proj_back")}</a>
-                <span class="pill-tag accent">${counterText}</span>
+                <a class="link-editorial" href="${backHref}">← ${t("proj_back")}</a>
+                <span class="mono" style="color:var(--accent-hover);">${counterText}</span>
             </div>
 
-            <div class="project-hero-media">${heroMediaHtml}</div>
+            <div class="project-hero-frame">${heroMediaHtml}</div>
 
             <div class="project-headline">
                 <div>
                     <span class="eyebrow">${loc(project.type)} · ${project.year}</span>
                     <h1>${project.title}</h1>
                 </div>
-                <div class="project-tags">
-                    ${project.software.map((s) => `<span class="pill-tag">${s}</span>`).join("")}
+                <div class="project-tools-inline">
+                    ${project.software.map((s) => `<span>${s}</span>`).join("")}
                 </div>
             </div>
 
             <div class="project-split">
-                <aside class="project-sidebar">
-                    <div class="sidebar-block">
+                <aside class="project-ledger">
+                    <div class="ledger-block">
                         <h3>${t("proj_overview")}</h3>
                         <p>${loc(project.description)}</p>
                     </div>
-                    <div class="sidebar-block">
+                    <div class="ledger-block">
                         <h3>${t("proj_role")}</h3>
                         <p>${loc(project.role)}</p>
                     </div>
-                    <div class="sidebar-block">
+                    <div class="ledger-block">
                         <h3>${t("proj_specs")}</h3>
-                        <ul class="specs-list">
+                        <ul class="specs-table">
                             <li><span>${t("spec_year")}</span><span>${project.year}</span></li>
                             <li><span>${t("spec_duration")}</span><span>${loc(project.duration)}</span></li>
                             <li><span>${t("spec_type")}</span><span>${loc(project.type)}</span></li>
@@ -618,7 +633,7 @@
                     ${artstationBtn}
                 </aside>
 
-                <div class="project-content">
+                <div class="project-body-col">
                     ${modelViewerBlock}
                     ${stepsBlock}
                     ${galleryBlock}
@@ -631,7 +646,7 @@
         bindLightboxTriggers();
     }
 
-    // --- 10. LIGHTBOX MODAL ---
+    // --- 10. LIGHTBOX ---
     function openLightbox(src, fallback, caption) {
         const lb = document.getElementById("lightbox");
         const img = document.getElementById("lightboxImg");
@@ -658,7 +673,6 @@
             el.dataset.lbBound = "1";
             el.addEventListener("click", () => {
                 const imgEl = el.querySelector("img");
-                // Only open if an image actually loaded
                 if (imgEl && imgEl.style.display === "none") return;
                 const activeSrc = (imgEl && imgEl.currentSrc) ? imgEl.currentSrc : el.dataset.lightboxSrc;
                 openLightbox(activeSrc, el.dataset.lightboxFallback, el.dataset.lightboxCaption);
@@ -673,13 +687,12 @@
         if (lb) lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
     }
 
-    // --- 11. COPY EMAIL & CONTACT FORM (MAILTO) ---
+    // --- 11. COPY EMAIL & CONTACT FORM (FORMSPREE AJAX OR MAILTO FALLBACK) ---
     function initContact() {
         document.querySelectorAll("[data-copy-email]").forEach((btn) => {
             btn.addEventListener("click", () => {
-                const email = DATA.email;
                 if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(email).then(() => {
+                    navigator.clipboard.writeText(DATA.email).then(() => {
                         btn.textContent = t("btn_copied");
                         setTimeout(() => { btn.textContent = t("btn_copy"); }, 2200);
                     }).catch(() => {});
@@ -687,15 +700,42 @@
             });
         });
 
-        document.querySelectorAll(".contact-form").forEach((form) => {
-            form.addEventListener("submit", (e) => {
+        document.querySelectorAll(".editorial-form").forEach((form) => {
+            form.addEventListener("submit", async (e) => {
                 e.preventDefault();
+                const statusEl = form.querySelector(".form-status");
                 const name = (form.querySelector("[name='name']")?.value || "").trim();
                 const email = (form.querySelector("[name='email']")?.value || "").trim();
-                const msg = (form.querySelector("[name='message']")?.value || "").trim();
-                const subject = encodeURIComponent(`Portfolio Contact — ${name || "New Message"}`);
-                const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
-                window.location.href = `mailto:${DATA.email}?subject=${subject}&body=${body}`;
+                const message = (form.querySelector("[name='message']")?.value || "").trim();
+
+                if (DATA.formspreeEndpoint) {
+                    if (statusEl) {
+                        statusEl.classList.remove("success");
+                        statusEl.textContent = t("form_sending");
+                    }
+                    try {
+                        const res = await fetch(DATA.formspreeEndpoint, {
+                            method: "POST",
+                            headers: { "Accept": "application/json", "Content-Type": "application/json" },
+                            body: JSON.stringify({ name, email, message })
+                        });
+                        if (res.ok) {
+                            form.reset();
+                            if (statusEl) {
+                                statusEl.classList.add("success");
+                                statusEl.textContent = t("form_sent");
+                            }
+                        } else {
+                            if (statusEl) statusEl.textContent = t("form_error");
+                        }
+                    } catch {
+                        if (statusEl) statusEl.textContent = t("form_error");
+                    }
+                } else {
+                    const subject = encodeURIComponent(`Portfolio Contact — ${name || "New Message"}`);
+                    const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+                    window.location.href = `mailto:${DATA.email}?subject=${subject}&body=${body}`;
+                }
             });
         });
     }
@@ -706,7 +746,7 @@
         initNav();
         renderTools();
         initFilters();
-        initPropInspector();
+        initPropStage();
         initLightbox();
         initContact();
         setLanguage(currentLang);
