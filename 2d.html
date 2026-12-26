@@ -6,12 +6,19 @@
     <title>2D Art — Arnau Balasch</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@500;600;700&family=Marcellus&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0c0a'/%3E%3Cpolygon points='32,6 58,32 32,58 6,32' fill='none' stroke='%23c89c54' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='22' fill='%23e2ba74'%3EAB%3C/text%3E%3C/svg%3E" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161714'/%3E%3Cpolygon points='32,6 58,32 32,58 6,32' fill='none' stroke='%23c48635' stroke-width='2.2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='21' fill='%23e0a756'%3EAB%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
+<body class="sub sub-2d">
     <canvas id="embersCanvas" aria-hidden="true"></canvas>
+    <!-- CUSTOM ARTISAN COMPASS CURSOR (DESKTOP ONLY) -->
+    <div class="custom-cursor" id="customCursor" aria-hidden="true">
+        <div class="cursor-ring" id="cursorRing">
+            <span class="cursor-label" id="cursorLabel"></span>
+        </div>
+        <div class="cursor-core" id="cursorCore"></div>
+    </div>
 
     <header class="site-header" id="siteHeader">
         <a href="index.html" class="brand-word">Arnau <span>Balasch</span></a>
@@ -59,6 +66,8 @@
     </div>
 
     <section class="subpage-hero dark-hall">
+        <div class="plant-slot sub-branch" aria-hidden="true"><img src="img/plants/pdf_branch.png" alt="" /></div>
+        <div class="plant-slot sub-ivy" aria-hidden="true"><img src="img/plants/pdf_ivy.png" alt="" /></div>
         <div class="wrap">
             <h1><span style="color:var(--dark-text);" data-i18n="page_2d_title">2D</span> <span data-i18n="page_2d_accent">Art</span></h1>
             <div class="ornament-divider" aria-hidden="true">
@@ -70,11 +79,27 @@
     </section>
 
     <main>
-        <section class="dark-hall">
+        <div class="mountain-divider ridge to-cream" aria-hidden="true">
+            <svg viewBox="0 20 1901 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon class="ridge-back" points="0,172 0,143 155,118 282,54 353,88 438,38 544,101 640,73 757,127 874,69 964,105 1111,44 1212,90 1301,31 1429,97 1542,63 1656,110 1779,50 1901,105 1901,172"/>
+                <polygon class="ridge-mid" points="0,172 0,150 95,98 206,131 348,77 457,119 586,65 710,131 826,98 940,135 1087,73 1196,118 1351,60 1480,122 1608,84 1731,127 1842,90 1901,118 1901,172"/>
+                <polygon class="ridge-front" points="0,172 0,161 148,121 235,146 380,104 496,150 650,111 784,158 940,115 1080,152 1236,100 1365,146 1521,109 1647,152 1785,111 1901,142 1901,172"/>
+            </svg>
+        </div>
+        <section class="village-cream sub-band" data-cursor-theme="light">
+            <div class="plant-slot sub-vine left" aria-hidden="true"><img src="img/plants/pdf_vine.png" alt="" /></div>
+            <div class="plant-slot sub-vine right" aria-hidden="true"><img src="img/plants/pdf_vine.png" alt="" /></div>
             <div class="wrap">
                 <div class="art2d-grid" id="art2dGrid"></div>
             </div>
         </section>
+        <div class="mountain-divider ridge to-footer" aria-hidden="true">
+            <svg viewBox="0 20 1901 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon class="ridge-back" points="0,172 0,143 155,118 282,54 353,88 438,38 544,101 640,73 757,127 874,69 964,105 1111,44 1212,90 1301,31 1429,97 1542,63 1656,110 1779,50 1901,105 1901,172"/>
+                <polygon class="ridge-mid" points="0,172 0,150 95,98 206,131 348,77 457,119 586,65 710,131 826,98 940,135 1087,73 1196,118 1351,60 1480,122 1608,84 1731,127 1842,90 1901,118 1901,172"/>
+                <polygon class="ridge-front" points="0,172 0,161 148,121 235,146 380,104 496,150 650,111 784,158 940,115 1080,152 1236,100 1365,146 1521,109 1647,152 1785,111 1901,142 1901,172"/>
+            </svg>
+        </div>
     </main>
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">

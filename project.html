@@ -6,13 +6,20 @@
     <title>Project — Arnau Balasch</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@500;600;700&family=Marcellus&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0c0a'/%3E%3Cpolygon points='32,6 58,32 32,58 6,32' fill='none' stroke='%23c89c54' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='22' fill='%23e2ba74'%3EAB%3C/text%3E%3C/svg%3E" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161714'/%3E%3Cpolygon points='32,6 58,32 32,58 6,32' fill='none' stroke='%23c48635' stroke-width='2.2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='21' fill='%23e0a756'%3EAB%3C/text%3E%3C/svg%3E" />
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
     <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
     <canvas id="embersCanvas" aria-hidden="true"></canvas>
+    <!-- CUSTOM ARTISAN COMPASS CURSOR (DESKTOP ONLY) -->
+    <div class="custom-cursor" id="customCursor" aria-hidden="true">
+        <div class="cursor-ring" id="cursorRing">
+            <span class="cursor-label" id="cursorLabel"></span>
+        </div>
+        <div class="cursor-core" id="cursorCore"></div>
+    </div>
 
     <header class="site-header" id="siteHeader">
         <a href="index.html" class="brand-word">Arnau <span>Balasch</span></a>

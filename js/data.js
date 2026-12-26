@@ -4,10 +4,6 @@
 
 window.PORTFOLIO_DATA = {
     email: "arnaubalasch0506@gmail.com",
-
-    /* Quan creïs el formulari gratuït a Formspree (https://formspree.io), enganxa
-       aquí l'endpoint (ex: "https://formspree.io/f/xxxxxxxx").
-       Mentre estigui buit, en enviar s'obrirà el gestor de correu preomplert. */
     formspreeEndpoint: "",
 
     socials: {
@@ -16,55 +12,34 @@ window.PORTFOLIO_DATA = {
         cv: "https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing"
     },
 
-    /* Posa els teus iconos medievals fets a Photoshop dins de img/icons/
-       amb aquests noms exactes (PNG transparent 256x256px recomanat).
-       Mentre un arxiu no existeixi, sortirà el seu escut amb inicials automàticament. */
-    tools: {
-        primary: [
-            { name: "Maya", code: "MY", icon: "img/icons/maya.png" },
-            { name: "ZBrush", code: "ZB", icon: "img/icons/zbrush.png" },
-            { name: "Substance 3D", code: "SP", icon: "img/icons/substance.png" },
-            { name: "Unity", code: "UN", icon: "img/icons/unity.png" },
-            { name: "Photoshop", code: "PS", icon: "img/icons/photoshop.png" },
-            { name: "DaVinci Resolve", code: "DR", icon: "img/icons/davinci.png" }
-        ],
-        secondary: [
-            { name: "Unreal Engine", code: "UE", icon: "img/icons/unreal.png" },
-            { name: "Figma", code: "FG", icon: "img/icons/figma.png" },
-            { name: "Canva", code: "CV", icon: "img/icons/canva.png" }
-        ]
-    },
-
-    /* ----------------------------------------------------------------------
-       INTERACTIVE 3D PROPS (models/model.glb, model2.glb, model3.glb)
-       Canvia 'bgWord' amb la paraula gegant que vols darrere cada prop.
-       ---------------------------------------------------------------------- */
-    props: [
-        {
-            src: "models/model.glb",
-            bgWord: "AXE",
-            projectId: "medieval-tavern"
-        },
-        {
-            src: "models/model2.glb",
-            bgWord: "PROP II",
-            projectId: "son-of-ithaca"
-        },
-        {
-            src: "models/model3.glb",
-            bgWord: "PROP III",
-            projectId: "medieval-tavern"
-        }
+    /* Iconos d'eines en moviment (posa els teus PNG a img/icons/*.png) */
+    toolsTopRow: [
+        { name: "Maya", code: "My", icon: "img/icons/maya.png" },
+        { name: "ZBrush", code: "Zb", icon: "img/icons/zbrush.png" },
+        { name: "Substance", code: "Sp", icon: "img/icons/substance.png" },
+        { name: "Unity", code: "Un", icon: "img/icons/unity.png" },
+        { name: "Photoshop", code: "Ps", icon: "img/icons/photoshop.png" }
+    ],
+    toolsBottomRow: [
+        { name: "DaVinci", code: "Dr", icon: "img/icons/davinci.png" },
+        { name: "Unreal", code: "Ue", icon: "img/icons/unreal.png" },
+        { name: "Figma", code: "Fg", icon: "img/icons/figma.png" },
+        { name: "Canva", code: "Cv", icon: "img/icons/canva.png" },
+        { name: "Maya", code: "My", icon: "img/icons/maya.png" }
     ],
 
-    /* ----------------------------------------------------------------------
-       PROJECTS DATABASE (img/3d/ · img/dg/)
-       ---------------------------------------------------------------------- */
+    /* Props del visor 3D */
+    props: [
+        { src: "models/model.glb", bgWord: "AXE" },
+        { src: "models/model2.glb", bgWord: "PROP II" },
+        { src: "models/model3.glb", bgWord: "PROP III" }
+    ],
+
+    /* Projectes (img/3d/ · img/dg/) */
     projects: [
         {
             id: "son-of-ithaca",
             discipline: "3d",
-            filterKey: "environment",
             hidden: false,
             spanClass: "span-7",
             title: "Son of Ithaca",
@@ -74,6 +49,7 @@ window.PORTFOLIO_DATA = {
             software: ["Maya", "ZBrush", "Substance 3D Painter", "Wave Engine"],
             artstation: "https://www.artstation.com/artwork/Wdl30G",
             cover: "img/3d/son_of_ithaca_cover.jpg",
+            fallbackCover: "img/pdf/son_of_ithaca.jpg",
             heroVideo: "",
             model: "",
             description: {
@@ -113,7 +89,6 @@ window.PORTFOLIO_DATA = {
         {
             id: "medieval-tavern",
             discipline: "3d",
-            filterKey: "environment",
             hidden: false,
             spanClass: "span-5",
             title: "Medieval Tavern",
@@ -163,7 +138,6 @@ window.PORTFOLIO_DATA = {
         {
             id: "dry-bowser",
             discipline: "3d",
-            filterKey: "character",
             hidden: false,
             spanClass: "span-12",
             title: "Dry Bowser",
@@ -195,7 +169,6 @@ window.PORTFOLIO_DATA = {
         {
             id: "medieval-alley",
             discipline: "3d",
-            filterKey: "environment",
             hidden: true,
             spanClass: "span-7",
             title: "Medieval Alley",
@@ -218,7 +191,6 @@ window.PORTFOLIO_DATA = {
         {
             id: "farigola-brandbook",
             discipline: "dg",
-            filterKey: "branding",
             hidden: false,
             spanClass: "span-7",
             title: "Farigola — Brandbook",
@@ -268,7 +240,6 @@ window.PORTFOLIO_DATA = {
         {
             id: "la-seu-fc",
             discipline: "dg",
-            filterKey: "sports",
             hidden: false,
             spanClass: "span-5",
             title: "La Seu FC",
@@ -312,7 +283,6 @@ window.PORTFOLIO_DATA = {
         {
             id: "tfg-design",
             discipline: "dg",
-            filterKey: "branding",
             hidden: true,
             spanClass: "span-12",
             title: "TFG — Final Degree Project",
@@ -364,33 +334,26 @@ window.PORTFOLIO_DATA = {
             nav_contact: "Contact",
 
             hero_role: "3D Prop & Environment Artist",
-            hero_cta: "See Projects",
-            hero_continue: "Continue",
+            hero_cta: "View Projects",
+            hero_continue: "Explore",
 
-            sec_spec_title: "Two Disciplines",
-            spec_3d_title: "3D Art",
-            spec_3d_btn: "See 3D Work",
-            spec_dg_title: "Graphic Design",
-            spec_dg_btn: "See Graphic Design",
-            spec_2d_title: "2D Art Gallery",
-            spec_2d_btn: "Explore 2D",
+            book_3d_spine: "3D",
+            book_dg_spine: "Design",
+            book_2d_spine: "2D",
+            book_3d_title: "3D",
+            book_dg_title: "Graphic Design",
+            book_2d_title: "2D",
+            book_open: "Open",
 
             sec_projects_title: "Projects",
-            filter_all: "All",
-            filter_env: "Environments",
-            filter_char: "Character",
-            btn_all_projects: "See All 3D Projects",
-            card_open: "Open Project",
-            card_flip_tip: "Details",
+            btn_all_projects: "All Projects",
 
             sec_props_title: "Props",
-            btn_view_project: "View Project",
 
-            about_hi: "Hi, I'm",
+            about_hi: "Hi,",
+            about_im: "I'm Arnau",
             artist_bio_p1: "I am a 3D artist and graphic designer finishing a Bachelor's Degree in Video Game Design and Development at CITM (UPC). On the 3D side, I specialize in creating stylized environments and props that bring game worlds to life.",
             artist_bio_p2: "On the graphic design side, I enjoy crafting clear, engaging visuals that communicate ideas effectively. Outside of work, I love playing football, listening to music, and playing video games—all of which inspire my projects as I aim to immerse the audience.",
-            tools_main: "Main Tools",
-            tools_secondary: "Secondary",
             btn_more_about: "More About Me",
 
             letter_heading: "Write to Me",
@@ -405,16 +368,17 @@ window.PORTFOLIO_DATA = {
             btn_copy: "Copy",
             btn_copied: "Copied",
             form_note_mailto: "Opens your email client.",
-            form_sending: "Sealing letter...",
-            form_sent: "Letter sealed and sent. Thank you!",
+            form_sending: "Sending...",
+            form_sent: "Message sent. Thank you!",
             form_error: "Could not send. Please use the email above.",
 
             page_3d_title: "3D Environments &",
             page_3d_accent: "Props",
             page_dg_title: "Graphic",
             page_dg_accent: "Design",
-            dg_cta: "See Projects",
+            dg_cta: "View Projects",
             dg_see_3d: "Also see 3D Portfolio",
+            dg_see_2d: "2D Art Gallery",
             page_2d_title: "2D",
             page_2d_accent: "Art",
             about_page_title: "About",
@@ -434,8 +398,7 @@ window.PORTFOLIO_DATA = {
             btn_artstation: "ArtStation",
             proj_process: "Process",
             proj_viewer: "3D Preview",
-            pager_prev: "Previous",
-            pager_next: "Next"
+            pager_next: "Next Project"
         },
         ca: {
             nav_home: "Inici",
@@ -447,32 +410,25 @@ window.PORTFOLIO_DATA = {
 
             hero_role: "Artista 3D de Props i Entorns",
             hero_cta: "Veure Projectes",
-            hero_continue: "Continuar",
+            hero_continue: "Explorar",
 
-            sec_spec_title: "Dues Disciplines",
-            spec_3d_title: "Art 3D",
-            spec_3d_btn: "Veure Treballs 3D",
-            spec_dg_title: "Disseny Gràfic",
-            spec_dg_btn: "Veure Disseny Gràfic",
-            spec_2d_title: "Galeria d'Art 2D",
-            spec_2d_btn: "Explorar 2D",
+            book_3d_spine: "3D",
+            book_dg_spine: "Disseny",
+            book_2d_spine: "2D",
+            book_3d_title: "3D",
+            book_dg_title: "Disseny Gràfic",
+            book_2d_title: "2D",
+            book_open: "Obrir",
 
             sec_projects_title: "Projectes",
-            filter_all: "Tots",
-            filter_env: "Entorns",
-            filter_char: "Personatges",
-            btn_all_projects: "Tots els projectes 3D",
-            card_open: "Veure Projecte",
-            card_flip_tip: "Fitxa",
+            btn_all_projects: "Tots els projectes",
 
             sec_props_title: "Props",
-            btn_view_project: "Veure Projecte",
 
-            about_hi: "Hola, sóc l'",
+            about_hi: "Hola,",
+            about_im: "Sóc l'Arnau",
             artist_bio_p1: "Sóc artista 3D i dissenyador gràfic acabant el Grau en Disseny i Desenvolupament de Videojocs al CITM (UPC). En l'àmbit del 3D m'especialitzo en entorns i props estilitzats perquè els mons de joc cobrin vida.",
             artist_bio_p2: "En disseny gràfic gaudeixo creant visuals clars i atractius que comuniquin bé la idea. Fora de la pantalla m'apassiona jugar a futbol, escoltar música i jugar a videojocs—tot això inspira els meus projectes buscant submergir qui els mira.",
-            tools_main: "Eines Principals",
-            tools_secondary: "Secundàries",
             btn_more_about: "Més sobre mi",
 
             letter_heading: "Escriu-me",
@@ -487,7 +443,7 @@ window.PORTFOLIO_DATA = {
             btn_copy: "Copiar",
             btn_copied: "Copiat",
             form_note_mailto: "Obre el teu gestor de correu.",
-            form_sending: "Lacrant la carta...",
+            form_sending: "Enviant...",
             form_sent: "Carta enviada. Moltes gràcies!",
             form_error: "No s'ha pogut enviar. Escriu-me directament al correu.",
 
@@ -497,6 +453,7 @@ window.PORTFOLIO_DATA = {
             page_dg_accent: "Gràfic",
             dg_cta: "Veure Projectes",
             dg_see_3d: "Veure també Portfoli 3D",
+            dg_see_2d: "Galeria d'Art 2D",
             page_2d_title: "Art",
             page_2d_accent: "2D",
             about_page_title: "Sobre",
@@ -516,8 +473,7 @@ window.PORTFOLIO_DATA = {
             btn_artstation: "ArtStation",
             proj_process: "Procés",
             proj_viewer: "Vista 3D",
-            pager_prev: "Anterior",
-            pager_next: "Següent"
+            pager_next: "Projecte Següent"
         },
         es: {
             nav_home: "Inicio",
@@ -529,32 +485,25 @@ window.PORTFOLIO_DATA = {
 
             hero_role: "Artista 3D de Props y Entornos",
             hero_cta: "Ver Proyectos",
-            hero_continue: "Continuar",
+            hero_continue: "Explorar",
 
-            sec_spec_title: "Dos Disciplinas",
-            spec_3d_title: "Arte 3D",
-            spec_3d_btn: "Ver Trabajos 3D",
-            spec_dg_title: "Diseño Gráfico",
-            spec_dg_btn: "Ver Diseño Gráfico",
-            spec_2d_title: "Galería de Arte 2D",
-            spec_2d_btn: "Explorar 2D",
+            book_3d_spine: "3D",
+            book_dg_spine: "Diseño",
+            book_2d_spine: "2D",
+            book_3d_title: "3D",
+            book_dg_title: "Diseño Gráfico",
+            book_2d_title: "2D",
+            book_open: "Abrir",
 
             sec_projects_title: "Proyectos",
-            filter_all: "Todos",
-            filter_env: "Entornos",
-            filter_char: "Personajes",
-            btn_all_projects: "Todos los proyectos 3D",
-            card_open: "Ver Proyecto",
-            card_flip_tip: "Ficha",
+            btn_all_projects: "Todos los proyectos",
 
             sec_props_title: "Props",
-            btn_view_project: "Ver Proyecto",
 
-            about_hi: "Hola, soy",
+            about_hi: "Hola,",
+            about_im: "Soy Arnau",
             artist_bio_p1: "Soy artista 3D y diseñador gráfico terminando el Grado en Diseño y Desarrollo de Videojuegos en el CITM (UPC). En 3D me especializo en entornos y props estilizados que dan vida a mundos de juego.",
             artist_bio_p2: "En diseño gráfico disfruto creando visuales claros y atractivos que comuniquen la idea con eficacia. Fuera del trabajo me encanta jugar al fútbol, escuchar música y jugar a videojuegos—todo ello inspira mis proyectos buscando sumergir al espectador.",
-            tools_main: "Herramientas",
-            tools_secondary: "Secundarias",
             btn_more_about: "Más sobre mí",
 
             letter_heading: "Escríbeme",
@@ -569,7 +518,7 @@ window.PORTFOLIO_DATA = {
             btn_copy: "Copiar",
             btn_copied: "Copiado",
             form_note_mailto: "Abre tu cliente de correo.",
-            form_sending: "Lacrando carta...",
+            form_sending: "Enviando...",
             form_sent: "¡Carta enviada! Muchas gracias.",
             form_error: "No se pudo enviar. Usa el correo de arriba.",
 
@@ -579,6 +528,7 @@ window.PORTFOLIO_DATA = {
             page_dg_accent: "Gráfico",
             dg_cta: "Ver Proyectos",
             dg_see_3d: "Ver también Portafolio 3D",
+            dg_see_2d: "Galería de Arte 2D",
             page_2d_title: "Arte",
             page_2d_accent: "2D",
             about_page_title: "Sobre",
@@ -598,8 +548,7 @@ window.PORTFOLIO_DATA = {
             btn_artstation: "ArtStation",
             proj_process: "Proceso",
             proj_viewer: "Vista 3D",
-            pager_prev: "Anterior",
-            pager_next: "Siguiente"
+            pager_next: "Siguiente Proyecto"
         }
     }
 };

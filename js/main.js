@@ -1,5 +1,7 @@
 /* ==========================================================================
-   ARNAU BALASCH — PORTFOLIO INTERACTION ENGINE (V3)
+   ARNAU BALASCH — PORTFOLIO ENGINE (V6)
+   Custom artisan cursor, warm embers, mountain bookshelf, props raycast,
+   opposing moss icon marquee, plant mockup auto-swapper, single Next pager.
    ========================================================================== */
 
 (function () {
@@ -23,7 +25,6 @@
         return ["I", "II", "III", "IV", "V", "VI"][num - 1] || String(num);
     }
 
-    // --- GRACEFUL IMAGE FALLBACK ---
     window.handlePortfolioImgError = function (img, fallbackSrc, expectedPath) {
         if (fallbackSrc && !img.dataset.triedFallback) {
             img.dataset.triedFallback = "1";
@@ -39,25 +40,129 @@
         parent.appendChild(badge);
     };
 
-    // Fallback for custom Photoshop medieval tool icons
-    window.handleToolIconError = function (img, code) {
+    window.handleOrbitIconError = function (img, code) {
         img.style.display = "none";
-        const frame = img.parentElement;
-        if (!frame || frame.querySelector(".tool-monogram")) return;
+        const box = img.parentElement;
+        if (!box || box.querySelector(".orbit-monogram")) return;
         const mono = document.createElement("span");
-        mono.className = "tool-monogram";
+        mono.className = "orbit-monogram";
         mono.textContent = code;
-        frame.appendChild(mono);
+        box.insertBefore(mono, box.firstChild);
     };
 
-    // --- 1. WARM FLOATING EMBERS ---
+    // Plant slot: if real PNG loads, mark container .has-real-img so SVG mockup hides
+    window.handlePlantImgLoad = function (img) {
+        const slot = img.closest(".plant-slot");
+        if (slot) slot.classList.add("has-real-img");
+    };
+
+    window.handlePlantImgError = function (img) {
+        img.style.display = "none";
+    };
+
+    // --- 0. CUSTOM ARTISAN COMPASS CURSOR ---
+    let cursorApi = { setBadge: () => {}, clearBadge: () => {} };
+
+    function initCustomCursor() {
+        const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const root = document.getElementById("customCursor");
+        const core = document.getElementById("cursorCore");
+        const ring = document.getElementById("cursorRing");
+        const label = document.getElementById("cursorLabel");
+        if (!finePointer || reduced || !root || !core || !ring) return;
+
+        document.body.classList.add("has-custom-cursor");
+
+        let mx = -100, my = -100;
+        let rx = -100, ry = -100;
+        let visible = false;
+        let forcedBadge = "";
+
+        function updateTheme(target) {
+            if (!target || !target.closest) return;
+            const onLight = Boolean(target.closest("[data-cursor-theme='light'], .village-cream, .light-hero, .letter-sheet"));
+            root.classList.toggle("on-light", onLight);
+
+            // Hide custom cursor cleanly over text fields so typing feels native
+            if (target.closest("input, textarea")) {
+                root.classList.add("is-hidden");
+                return;
+            }
+            root.classList.remove("is-hidden");
+
+            if (forcedBadge) {
+                root.classList.add("is-badge");
+                root.classList.remove("is-hover");
+                if (label) label.textContent = forcedBadge;
+                return;
+            }
+
+            const badgeEl = target.closest("[data-cursor-badge], .project-card, .art2d-item, .gallery-frame, .gallery-hero-wide, .step-card");
+            if (badgeEl) {
+                const txt = badgeEl.getAttribute("data-cursor-badge") || "VIEW";
+                root.classList.add("is-badge");
+                root.classList.remove("is-hover");
+                if (label) label.textContent = txt;
+                return;
+            }
+
+            root.classList.remove("is-badge");
+            const interactive = target.closest("a, button, .shelf-book, .orbit-box");
+            root.classList.toggle("is-hover", Boolean(interactive));
+        }
+
+        cursorApi = {
+            setBadge(text) {
+                forcedBadge = text;
+                root.classList.add("is-badge");
+                root.classList.remove("is-hover");
+                if (label) label.textContent = text;
+            },
+            clearBadge() {
+                forcedBadge = "";
+                root.classList.remove("is-badge");
+            }
+        };
+
+        document.addEventListener("pointermove", (e) => {
+            if (e.pointerType !== "mouse") return;
+            mx = e.clientX;
+            my = e.clientY;
+            if (!visible) {
+                visible = true;
+                rx = mx;
+                ry = my;
+                root.classList.add("is-active");
+            }
+            core.style.transform = `translate3d(${mx}px, ${my}px, 0) rotate(45deg)`;
+            updateTheme(e.target);
+        }, { passive: true });
+
+        document.addEventListener("pointerdown", () => root.classList.add("is-down"));
+        document.addEventListener("pointerup", () => root.classList.remove("is-down"));
+        document.addEventListener("mouseleave", () => root.classList.remove("is-active"));
+        document.addEventListener("mouseenter", () => { if (visible) root.classList.add("is-active"); });
+
+        function loop() {
+            rx += (mx - rx) * 0.16;
+            ry += (my - ry) * 0.16;
+            const rot = root.classList.contains("is-hover") ? " rotate(45deg)" : "";
+            const scale = root.classList.contains("is-down") ? " scale(0.86)" : "";
+            ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)${rot}${scale}`;
+            requestAnimationFrame(loop);
+        }
+        loop();
+    }
+
+    // --- 1. GOLDEN DUST + WARM HEARTH EMBERS ---
     function initEmbers() {
         const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const canvas = document.getElementById("embersCanvas");
         if (!canvas || prefersReduced) return;
 
         const ctx = canvas.getContext("2d");
-        let w = 0, h = 0, embers = [], rafId = null;
+        let w = 0, h = 0, particles = [], rafId = null;
 
         function resize() {
             w = canvas.width = window.innerWidth;
@@ -65,36 +170,53 @@
         }
 
         function create() {
-            const count = w < 768 ? 16 : 32;
-            embers = Array.from({ length: count }, () => ({
-                x: Math.random() * w,
-                y: Math.random() * h,
-                r: Math.random() * 1.8 + 0.5,
-                vx: (Math.random() - 0.5) * 0.22,
-                vy: -(Math.random() * 0.34 + 0.1),
-                a: Math.random() * 0.4 + 0.1,
-                ph: Math.random() * Math.PI * 2,
-                sp: Math.random() * 0.018 + 0.006,
-                fiery: Math.random() > 0.65
-            }));
+            const count = w < 768 ? 20 : 42;
+            particles = Array.from({ length: count }, () => {
+                const isEmber = Math.random() < 0.22;
+                return {
+                    isEmber,
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: isEmber ? (Math.random() * 1.8 + 1.0) : (Math.random() * 1.4 + 0.45),
+                    vx: (Math.random() - 0.5) * (isEmber ? 0.3 : 0.15),
+                    vy: -(Math.random() * (isEmber ? 0.5 : 0.2) + (isEmber ? 0.16 : 0.05)),
+                    a: isEmber ? (Math.random() * 0.42 + 0.28) : (Math.random() * 0.28 + 0.07),
+                    ph: Math.random() * Math.PI * 2,
+                    sp: Math.random() * (isEmber ? 0.04 : 0.014) + 0.006,
+                    sway: isEmber ? 0.24 : 0.07
+                };
+            });
         }
 
         function draw() {
             ctx.clearRect(0, 0, w, h);
-            for (const p of embers) {
-                p.x += p.vx + Math.sin(p.ph) * 0.12;
+            for (const p of particles) {
+                p.x += p.vx + Math.sin(p.ph) * p.sway;
                 p.y += p.vy;
                 p.ph += p.sp;
-                if (p.y < -12) { p.y = h + 12; p.x = Math.random() * w; }
-                if (p.x < -12) p.x = w + 12;
-                if (p.x > w + 12) p.x = -12;
-                const alpha = p.a * (0.55 + 0.45 * Math.sin(p.ph));
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = p.fiery
-                    ? `rgba(228, 134, 62, ${alpha.toFixed(3)})`
-                    : `rgba(226, 186, 116, ${(alpha * 0.78).toFixed(3)})`;
-                ctx.fill();
+
+                if (p.y < -14) { p.y = h + 14; p.x = Math.random() * w; }
+                if (p.x < -14) p.x = w + 14;
+                if (p.x > w + 14) p.x = -14;
+
+                const flicker = 0.55 + 0.45 * Math.sin(p.ph);
+                const alpha = p.a * flicker;
+
+                if (p.isEmber) {
+                    const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4.0);
+                    grad.addColorStop(0, `rgba(255, 208, 134, ${Math.min(1, alpha * 1.1).toFixed(3)})`);
+                    grad.addColorStop(0.35, `rgba(230, 120, 48, ${(alpha * 0.68).toFixed(3)})`);
+                    grad.addColorStop(1, "rgba(190, 62, 24, 0)");
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r * 4.0, 0, Math.PI * 2);
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(224, 167, 86, ${alpha.toFixed(3)})`;
+                    ctx.fill();
+                }
             }
             rafId = requestAnimationFrame(draw);
         }
@@ -112,7 +234,7 @@
 
     // --- 2. SCROLL REVEAL & ENVELOPE OPENING ---
     function initReveal() {
-        const els = document.querySelectorAll(".reveal:not(.is-visible), .tools-icon-shelf:not(.is-visible)");
+        const els = document.querySelectorAll(".reveal:not(.is-visible)");
         if (els.length) {
             if ("IntersectionObserver" in window) {
                 const obs = new IntersectionObserver((entries, observer) => {
@@ -129,13 +251,10 @@
             }
         }
 
-        // Scroll-driven envelope opening for the Contact Letter
         const env = document.getElementById("envelopeScene");
         if (env && "IntersectionObserver" in window) {
             const envObs = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    env.classList.toggle("is-open", entry.isIntersecting);
-                });
+                entries.forEach((entry) => env.classList.toggle("is-open", entry.isIntersecting));
             }, { threshold: 0.18 });
             envObs.observe(env);
         } else if (env) {
@@ -143,7 +262,23 @@
         }
     }
 
-    // --- 3. TOP NAVIGATION (HIDDEN OVER HERO VIDEO ON INDEX.HTML UNTIL SCROLL) ---
+    // --- 3. BOOKSHELF TOUCH SUPPORT (First tap pulls book out, second tap opens) ---
+    function initBookshelf() {
+        const isTouch = window.matchMedia("(hover: none)").matches;
+        if (!isTouch) return;
+        const books = document.querySelectorAll(".shelf-book");
+        books.forEach((book) => {
+            book.addEventListener("click", (e) => {
+                if (!book.classList.contains("is-pulled")) {
+                    e.preventDefault();
+                    books.forEach((b) => b.classList.remove("is-pulled"));
+                    book.classList.add("is-pulled");
+                }
+            });
+        });
+    }
+
+    // --- 4. TOP NAVIGATION ---
     function initNav() {
         const header = document.getElementById("siteHeader");
         const langDropdown = document.getElementById("langDropdown");
@@ -157,9 +292,7 @@
                 const threshold = hero ? Math.max(220, hero.offsetHeight * 0.52) : 280;
                 const shouldShow = window.scrollY > threshold;
                 header.classList.toggle("is-visible", shouldShow);
-                if (!shouldShow && mobileDrawer) {
-                    mobileDrawer.classList.remove("open");
-                }
+                if (!shouldShow && mobileDrawer) mobileDrawer.classList.remove("open");
             };
             window.addEventListener("scroll", checkReveal, { passive: true });
             window.addEventListener("resize", checkReveal);
@@ -218,7 +351,7 @@
         });
     }
 
-    // --- 4. LANGUAGE SWITCHER ---
+    // --- 5. LANGUAGE SWITCHER ---
     function setLanguage(lang) {
         currentLang = DATA.i18n[lang] ? lang : "en";
         localStorage.setItem("portfolio_lang", currentLang);
@@ -249,137 +382,64 @@
             el.textContent = DATA.formspreeEndpoint ? "" : t("form_note_mailto");
         });
 
-        renderDisciplineLists();
-        renderTrophyGrids();
+        renderProjectGrids();
         updatePropStageUI();
         render2DGallery();
         renderProjectDetail();
         initReveal();
     }
 
-    // --- 5. TWO DISCIPLINES PROJECT LINKS ---
-    function renderDisciplineLists() {
-        const list3d = document.getElementById("specList3d");
-        const listDg = document.getElementById("specListDg");
-        if (list3d) {
-            const items3d = DATA.projects.filter((p) => !p.hidden && p.discipline === "3d");
-            list3d.innerHTML = items3d.map((p) => `<li><a href="project.html?id=${encodeURIComponent(p.id)}">${p.title}</a></li>`).join("");
-        }
-        if (listDg) {
-            const itemsDg = DATA.projects.filter((p) => !p.hidden && p.discipline === "dg");
-            listDg.innerHTML = itemsDg.map((p) => `<li><a href="project.html?id=${encodeURIComponent(p.id)}">${p.title}</a></li>`).join("");
-        }
-    }
-
-    // --- 6. TROPHY HALL PROJECT CARDS ---
-    function renderTrophyGrids() {
+    // --- 6. CLEAN STATIC PROJECT CARDS ---
+    function renderProjectGrids() {
         document.querySelectorAll("[data-projects-grid]").forEach((grid) => {
             const discipline = grid.getAttribute("data-projects-grid");
-            const activeFilter = grid.dataset.activeFilter || "all";
             const items = DATA.projects.filter((p) => !p.hidden && (discipline === "all" || p.discipline === discipline));
 
             grid.innerHTML = items.map((p) => {
-                const hideClass = (activeFilter !== "all" && p.filterKey !== activeFilter) ? " hidden-by-filter" : "";
                 const fallback = p.fallbackCover || "";
                 const href = `project.html?id=${encodeURIComponent(p.id)}`;
 
                 return `
-                    <article class="trophy-card-wrap ${p.spanClass || ""}${hideClass}" data-filter="${p.filterKey}">
-                        <div class="trophy-card-inner">
-                            <div class="trophy-face trophy-front">
-                                <a class="trophy-link-cover" href="${href}" aria-label="${p.title}"></a>
-                                <div class="trophy-media">
-                                    <img src="${p.cover}"
-                                         alt="${p.title}"
-                                         loading="lazy"
-                                         onerror="handlePortfolioImgError(this, '${fallback}', '${p.cover}')" />
-                                </div>
-                                <button type="button" class="card-flip-btn" data-flip-toggle title="${t("card_flip_tip")}" aria-label="${t("card_flip_tip")}">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="23 4 23 10 17 10"></polyline>
-                                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-                                    </svg>
-                                </button>
-                                <div class="trophy-front-bar">
-                                    <div>
-                                        <span class="trophy-cat">${loc(p.type)}</span>
-                                        <h3 class="trophy-title">${p.title}</h3>
-                                    </div>
-                                    <span class="trophy-year">${p.year}</span>
-                                </div>
-                            </div>
+                    <a class="project-card ${p.spanClass || ""}" href="${href}" data-cursor-badge="OPEN">
+                        <div class="project-media">
+                            <img src="${p.cover}"
+                                 alt="${p.title}"
+                                 loading="lazy"
+                                 onerror="handlePortfolioImgError(this, '${fallback}', '${p.cover}')" />
+                        </div>
 
-                            <div class="trophy-face trophy-back">
-                                <button type="button" class="card-flip-btn" data-flip-toggle title="Flip back" aria-label="Flip back">×</button>
-                                <div class="trophy-back-head">
-                                    <span class="trophy-cat">${loc(p.type)}</span>
-                                    <h3 class="trophy-title">${p.title}</h3>
-                                </div>
-                                <ul class="trophy-back-specs">
-                                    <li><span>${t("spec_year")}</span><span>${p.year}</span></li>
-                                    <li><span>${t("spec_duration")}</span><span>${loc(p.duration)}</span></li>
-                                    <li><span>${t("spec_tools")}</span><span>${p.software.join(" · ")}</span></li>
-                                    <li><span>${t("spec_team")}</span><span>${loc(p.team)}</span></li>
-                                </ul>
-                                <div class="trophy-back-actions">
-                                    <a class="btn-crimson" href="${href}">${t("card_open")}</a>
-                                    ${p.artstation ? `<a class="link-gold" href="${p.artstation}" target="_blank" rel="noopener noreferrer">ArtStation ↗</a>` : ""}
-                                </div>
+                        <div class="project-card-top">
+                            <span class="project-year-pill">${p.year}</span>
+                            <span class="project-corner-arrow" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <div class="project-card-body">
+                            <span class="project-cat">${loc(p.type)}</span>
+                            <h3 class="project-title">${p.title}</h3>
+                            <div class="project-hover-meta">
+                                <span>${p.software.join(" · ")}</span>
+                                <span>${loc(p.duration)}</span>
                             </div>
                         </div>
-                    </article>
+                    </a>
                 `;
             }).join("");
-
-            grid.querySelectorAll("[data-flip-toggle]").forEach((btn) => {
-                btn.addEventListener("click", (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const card = btn.closest(".trophy-card-wrap");
-                    if (card) card.classList.toggle("is-flipped");
-                });
-            });
         });
     }
 
-    function initFilters() {
-        document.querySelectorAll("[data-filter-bar]").forEach((bar) => {
-            const targetId = bar.getAttribute("data-filter-bar");
-            const grid = document.getElementById(targetId);
-            if (!grid) return;
-
-            bar.querySelectorAll(".filter-btn").forEach((btn) => {
-                btn.addEventListener("click", () => {
-                    const f = btn.dataset.filter;
-                    grid.dataset.activeFilter = f;
-                    bar.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
-                    grid.querySelectorAll(".trophy-card-wrap").forEach((item) => {
-                        const match = f === "all" || item.dataset.filter === f;
-                        item.classList.toggle("hidden-by-filter", !match);
-                    });
-                });
-            });
-        });
-    }
-
-    // --- 7. PROPS STAGE — ARROWS ONLY + MESH-ONLY SMART ZOOM ---
+    // --- 7. PROPS STAGE — ARROWS ONLY + MESH-ONLY SMART ZOOM + CURSOR CUE ---
     let currentPropIndex = 0;
 
     function updatePropStageUI() {
         const bgWord = document.getElementById("propBgWord");
-        const linkEl = document.getElementById("propActiveLink");
         const prop = DATA.props[currentPropIndex];
         if (!prop) return;
-
         if (bgWord) bgWord.textContent = prop.bgWord;
-        if (linkEl) {
-            if (prop.projectId) {
-                linkEl.href = `project.html?id=${encodeURIComponent(prop.projectId)}`;
-                linkEl.style.display = "inline-flex";
-            } else {
-                linkEl.style.display = "none";
-            }
-        }
     }
 
     function initPropStage() {
@@ -398,16 +458,16 @@
         let started = false;
         let preloaded = false;
 
-        // Keep zoom disabled by default so page scroll is NEVER trapped
         viewer.setAttribute("disable-zoom", "");
 
         function setZoomState(overMesh) {
             isOnMesh = overMesh;
-            viewer.classList.toggle("on-mesh", overMesh);
             if (overMesh) {
                 viewer.removeAttribute("disable-zoom");
+                cursorApi.setBadge("3D");
             } else {
                 viewer.setAttribute("disable-zoom", "");
+                cursorApi.clearBadge();
             }
         }
 
@@ -494,7 +554,6 @@
         if (prevBtn) prevBtn.addEventListener("click", () => { started = true; isManipulating = false; showModel(currentPropIndex - 1); updateAutoRotate(); });
         if (nextBtn) nextBtn.addEventListener("click", () => { started = true; isManipulating = false; showModel(currentPropIndex + 1); updateAutoRotate(); });
 
-        // Raycast on pointermove so zoom activates ONLY when cursor is directly over the 3D prop mesh
         let lastCheck = 0;
         viewer.addEventListener("pointermove", (e) => {
             if (e.pointerType === "touch") return;
@@ -504,13 +563,10 @@
             setZoomState(checkHitMesh(e.clientX, e.clientY));
         });
 
-        // Double-check at wheel moment so fast scrolls over empty canvas scroll the page seamlessly
         viewer.addEventListener("wheel", (e) => {
             const hit = checkHitMesh(e.clientX, e.clientY);
             setZoomState(hit);
-            if (hit) {
-                stopWhileManipulating();
-            }
+            if (hit) stopWhileManipulating();
         }, { capture: true, passive: true });
 
         viewer.addEventListener("pointerdown", (e) => {
@@ -571,27 +627,25 @@
         updatePropStageUI();
     }
 
-    // --- 8. ANIMATED MEDIEVAL TOOL MEDALLIONS ---
-    function renderTools() {
-        const prim = document.getElementById("primaryTools");
-        const sec = document.getElementById("secondaryTools");
+    // --- 8. DUAL OPPOSING MOSS ICON MARQUEE ---
+    function renderOrbitTools() {
+        const laneTop = document.getElementById("orbitLaneTop");
+        const laneBottom = document.getElementById("orbitLaneBottom");
+        if (!laneTop && !laneBottom) return;
 
-        function buildIconCard(tool, idx, isSecondary) {
-            const cls = isSecondary ? "tool-medallion secondary" : "tool-medallion";
-            const delayMs = idx * 75;
-            const floatDelay = (idx * 0.45).toFixed(2);
-            return `
-                <div class="${cls}" style="--icon-delay:${delayMs}ms; --float-delay:${floatDelay}s;">
-                    <div class="tool-frame">
-                        <img src="${tool.icon}" alt="${tool.name}" loading="lazy" onerror="handleToolIconError(this, '${tool.code}')" />
-                    </div>
-                    <span class="tool-name-tag">${tool.name}</span>
+        function buildTrackHtml(list) {
+            const repeated = [...list, ...list];
+            const itemsHtml = repeated.map((tool) => `
+                <div class="orbit-box" title="${tool.name}">
+                    <img src="${tool.icon}" alt="${tool.name}" loading="lazy" onerror="handleOrbitIconError(this, '${tool.code}')" />
+                    <span class="orbit-label">${tool.name}</span>
                 </div>
-            `;
+            `).join("");
+            return `<div class="orbit-track">${itemsHtml}</div><div class="orbit-track" aria-hidden="true">${itemsHtml}</div>`;
         }
 
-        if (prim) prim.innerHTML = DATA.tools.primary.map((tool, i) => buildIconCard(tool, i, false)).join("");
-        if (sec) sec.innerHTML = DATA.tools.secondary.map((tool, i) => buildIconCard(tool, i, true)).join("");
+        if (laneTop) laneTop.innerHTML = buildTrackHtml(DATA.toolsTopRow);
+        if (laneBottom) laneBottom.innerHTML = buildTrackHtml(DATA.toolsBottomRow);
     }
 
     // --- 9. 2D GALLERY ---
@@ -604,7 +658,7 @@
             const cat = loc(item.category);
             const fallback = item.fallback || "";
             return `
-                <article class="art2d-item" data-lightbox-src="${item.img}" data-lightbox-fallback="${fallback}" data-lightbox-caption="${title} — ${cat}">
+                <article class="art2d-item" data-cursor-badge="ZOOM" data-lightbox-src="${item.img}" data-lightbox-fallback="${fallback}" data-lightbox-caption="${title} — ${cat}">
                     <div class="art2d-media">
                         <img src="${item.img}" alt="${title}" loading="lazy" onerror="handlePortfolioImgError(this, '${fallback}', '${item.img}')" />
                     </div>
@@ -619,7 +673,7 @@
         bindLightboxTriggers();
     }
 
-    // --- 10. IMAGE-FIRST PROJECT DETAIL PAGE (NO SIDEBAR) ---
+    // --- 10. IMAGE-FIRST PROJECT DETAIL PAGE (SINGLE NEXT BUTTON) ---
     function renderProjectDetail() {
         const root = document.getElementById("projectDetailRoot");
         if (!root) return;
@@ -634,7 +688,6 @@
 
         const sameDisc = visibleProjects.filter((p) => p.discipline === project.discipline);
         const curIdx = sameDisc.findIndex((p) => p.id === project.id);
-        const prevProj = sameDisc.length > 1 ? sameDisc[(curIdx - 1 + sameDisc.length) % sameDisc.length] : null;
         const nextProj = sameDisc.length > 1 ? sameDisc[(curIdx + 1) % sameDisc.length] : null;
         const backHref = project.discipline === "dg" ? "dg.html" : "3d.html";
         const discLabel = project.discipline === "dg" ? t("nav_dg") : "3D";
@@ -643,14 +696,13 @@
             : discLabel;
 
         const heroMediaHtml = project.heroVideo
-            ? `<div class="project-hero-stage" style="cursor:default;"><video autoplay muted loop playsinline controls poster="${project.cover}"><source src="${project.heroVideo}" type="video/mp4" /></video></div>`
-            : `<div class="project-hero-stage" data-lightbox-src="${project.cover}" data-lightbox-fallback="${project.fallbackCover || ""}" data-lightbox-caption="${project.title}"><img src="${project.cover}" alt="${project.title}" onerror="handlePortfolioImgError(this, '${project.fallbackCover || ""}', '${project.cover}')" /></div>`;
+            ? `<div class="project-hero-stage"><video autoplay muted loop playsinline controls poster="${project.cover}"><source src="${project.heroVideo}" type="video/mp4" /></video></div>`
+            : `<div class="project-hero-stage" data-cursor-badge="ZOOM" data-lightbox-src="${project.cover}" data-lightbox-fallback="${project.fallbackCover || ""}" data-lightbox-caption="${project.title}"><img src="${project.cover}" alt="${project.title}" onerror="handlePortfolioImgError(this, '${project.fallbackCover || ""}', '${project.cover}')" /></div>`;
 
         const artstationBtn = project.artstation
-            ? `<a class="btn-crimson" href="${project.artstation}" target="_blank" rel="noopener noreferrer">${t("btn_artstation")} ↗</a>`
+            ? `<a class="btn-primary" href="${project.artstation}" target="_blank" rel="noopener noreferrer">${t("btn_artstation")} ↗</a>`
             : "";
 
-        // Build full-width & paired large gallery flow
         let visualFlowHtml = "";
         if (project.gallery && project.gallery.length) {
             const wideItems = project.gallery.filter((g) => g.wide);
@@ -658,7 +710,7 @@
 
             wideItems.forEach((g) => {
                 visualFlowHtml += `
-                    <figure class="gallery-hero-wide" data-lightbox-src="${g.img}" data-lightbox-fallback="${g.fallback || ""}" data-lightbox-caption="${loc(g.caption)}">
+                    <figure class="gallery-hero-wide" data-cursor-badge="ZOOM" data-lightbox-src="${g.img}" data-lightbox-fallback="${g.fallback || ""}" data-lightbox-caption="${loc(g.caption)}">
                         <img src="${g.img}" alt="${loc(g.caption)}" loading="lazy" onerror="handlePortfolioImgError(this, '${g.fallback || ""}', '${g.img}')" />
                         <figcaption class="gallery-caption-overlay">${loc(g.caption)}</figcaption>
                     </figure>
@@ -669,7 +721,7 @@
                 visualFlowHtml += `
                     <div class="gallery-pair-grid">
                         ${pairItems.map((g) => `
-                            <figure class="gallery-frame" data-lightbox-src="${g.img}" data-lightbox-fallback="${g.fallback || ""}" data-lightbox-caption="${loc(g.caption)}">
+                            <figure class="gallery-frame" data-cursor-badge="ZOOM" data-lightbox-src="${g.img}" data-lightbox-fallback="${g.fallback || ""}" data-lightbox-caption="${loc(g.caption)}">
                                 <img src="${g.img}" alt="${loc(g.caption)}" loading="lazy" onerror="handlePortfolioImgError(this, '${g.fallback || ""}', '${g.img}')" />
                                 <figcaption class="gallery-caption-overlay">${loc(g.caption)}</figcaption>
                             </figure>
@@ -696,7 +748,7 @@
                     <h2 class="process-heading">${t("proj_process")}</h2>
                     <div class="steps-grid">
                         ${project.steps.map((s) => `
-                            <article class="step-card" data-lightbox-src="${s.img}" data-lightbox-fallback="" data-lightbox-caption="${loc(s.title)} — ${loc(s.desc)}">
+                            <article class="step-card" data-cursor-badge="ZOOM" data-lightbox-src="${s.img}" data-lightbox-fallback="" data-lightbox-caption="${loc(s.title)} — ${loc(s.desc)}">
                                 <div class="step-media">
                                     <img src="${s.img}" alt="${loc(s.title)}" loading="lazy" onerror="handlePortfolioImgError(this, '', '${s.img}')" />
                                 </div>
@@ -711,11 +763,13 @@
             `
             : "";
 
-        const pagerHtml = (prevProj || nextProj)
+        const pagerHtml = nextProj
             ? `
                 <nav class="project-pager" aria-label="Project navigation">
-                    ${prevProj ? `<a class="pager-link prev" href="project.html?id=${encodeURIComponent(prevProj.id)}"><span class="pager-label">← ${t("pager_prev")}</span><span class="pager-title">${prevProj.title}</span></a>` : `<div></div>`}
-                    ${nextProj ? `<a class="pager-link next" href="project.html?id=${encodeURIComponent(nextProj.id)}"><span class="pager-label">${t("pager_next")} →</span><span class="pager-title">${nextProj.title}</span></a>` : `<div></div>`}
+                    <a class="pager-link single" href="project.html?id=${encodeURIComponent(nextProj.id)}">
+                        <span class="pager-label">${t("pager_next")} →</span>
+                        <span class="pager-title">${nextProj.title}</span>
+                    </a>
                 </nav>
             `
             : "";
@@ -731,7 +785,7 @@
             <div class="project-intro-compact">
                 <div class="project-title-row">
                     <div>
-                        <span class="trophy-cat">${loc(project.type)}</span>
+                        <span class="project-cat">${loc(project.type)}</span>
                         <h1>${project.title}</h1>
                     </div>
                     ${artstationBtn}
@@ -809,7 +863,7 @@
         if (lb) lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
     }
 
-    // --- 12. COPY EMAIL & REAL-LETTER CONTACT FORM ---
+    // --- 12. CONTACT LETTER ---
     function initContact() {
         document.querySelectorAll("[data-copy-email]").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -869,10 +923,11 @@
 
     // --- BOOTSTRAP ---
     document.addEventListener("DOMContentLoaded", () => {
+        initCustomCursor();
         initEmbers();
         initNav();
-        renderTools();
-        initFilters();
+        initBookshelf();
+        renderOrbitTools();
         initPropStage();
         initLightbox();
         initContact();
