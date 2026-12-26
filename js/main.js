@@ -673,156 +673,93 @@
         bindLightboxTriggers();
     }
 
-    // --- 10. IMAGE-FIRST PROJECT DETAIL PAGE (SINGLE NEXT BUTTON) ---
+    // --- 10. PROJECT DETAIL PAGE: VISUAL GALLERY FIRST, TEXT LAST ---
     function renderProjectDetail() {
         const root = document.getElementById("projectDetailRoot");
         if (!root) return;
 
-        const params = new URLSearchParams(window.location.search);
-        const id = params.get("id");
-        const visibleProjects = DATA.projects.filter((p) => !p.hidden);
-        const project = DATA.projects.find((p) => p.id === id) || visibleProjects[0];
+        const id = new URLSearchParams(window.location.search).get("id");
+        const visible = DATA.projects.filter((p) => !p.hidden);
+        const project = DATA.projects.find((p) => p.id === id) || visible[0];
         if (!project) return;
 
         document.title = `${project.title} — Arnau Balasch`;
 
-        const sameDisc = visibleProjects.filter((p) => p.discipline === project.discipline);
-        const curIdx = sameDisc.findIndex((p) => p.id === project.id);
-        const nextProj = sameDisc.length > 1 ? sameDisc[(curIdx + 1) % sameDisc.length] : null;
-        const backHref = project.discipline === "dg" ? "dg.html" : "3d.html";
-        const discLabel = project.discipline === "dg" ? t("nav_dg") : "3D";
-        const counterText = curIdx >= 0
-            ? `${discLabel} · ${toRoman(curIdx + 1)} / ${toRoman(sameDisc.length)}`
-            : discLabel;
+        const same = visible.filter((p) => p.discipline === project.discipline);
+        const cur = same.findIndex((p) => p.id === project.id);
+        const next = same.length > 1 ? same[(cur + 1) % same.length] : null;
+        const isDg = project.discipline === "dg";
+        const disc = isDg ? t("nav_dg") : "3D";
+        const counter = cur >= 0 ? `${disc} · ${toRoman(cur + 1)} / ${toRoman(same.length)}` : disc;
+        const ridge = (tpl) => document.getElementById(tpl).innerHTML;
 
-        const heroMediaHtml = project.heroVideo
-            ? `<div class="project-hero-stage"><video autoplay muted loop playsinline controls poster="${project.cover}"><source src="${project.heroVideo}" type="video/mp4" /></video></div>`
-            : `<div class="project-hero-stage" data-cursor-badge="ZOOM" data-lightbox-src="${project.cover}" data-lightbox-fallback="${project.fallbackCover || ""}" data-lightbox-caption="${project.title}"><img src="${project.cover}" alt="${project.title}" onerror="handlePortfolioImgError(this, '${project.fallbackCover || ""}', '${project.cover}')" /></div>`;
+        const media = (src, fallback, alt, expected) =>
+            `<img src="${src}" alt="${alt}" onload="this.closest('.pd-shot').style.setProperty('--ar', (this.naturalWidth / this.naturalHeight).toFixed(3))" onerror="handlePortfolioImgError(this, '${fallback || ""}', '${expected}')" />`;
 
-        const artstationBtn = project.artstation
-            ? `<a class="btn-primary" href="${project.artstation}" target="_blank" rel="noopener noreferrer">${t("btn_artstation")} ↗</a>`
-            : "";
+        const shot = (src, fallback, caption, cls) => `
+            <figure class="pd-shot ${cls || ""}" tabindex="0" data-cursor-badge="ZOOM" data-lightbox-src="${src}" data-lightbox-fallback="${fallback || ""}" data-lightbox-caption="${caption}">
+                ${media(src, fallback, caption, src)}
+                <figcaption>${caption}</figcaption>
+            </figure>`;
 
-        let visualFlowHtml = "";
-        if (project.gallery && project.gallery.length) {
-            const wideItems = project.gallery.filter((g) => g.wide);
-            const pairItems = project.gallery.filter((g) => !g.wide);
+        const cover = project.heroVideo
+            ? `<div class="pd-cover"><video autoplay muted loop playsinline controls poster="${project.cover}"><source src="${project.heroVideo}" type="video/mp4" /></video></div>`
+            : shot(project.cover, project.fallbackCover, project.title, "pd-cover");
 
-            wideItems.forEach((g) => {
-                visualFlowHtml += `
-                    <figure class="gallery-hero-wide" data-cursor-badge="ZOOM" data-lightbox-src="${g.img}" data-lightbox-fallback="${g.fallback || ""}" data-lightbox-caption="${loc(g.caption)}">
-                        <img src="${g.img}" alt="${loc(g.caption)}" loading="lazy" onerror="handlePortfolioImgError(this, '${g.fallback || ""}', '${g.img}')" />
-                        <figcaption class="gallery-caption-overlay">${loc(g.caption)}</figcaption>
-                    </figure>
-                `;
-            });
-
-            if (pairItems.length) {
-                visualFlowHtml += `
-                    <div class="gallery-pair-grid">
-                        ${pairItems.map((g) => `
-                            <figure class="gallery-frame" data-cursor-badge="ZOOM" data-lightbox-src="${g.img}" data-lightbox-fallback="${g.fallback || ""}" data-lightbox-caption="${loc(g.caption)}">
-                                <img src="${g.img}" alt="${loc(g.caption)}" loading="lazy" onerror="handlePortfolioImgError(this, '${g.fallback || ""}', '${g.img}')" />
-                                <figcaption class="gallery-caption-overlay">${loc(g.caption)}</figcaption>
-                            </figure>
-                        `).join("")}
-                    </div>
-                `;
-            }
-        }
-
-        const modelViewerBlock = project.model
-            ? `
-                <section class="process-section-block">
-                    <h2 class="process-heading">${t("proj_viewer")}</h2>
-                    <div style="height:500px; background:var(--dark-surface); border:1px solid var(--dark-line-strong);">
-                        <model-viewer src="${project.model}" alt="${project.title}" auto-rotate camera-controls disable-zoom bounds="tight" shadow-intensity="1" interaction-prompt="none"></model-viewer>
-                    </div>
-                </section>
-            `
-            : "";
-
-        const stepsBlock = (project.steps && project.steps.length)
-            ? `
-                <section class="process-section-block">
-                    <h2 class="process-heading">${t("proj_process")}</h2>
-                    <div class="steps-grid">
-                        ${project.steps.map((s) => `
-                            <article class="step-card" data-cursor-badge="ZOOM" data-lightbox-src="${s.img}" data-lightbox-fallback="" data-lightbox-caption="${loc(s.title)} — ${loc(s.desc)}">
-                                <div class="step-media">
-                                    <img src="${s.img}" alt="${loc(s.title)}" loading="lazy" onerror="handlePortfolioImgError(this, '', '${s.img}')" />
-                                </div>
-                                <div class="step-caption">
-                                    <strong>${loc(s.title)}</strong>
-                                    <span>${loc(s.desc)}</span>
-                                </div>
-                            </article>
-                        `).join("")}
-                    </div>
-                </section>
-            `
-            : "";
-
-        const pagerHtml = nextProj
-            ? `
-                <nav class="project-pager" aria-label="Project navigation">
-                    <a class="pager-link single" href="project.html?id=${encodeURIComponent(nextProj.id)}">
-                        <span class="pager-label">${t("pager_next")} →</span>
-                        <span class="pager-title">${nextProj.title}</span>
-                    </a>
-                </nav>
-            `
-            : "";
+        const gallery = (project.gallery || []).map((g) => shot(g.img, g.fallback, loc(g.caption), g.wide ? "is-wide" : "")).join("");
+        const steps = (project.steps || []).map((s) => shot(s.img, "", `${loc(s.title)} — ${loc(s.desc)}`)).join("");
+        const plant = (cls, img) => `<div class="plant-slot ${cls}" aria-hidden="true"><img src="img/plants/pdf_${img}.png" alt="" /></div>`;
 
         root.innerHTML = `
-            <div class="project-topbar">
-                <a class="link-gold" href="${backHref}">← ${t("proj_back")}</a>
-                <span class="project-counter-roman">${counterText}</span>
-            </div>
-
-            ${heroMediaHtml}
-
-            <div class="project-intro-compact">
-                <div class="project-title-row">
-                    <div>
-                        <span class="project-cat">${loc(project.type)}</span>
-                        <h1>${project.title}</h1>
-                    </div>
-                    ${artstationBtn}
+            <header class="pd-hero village-cream" data-cursor-theme="light">
+                ${plant("pd-laurel left", "eucalyptus")}
+                ${plant("pd-laurel right", "eucalyptus")}
+                <a class="link-ink" href="${isDg ? "dg.html" : "3d.html"}">← ${t("proj_back")}</a>
+                <h1>${project.title}</h1>
+                <p>${loc(project.type)} · ${project.year}</p>
+            </header>
+            ${ridge("ridgeTop")}
+            <section class="pd-band">
+                ${plant("pd-vine left", "vine")}
+                ${plant("pd-vine right", "vine")}
+                <div class="pd-inner">
+                    ${cover}
+                    ${gallery ? `<div class="pd-gallery">${gallery}</div>` : ""}
+                    ${project.model ? `<div class="pd-model"><model-viewer src="${project.model}" alt="${project.title}" auto-rotate camera-controls disable-zoom bounds="tight" shadow-intensity="1" interaction-prompt="none"></model-viewer></div>` : ""}
+                    ${steps ? `<h2>${t("proj_process")}</h2><div class="pd-gallery">${steps}</div>` : ""}
                 </div>
-
-                <div class="project-meta-strip">
-                    <div class="meta-pair"><span>${t("spec_year")}</span><span>${project.year}</span></div>
-                    <div class="meta-pair"><span>${t("spec_duration")}</span><span>${loc(project.duration)}</span></div>
-                    <div class="meta-pair"><span>${t("spec_tools")}</span><span>${project.software.join(" · ")}</span></div>
-                    <div class="meta-pair"><span>${t("spec_team")}</span><span>${loc(project.team)}</span></div>
+            </section>
+            ${ridge("ridgeBottom")}
+            <section class="pd-info">
+                ${plant("pd-foot-ivy", "ivy")}
+                ${plant("pd-foot-branch", "branch")}
+                <div class="pd-info-text">
+                    <div><h3>${t("proj_overview")}</h3><p>${loc(project.description)}</p></div>
+                    <div><h3>${t("proj_role")}</h3><p>${loc(project.role)}</p></div>
                 </div>
-
-                <div class="project-text-compact">
-                    <div>
-                        <h3>${t("proj_overview")}</h3>
-                        <p>${loc(project.description)}</p>
-                    </div>
-                    <div>
-                        <h3>${t("proj_role")}</h3>
-                        <p>${loc(project.role)}</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="project-visual-flow">
-                ${visualFlowHtml}
-                ${modelViewerBlock}
-                ${stepsBlock}
-            </div>
-
-            ${pagerHtml}
+                <dl class="pd-meta">
+                    <div><dt>${t("spec_year")}</dt><dd>${project.year}</dd></div>
+                    <div><dt>${t("spec_duration")}</dt><dd>${loc(project.duration)}</dd></div>
+                    <div><dt>${t("spec_tools")}</dt><dd>${project.software.join(" · ")}</dd></div>
+                    <div><dt>${t("spec_team")}</dt><dd>${loc(project.team)}</dd></div>
+                </dl>
+                ${project.artstation ? `<a class="btn-primary" href="${project.artstation}" target="_blank" rel="noopener noreferrer">${t("btn_artstation")} ↗</a>` : ""}
+                ${next ? `
+                    <a class="pd-next" href="project.html?id=${encodeURIComponent(next.id)}">
+                        <span class="pd-next-arch"><img src="${next.cover}" alt="" onerror="handlePortfolioImgError(this, '${next.fallbackCover || ""}', '${next.cover}')" /></span>
+                        <span class="pd-next-label">${t("pager_next")} →</span>
+                        <strong>${next.title}</strong>
+                    </a>` : ""}
+                <span class="pd-counter">${counter}</span>
+            </section>
         `;
 
         bindLightboxTriggers();
     }
 
     // --- 11. LIGHTBOX ---
+    let lightboxItem = null;
+
     function openLightbox(src, fallback, caption) {
         const lb = document.getElementById("lightbox");
         const img = document.getElementById("lightboxImg");
@@ -843,16 +780,33 @@
         if (lb) lb.classList.remove("open");
     }
 
+    function lightboxTriggers() {
+        return [...document.querySelectorAll("[data-lightbox-src]")].filter((el) => {
+            const img = el.querySelector("img");
+            return !(img && img.style.display === "none");
+        });
+    }
+
+    function showLightboxItem(el) {
+        const img = el.querySelector("img");
+        lightboxItem = el;
+        openLightbox((img && img.currentSrc) || el.dataset.lightboxSrc, el.dataset.lightboxFallback, el.dataset.lightboxCaption);
+    }
+
+    function stepLightbox(dir) {
+        const items = lightboxTriggers();
+        if (!items.length) return;
+        const i = items.indexOf(lightboxItem);
+        showLightboxItem(items[(i + dir + items.length) % items.length]);
+    }
+
     function bindLightboxTriggers() {
         document.querySelectorAll("[data-lightbox-src]").forEach((el) => {
             if (el.dataset.lbBound) return;
             el.dataset.lbBound = "1";
-            el.addEventListener("click", () => {
-                const imgEl = el.querySelector("img");
-                if (imgEl && imgEl.style.display === "none") return;
-                const activeSrc = (imgEl && imgEl.currentSrc) ? imgEl.currentSrc : el.dataset.lightboxSrc;
-                openLightbox(activeSrc, el.dataset.lightboxFallback, el.dataset.lightboxCaption);
-            });
+            const open = () => { if (lightboxTriggers().includes(el)) showLightboxItem(el); };
+            el.addEventListener("click", open);
+            el.addEventListener("keydown", (e) => { if (e.key === "Enter") open(); });
         });
     }
 
@@ -860,7 +814,22 @@
         const lb = document.getElementById("lightbox");
         const closeBtn = document.getElementById("lightboxClose");
         if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
-        if (lb) lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+        if (!lb) return;
+        lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+        [["prev", "‹", -1, "Previous image"], ["next", "›", 1, "Next image"]].forEach(([cls, sign, dir, label]) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `lightbox-nav ${cls}`;
+            btn.textContent = sign;
+            btn.setAttribute("aria-label", label);
+            btn.addEventListener("click", () => stepLightbox(dir));
+            lb.appendChild(btn);
+        });
+        document.addEventListener("keydown", (e) => {
+            if (!lb.classList.contains("open")) return;
+            if (e.key === "ArrowLeft") stepLightbox(-1);
+            if (e.key === "ArrowRight") stepLightbox(1);
+        });
     }
 
     // --- 12. CONTACT LETTER ---

@@ -11,7 +11,7 @@
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
     <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
+<body class="project-page">
     <canvas id="embersCanvas" aria-hidden="true"></canvas>
     <!-- CUSTOM ARTISAN COMPASS CURSOR (DESKTOP ONLY) -->
     <div class="custom-cursor" id="customCursor" aria-hidden="true">
@@ -66,9 +66,21 @@
         <a href="index.html#contact" data-i18n="nav_contact">Contact</a>
     </div>
 
-    <main class="dark-hall project-detail-main">
-        <div class="wrap" id="projectDetailRoot"></div>
-    </main>
+    <main id="projectDetailRoot" class="pd"></main>
+    <template id="ridgeTop"><div class="mountain-divider ridge to-footer" aria-hidden="true">
+            <svg viewBox="0 20 1901 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon class="ridge-back" points="0,172 0,143 155,118 282,54 353,88 438,38 544,101 640,73 757,127 874,69 964,105 1111,44 1212,90 1301,31 1429,97 1542,63 1656,110 1779,50 1901,105 1901,172"/>
+                <polygon class="ridge-mid" points="0,172 0,150 95,98 206,131 348,77 457,119 586,65 710,131 826,98 940,135 1087,73 1196,118 1351,60 1480,122 1608,84 1731,127 1842,90 1901,118 1901,172"/>
+                <polygon class="ridge-front" points="0,172 0,161 148,121 235,146 380,104 496,150 650,111 784,158 940,115 1080,152 1236,100 1365,146 1521,109 1647,152 1785,111 1901,142 1901,172"/>
+            </svg>
+        </div></template>
+    <template id="ridgeBottom"><div class="mountain-divider ridge to-footer" aria-hidden="true">
+            <svg viewBox="0 20 1901 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon class="ridge-back" points="0,172 0,143 155,118 282,54 353,88 438,38 544,101 640,73 757,127 874,69 964,105 1111,44 1212,90 1301,31 1429,97 1542,63 1656,110 1779,50 1901,105 1901,172"/>
+                <polygon class="ridge-mid" points="0,172 0,150 95,98 206,131 348,77 457,119 586,65 710,131 826,98 940,135 1087,73 1196,118 1351,60 1480,122 1608,84 1731,127 1842,90 1901,118 1901,172"/>
+                <polygon class="ridge-front" points="0,172 0,161 148,121 235,146 380,104 496,150 650,111 784,158 940,115 1080,152 1236,100 1365,146 1521,109 1647,152 1785,111 1901,142 1901,172"/>
+            </svg>
+        </div></template>
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
         <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
