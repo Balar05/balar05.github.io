@@ -4,21 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Project — Arnau Balasch</title>
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e1014'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%23c48a54'%3EAB%3C/text%3E%3C/svg%3E" />
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@500;600;700&family=Marcellus&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0c0a'/%3E%3Cpolygon points='32,6 58,32 32,58 6,32' fill='none' stroke='%23c89c54' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='22' fill='%23e2ba74'%3EAB%3C/text%3E%3C/svg%3E" />
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
     <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-    <canvas id="dustCanvas" aria-hidden="true"></canvas>
-    <div class="grain-overlay" aria-hidden="true"></div>
+    <canvas id="embersCanvas" aria-hidden="true"></canvas>
 
     <header class="site-header" id="siteHeader">
-        <a href="index.html" class="brand-mark">Arnau <span>Balasch</span></a>
+        <a href="index.html" class="brand-crest">
+            <span class="crest-diamond"><span>AB</span></span>
+            <span>Arnau Balasch</span>
+        </a>
 
         <div class="nav-right">
             <nav class="nav-links" aria-label="Main navigation">
@@ -33,7 +33,7 @@
             <div class="lang-dropdown" id="langDropdown">
                 <button type="button" class="lang-trigger" id="langTrigger" aria-expanded="false" aria-haspopup="listbox">
                     <span id="langCurrent">EN</span>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
                 </button>
@@ -62,7 +62,7 @@
         <a href="index.html#contact" data-i18n="nav_contact">Contact</a>
     </div>
 
-    <main class="project-detail-main">
+    <main class="dark-hall project-detail-main">
         <div class="wrap" id="projectDetailRoot"></div>
     </main>
 
@@ -72,18 +72,15 @@
         <p class="lightbox-caption" id="lightboxCaption"></p>
     </div>
     <footer class="site-footer">
-        <div class="wrap">
-            <div class="footer-wordmark" aria-hidden="true">ARNAU BALASCH</div>
-            <div class="footer-bottom">
-                <span>© 2026 Arnau Balasch</span>
-                <div class="footer-links">
-                    <a href="index.html" data-i18n="nav_home">Home</a>
-                    <a href="3d.html" data-i18n="nav_3d">3D</a>
-                    <a href="2d.html" data-i18n="nav_2d">2D</a>
-                    <a href="dg.html" data-i18n="nav_dg">Graphic Design</a>
-                    <a href="about.html" data-i18n="nav_about">About</a>
-                    <a href="mailto:arnaubalasch0506@gmail.com">Email</a>
-                </div>
+        <div class="wrap footer-inner">
+            <span>© 2026 Arnau Balasch</span>
+            <div class="footer-links">
+                <a href="index.html" data-i18n="nav_home">Home</a>
+                <a href="3d.html" data-i18n="nav_3d">3D</a>
+                <a href="2d.html" data-i18n="nav_2d">2D</a>
+                <a href="dg.html" data-i18n="nav_dg">Graphic Design</a>
+                <a href="about.html" data-i18n="nav_about">About</a>
+                <a href="mailto:arnaubalasch0506@gmail.com">Email</a>
             </div>
         </div>
     </footer>
