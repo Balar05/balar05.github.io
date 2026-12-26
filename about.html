@@ -14,10 +14,7 @@
     <canvas id="embersCanvas" aria-hidden="true"></canvas>
 
     <header class="site-header" id="siteHeader">
-        <a href="index.html" class="brand-crest">
-            <span class="crest-diamond"><span>AB</span></span>
-            <span>Arnau Balasch</span>
-        </a>
+        <a href="index.html" class="brand-word">Arnau <span>Balasch</span></a>
 
         <div class="nav-right">
             <nav class="nav-links" aria-label="Main navigation">
@@ -26,7 +23,7 @@
                 <a href="2d.html" data-i18n="nav_2d">2D</a>
                 <a href="dg.html" data-i18n="nav_dg">Graphic Design</a>
                 <a href="about.html" class="active" data-i18n="nav_about">About</a>
-                <a href="#contact" data-i18n="nav_contact">Contact</a>
+                <a href="index.html#contact" data-i18n="nav_contact">Contact</a>
             </nav>
 
             <div class="lang-dropdown" id="langDropdown">
@@ -58,7 +55,7 @@
         <a href="2d.html" data-i18n="nav_2d">2D</a>
         <a href="dg.html" data-i18n="nav_dg">Graphic Design</a>
         <a href="about.html" class="active" data-i18n="nav_about">About</a>
-        <a href="#contact" data-i18n="nav_contact">Contact</a>
+        <a href="index.html#contact" data-i18n="nav_contact">Contact</a>
     </div>
 
     <section class="subpage-hero parchment-hero">
@@ -88,22 +85,45 @@
                             <p data-i18n="artist_bio_p2"></p>
                         </div>
 
-                        <div class="tools-manuscript">
-                            <div class="tools-row-inline">
-                                <span class="tools-label-caps" data-i18n="tools_main">Main Tools</span>
-                                <div class="tools-list-plain" id="primaryTools"></div>
-                            </div>
-                            <div class="tools-row-inline">
-                                <span class="tools-label-caps" data-i18n="tools_secondary">Secondary</span>
-                                <div class="tools-list-plain muted" id="secondaryTools"></div>
-                            </div>
+                        <div style="margin-top: 2rem;">
+                            <div class="social-medallions on-parchment">
+                <a class="social-crest" href="https://www.linkedin.com/in/arnaubalasch/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-tooltip="LinkedIn">
+                    <span class="social-crest-frame">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                        </svg>
+                    </span>
+                </a>
+                <a class="social-crest" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer" aria-label="ArtStation" data-tooltip="ArtStation">
+                    <span class="social-crest-frame">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.142-1.289H9.419L21.598 22.54l1.92-3.325c.378-.637.482-.919.482-1.467zm-11.129-3.462L7.428 4.858l-5.444 9.428h10.887z"/>
+                        </svg>
+                    </span>
+                </a>
+                <a class="social-crest" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="CV (PDF)" data-tooltip="CV · PDF">
+                    <span class="social-crest-frame">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="8" y1="13" x2="16" y2="13"/>
+                            <line x1="8" y1="17" x2="13" y2="17"/>
+                        </svg>
+                    </span>
+                </a>
+            </div>
                         </div>
+                    </div>
+                </div>
 
-                        <div style="display:flex; flex-wrap:wrap; gap:1rem; margin-top:2rem;">
-                            <a class="btn-crimson" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV (PDF) ↗</a>
-                            <a class="btn-ink" href="https://www.linkedin.com/in/arnaubalasch/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                            <a class="btn-ink" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer">ArtStation ↗</a>
-                        </div>
+                <div class="tools-relic-section">
+                    <div class="tools-group-row">
+                        <span class="tools-label-caps" data-i18n="tools_main">Main Tools</span>
+                        <div class="tools-icon-shelf" id="primaryTools"></div>
+                    </div>
+                    <div class="tools-group-row">
+                        <span class="tools-label-caps" data-i18n="tools_secondary">Secondary</span>
+                        <div class="tools-icon-shelf" id="secondaryTools"></div>
                     </div>
                 </div>
 
@@ -122,57 +142,6 @@
             <path d="M0,28 L30,23 L74,31 L120,21 L168,29 L214,18 L262,30 L308,22 L356,32 L402,20 L450,29 L496,16 L544,28 L590,21 L638,31 L684,19 L732,27 L778,17 L826,29 L874,22 L920,33 L968,20 L1014,28 L1062,18 L1110,30 L1156,22 L1202,34 L1250,21 L1298,29 L1346,19 L1392,31 L1440,24" fill="none" stroke="rgba(200,156,84,0.35)" stroke-width="1.2"/>
         </svg>
     </div>
-
-        <section class="contact-hall" id="contact">
-            <div class="wrap">
-                <div class="letter-sheet reveal">
-                    <div class="wax-seal" aria-hidden="true">AB</div>
-
-                    <div class="letter-header">
-                        <h2 data-i18n="contact_title">Write to Me</h2>
-                        <div class="ornament-divider" aria-hidden="true">
-        <span class="orn-line"></span>
-        <span class="orn-diamond"></span>
-        <span class="orn-line"></span>
-    </div>
-                    </div>
-
-                    <div class="letter-email-bar">
-                        <a class="letter-email-link" href="mailto:arnaubalasch0506@gmail.com">arnaubalasch0506@gmail.com</a>
-                        <button type="button" class="btn-copy-wax" data-copy-email data-i18n="btn_copy">Copy</button>
-                    </div>
-
-                    <form class="letter-form">
-                        <div class="letter-form-row">
-                            <div class="letter-field">
-                                <label for="cName" data-i18n="form_name">Name</label>
-                                <input id="cName" name="name" type="text" required data-i18n-placeholder="form_name_ph" placeholder="Your name" />
-                            </div>
-                            <div class="letter-field">
-                                <label for="cEmail" data-i18n="form_email">Email</label>
-                                <input id="cEmail" name="email" type="email" required data-i18n-placeholder="form_email_ph" placeholder="your@email.com" />
-                            </div>
-                        </div>
-
-                        <div class="letter-field">
-                            <label for="cMsg" data-i18n="form_msg">Message</label>
-                            <textarea id="cMsg" name="message" required data-i18n-placeholder="form_msg_ph" placeholder="Tell me about your project or team..."></textarea>
-                        </div>
-
-                        <div class="letter-actions">
-                            <button type="submit" class="btn-crimson" data-i18n="form_submit">Send Letter</button>
-                            <span class="form-status" data-default-note></span>
-                        </div>
-                    </form>
-
-                    <div class="letter-socials">
-                        <a class="link-crimson" href="https://www.linkedin.com/in/arnaubalasch/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                        <a class="link-crimson" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer">ArtStation ↗</a>
-                        <a class="link-crimson" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV (PDF) ↗</a>
-                    </div>
-                </div>
-            </div>
-        </section>
     </main>
 
     <footer class="site-footer">
@@ -184,7 +153,7 @@
                 <a href="2d.html" data-i18n="nav_2d">2D</a>
                 <a href="dg.html" data-i18n="nav_dg">Graphic Design</a>
                 <a href="about.html" data-i18n="nav_about">About</a>
-                <a href="mailto:arnaubalasch0506@gmail.com">Email</a>
+                <a href="index.html#contact" data-i18n="nav_contact">Contact</a>
             </div>
         </div>
     </footer>

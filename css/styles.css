@@ -1,41 +1,34 @@
 /* ==========================================================================
-   ARNAU BALASCH — DARK FANTASY EDITORIAL PORTFOLIO
-   Inspired by Baldur's Gate 3, The Witcher 3 & artisanal manuscript craft.
-   Alternating Obsidian Trophy Halls (#0d0c0a) & Aged Parchment (#ebe2cf)
-   with Antique Gold (#c89c54) filigree & Wax-Seal Crimson (#8e2421).
+   ARNAU BALASCH — DARK FANTASY EDITORIAL PORTFOLIO (V3)
+   BG3 / Witcher / Artisanal Manuscript Craft
    ========================================================================== */
 
 :root {
-    /* Dark Hall Palette */
     --dark-bg: #0d0c0a;
     --dark-surface: #151310;
-    --dark-elevated: #1c1914;
+    --dark-bronze: #19140f;
     --dark-text: #f0e8d8;
     --dark-muted: #9f9482;
     --dark-line: rgba(200, 156, 84, 0.22);
-    --dark-line-strong: rgba(200, 156, 84, 0.48);
+    --dark-line-strong: rgba(200, 156, 84, 0.5);
 
-    /* Parchment Palette */
     --paper-bg: #ebe2cf;
-    --paper-deep: #dfd3ba;
+    --paper-deep: #dfd2b7;
     --paper-ink: #1e1812;
     --paper-muted: #5b4d3e;
     --paper-line: rgba(91, 77, 62, 0.28);
 
-    /* Accents */
     --gold: #c89c54;
     --gold-bright: #e2ba74;
     --gold-soft: rgba(200, 156, 84, 0.14);
     --crimson: #8e2421;
     --crimson-hover: #a82e2a;
-    --crimson-deep: #5e1513;
 
-    /* Typography */
     --font-display: "Cinzel", Georgia, serif;
     --font-caps: "Marcellus", "Cinzel", Georgia, serif;
     --font-body: "Alegreya", Georgia, "Times New Roman", serif;
 
-    --max-w: 1460px;
+    --max-w: 1500px;
     --gutter: clamp(1.25rem, 4vw, 4rem);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -64,7 +57,7 @@ body {
 h1, h2, h3, h4 {
     font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
 }
 
 a {
@@ -82,7 +75,7 @@ img, video {
     color: var(--dark-text);
 }
 
-/* --- FLOATING WARM EMBERS CANVAS --- */
+/* --- WARM EMBERS CANVAS --- */
 #embersCanvas {
     position: fixed;
     inset: 0;
@@ -92,7 +85,7 @@ img, video {
     pointer-events: none;
 }
 
-/* --- LAYOUT WRAPPER --- */
+/* --- LAYOUT WRAPPERS --- */
 .wrap {
     width: 100%;
     max-width: var(--max-w);
@@ -104,13 +97,13 @@ img, video {
 }
 
 .wrap-narrow {
-    max-width: 1120px;
+    max-width: 1180px;
 }
 
-/* --- SCROLL REVEAL --- */
+/* --- REVEAL --- */
 .reveal {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(22px);
     transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
     transition-delay: var(--delay, 0ms);
 }
@@ -120,7 +113,7 @@ img, video {
     transform: translateY(0);
 }
 
-/* --- TORN PARCHMENT DIVIDERS --- */
+/* --- TORN PARCHMENT EDGES --- */
 .torn-edge {
     position: relative;
     width: 100%;
@@ -133,20 +126,13 @@ img, video {
 .torn-edge svg {
     display: block;
     width: 100%;
-    height: clamp(26px, 3.2vw, 48px);
+    height: clamp(24px, 3vw, 46px);
 }
 
-.torn-top {
-    margin-bottom: -1px;
-    background: transparent;
-}
+.torn-top { margin-bottom: -1px; }
+.torn-bottom { margin-top: -1px; }
 
-.torn-bottom {
-    margin-top: -1px;
-    background: transparent;
-}
-
-/* --- PARCHMENT BAND BASE --- */
+/* --- PARCHMENT SURFACE --- */
 .parchment-band {
     position: relative;
     background-color: var(--paper-bg);
@@ -163,7 +149,6 @@ img, video {
     color: var(--paper-ink);
 }
 
-/* --- DARK HALL BAND BASE --- */
 .dark-hall {
     position: relative;
     background-color: var(--dark-bg);
@@ -177,8 +162,8 @@ img, video {
     align-items: center;
     justify-content: center;
     gap: 0.9rem;
-    width: min(320px, 75%);
-    margin: 1.15rem auto 0;
+    width: min(300px, 75%);
+    margin: 1rem auto 0;
 }
 
 .orn-line {
@@ -206,7 +191,7 @@ img, video {
 }
 
 /* ==========================================================================
-   TOP NAVIGATION BAR
+   TOP NAVIGATION BAR (HIDES OVER HERO VIDEO ON INDEX.HTML UNTIL SCROLL)
    ========================================================================== */
 .site-header {
     position: fixed;
@@ -214,59 +199,47 @@ img, video {
     left: 0;
     width: 100%;
     z-index: 100;
-    padding: 1.15rem var(--gutter);
+    padding: 0.95rem var(--gutter);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    background: linear-gradient(to bottom, rgba(13, 12, 10, 0.86) 0%, rgba(13, 12, 10, 0) 100%);
-    border-bottom: 1px solid transparent;
-    transition: background 0.35s ease, border-color 0.35s ease, padding 0.3s var(--ease);
-}
-
-.site-header.is-scrolled {
-    padding-top: 0.8rem;
-    padding-bottom: 0.8rem;
-    background: rgba(13, 12, 10, 0.94);
+    background: rgba(13, 12, 10, 0.92);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border-bottom-color: var(--dark-line);
+    border-bottom: 1px solid var(--dark-line);
+    transition: opacity 0.45s var(--ease), transform 0.45s var(--ease), background 0.35s ease;
 }
 
-.brand-crest {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
+/* On index.html, hidden at top so hero video is 100% unobstructed */
+.site-header.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+
+.site-header.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.brand-word {
     font-family: var(--font-display);
-    font-size: 0.98rem;
+    font-size: 1.02rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--dark-text);
+    transition: color 0.2s ease;
 }
 
-.crest-diamond {
-    width: 30px;
-    height: 30px;
-    border: 1px solid var(--gold);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transform: rotate(45deg);
-    transition: background 0.25s ease, box-shadow 0.25s ease;
-}
-
-.crest-diamond span {
-    transform: rotate(-45deg);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+.brand-word span {
     color: var(--gold-bright);
 }
 
-.brand-crest:hover .crest-diamond {
-    background: rgba(200, 156, 84, 0.16);
-    box-shadow: 0 0 16px rgba(200, 156, 84, 0.35);
+.brand-word:hover {
+    color: var(--gold-bright);
 }
 
 .nav-right {
@@ -287,7 +260,7 @@ img, video {
     font-size: 0.86rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(240, 232, 216, 0.74);
+    color: rgba(240, 232, 216, 0.76);
     padding: 0.25rem 0;
     transition: color 0.2s ease;
 }
@@ -387,9 +360,7 @@ img, video {
     background: var(--gold-soft);
 }
 
-.lang-option.hidden {
-    display: none;
-}
+.lang-option.hidden { display: none; }
 
 /* Mobile Nav */
 .nav-toggle {
@@ -417,13 +388,11 @@ img, video {
     flex-direction: column;
 }
 
-.mobile-drawer.open {
-    display: flex;
-}
+.mobile-drawer.open { display: flex; }
 
 .mobile-drawer a {
     font-family: var(--font-display);
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     padding: 0.85rem 0;
@@ -431,17 +400,12 @@ img, video {
     border-bottom: 1px solid var(--dark-line);
 }
 
-.mobile-drawer a:last-child {
-    border-bottom: none;
-}
-
+.mobile-drawer a:last-child { border-bottom: none; }
 .mobile-drawer a.active,
-.mobile-drawer a:hover {
-    color: var(--gold-bright);
-}
+.mobile-drawer a:hover { color: var(--gold-bright); }
 
 /* ==========================================================================
-   BUTTONS — WAX SEAL CRIMSON & ANTIQUE GOLD FILIGREE
+   BUTTONS & ORNATE SOCIAL CRESTS
    ========================================================================== */
 .btn-crimson {
     display: inline-flex;
@@ -450,21 +414,21 @@ img, video {
     gap: 0.6rem;
     background: linear-gradient(180deg, var(--crimson-hover) 0%, var(--crimson) 100%);
     color: #f6efe2;
-    border: 1px solid rgba(226, 186, 116, 0.55);
-    padding: 0.82rem 1.95rem;
+    border: 1px solid rgba(226, 186, 116, 0.58);
+    padding: 0.86rem 2.2rem;
     font-family: var(--font-caps);
-    font-size: 0.88rem;
-    letter-spacing: 0.14em;
+    font-size: 0.9rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 232, 200, 0.18);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 232, 200, 0.22);
     transition: transform 0.22s var(--ease), box-shadow 0.25s ease, filter 0.2s ease;
 }
 
 .btn-crimson:hover {
     filter: brightness(1.1);
     transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(142, 36, 33, 0.45), 0 0 18px rgba(200, 156, 84, 0.25);
+    box-shadow: 0 14px 36px rgba(142, 36, 33, 0.5), 0 0 22px rgba(200, 156, 84, 0.3);
 }
 
 .btn-gold {
@@ -477,7 +441,7 @@ img, video {
     border: 1px solid var(--gold);
     padding: 0.82rem 1.85rem;
     font-family: var(--font-caps);
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     cursor: pointer;
@@ -502,7 +466,7 @@ img, video {
     padding: 0.72rem 1.65rem;
     font-family: var(--font-caps);
     font-size: 0.84rem;
-    letter-spacing: 0.13em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     cursor: pointer;
     transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
@@ -552,14 +516,142 @@ img, video {
     border-bottom-color: var(--paper-ink);
 }
 
+/* Ornate Rotated-Diamond Social Medallions (LinkedIn, ArtStation, CV) */
+.social-medallions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.65rem;
+}
+
+.social-crest {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    color: var(--gold-bright);
+    transition: transform 0.3s var(--ease);
+}
+
+.social-crest-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Outer rotated diamond border */
+.social-crest-frame::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(200, 156, 84, 0.72);
+    background: rgba(13, 12, 10, 0.62);
+    backdrop-filter: blur(6px);
+    transform: rotate(45deg);
+    transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, transform 0.35s var(--ease);
+}
+
+/* Inner hairline corner diamond */
+.social-crest-frame::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(200, 156, 84, 0.28);
+    transform: rotate(45deg);
+    pointer-events: none;
+    transition: border-color 0.28s ease;
+}
+
+.social-crest svg {
+    position: relative;
+    z-index: 2;
+    transition: color 0.25s ease, transform 0.28s var(--ease);
+}
+
+.social-crest:hover {
+    transform: translateY(-3px);
+}
+
+.social-crest:hover .social-crest-frame::before {
+    background: var(--gold);
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 24px rgba(200, 156, 84, 0.48);
+    transform: rotate(135deg);
+}
+
+.social-crest:hover .social-crest-frame::after {
+    border-color: rgba(13, 12, 10, 0.35);
+}
+
+.social-crest:hover svg {
+    color: #13110e;
+    transform: scale(1.06);
+}
+
+/* Subtle medieval tooltip underneath */
+.social-crest::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-4px);
+    font-family: var(--font-caps);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--gold-bright);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s var(--ease);
+}
+
+.social-crest:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Parchment variant for inside the Letter / About page */
+.social-medallions.on-parchment .social-crest {
+    color: var(--crimson);
+}
+
+.social-medallions.on-parchment .social-crest-frame::before {
+    border-color: rgba(142, 36, 33, 0.6);
+    background: rgba(255, 250, 240, 0.5);
+}
+
+.social-medallions.on-parchment .social-crest-frame::after {
+    border-color: rgba(142, 36, 33, 0.22);
+}
+
+.social-medallions.on-parchment .social-crest:hover .social-crest-frame::before {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    box-shadow: 0 6px 20px rgba(142, 36, 33, 0.32);
+}
+
+.social-medallions.on-parchment .social-crest:hover svg {
+    color: #f6efe2;
+}
+
+.social-medallions.on-parchment .social-crest::after {
+    color: var(--crimson);
+}
+
 /* ==========================================================================
-   1. TITLE SCREEN HERO (BG3 / TRADMONTERO GAME MENU VIBES + REEL VIDEO)
+   1. HERO TITLE SCREEN (NO AB LOGO · SINGLE "SEE PROJECTS" BUTTON)
    ========================================================================== */
 .hero-title-screen {
     position: relative;
     width: 100%;
     height: 100vh;
-    min-height: 640px;
+    min-height: 620px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -575,7 +667,7 @@ img, video {
     height: 100%;
     object-fit: cover;
     z-index: 1;
-    filter: brightness(0.72) contrast(1.06);
+    filter: brightness(0.76) contrast(1.05);
 }
 
 .hero-title-screen::after {
@@ -583,8 +675,8 @@ img, video {
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(circle at center, rgba(13, 12, 10, 0.28) 0%, rgba(13, 12, 10, 0.78) 78%, rgba(13, 12, 10, 0.94) 100%),
-        linear-gradient(to bottom, rgba(13, 12, 10, 0.5) 0%, rgba(13, 12, 10, 0.15) 45%, rgba(13, 12, 10, 0.92) 92%, var(--dark-bg) 100%);
+        radial-gradient(circle at center, rgba(13, 12, 10, 0.22) 0%, rgba(13, 12, 10, 0.72) 78%, rgba(13, 12, 10, 0.92) 100%),
+        linear-gradient(to bottom, rgba(13, 12, 10, 0.35) 0%, rgba(13, 12, 10, 0.08) 45%, rgba(13, 12, 10, 0.88) 92%, var(--dark-bg) 100%);
     z-index: 2;
     pointer-events: none;
 }
@@ -600,37 +692,20 @@ img, video {
     max-width: 960px;
 }
 
-/* Medallion Crest */
-.hero-medallion {
-    width: 68px;
-    height: 68px;
-    margin-bottom: 1.5rem;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.hero-medallion svg {
-    width: 100%;
-    height: 100%;
-    filter: drop-shadow(0 0 18px rgba(200, 156, 84, 0.35));
-}
-
 .hero-name {
     font-family: var(--font-display);
-    font-size: clamp(2.9rem, 7vw, 6.2rem);
+    font-size: clamp(3rem, 7.2vw, 6.4rem);
     font-weight: 700;
     letter-spacing: 0.08em;
     line-height: 1.04;
     text-transform: uppercase;
     color: var(--dark-text);
-    text-shadow: 0 8px 34px rgba(0, 0, 0, 0.85);
+    text-shadow: 0 8px 36px rgba(0, 0, 0, 0.85);
 }
 
 .hero-name span {
     color: var(--gold-bright);
-    text-shadow: 0 0 32px rgba(200, 156, 84, 0.35), 0 8px 32px rgba(0, 0, 0, 0.85);
+    text-shadow: 0 0 32px rgba(200, 156, 84, 0.35), 0 8px 34px rgba(0, 0, 0, 0.85);
 }
 
 .hero-role {
@@ -638,48 +713,18 @@ img, video {
     font-size: clamp(0.88rem, 1.3vw, 1.12rem);
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: rgba(240, 232, 216, 0.86);
-    margin-top: 0.9rem;
+    color: rgba(240, 232, 216, 0.88);
+    margin-top: 0.85rem;
 }
 
-.hero-buttons {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 2.15rem;
-}
-
-.hero-socials {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1.15rem;
-    margin-top: 1.6rem;
-    font-family: var(--font-caps);
-    font-size: 0.82rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--dark-muted);
-}
-
-.hero-socials a {
-    transition: color 0.2s ease;
-}
-
-.hero-socials a:hover {
-    color: var(--gold-bright);
-}
-
-.hero-socials .sep {
-    color: var(--gold);
-    opacity: 0.55;
+.hero-cta-wrap {
+    margin-top: 2.1rem;
+    margin-bottom: 2.1rem;
 }
 
 .hero-continue {
     position: absolute;
-    bottom: 1.85rem;
+    bottom: 1.75rem;
     left: 50%;
     transform: translateX(-50%);
     z-index: 4;
@@ -687,11 +732,11 @@ img, video {
     align-items: center;
     gap: 0.55rem;
     font-family: var(--font-caps);
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--gold);
-    opacity: 0.82;
+    opacity: 0.8;
     animation: pulse-soft 2.6s ease-in-out infinite;
 }
 
@@ -706,144 +751,257 @@ img, video {
 }
 
 /* ==========================================================================
-   2. TWO SPECIALIZATIONS (AGED PARCHMENT BAND — TRADMONTERO STRUCTURE)
+   2. TWO DISCIPLINES — CRAFTED ILLUMINATED PARCHMENT CHAPTERS
    ========================================================================== */
 .disciplines-parchment {
-    padding: clamp(3.5rem, 6.5vw, 5.5rem) 0 clamp(4rem, 7vw, 6rem);
+    padding: clamp(3.75rem, 6.5vw, 5.75rem) 0 clamp(4.25rem, 7vw, 6.25rem);
 }
 
 .section-heading-center {
     text-align: center;
-    margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+    margin-bottom: clamp(2.4rem, 4.2vw, 3.6rem);
 }
 
 .section-heading-center h2 {
-    font-size: clamp(2rem, 4.2vw, 3.4rem);
-    letter-spacing: 0.08em;
+    font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    line-height: 1.1;
+    line-height: 1.08;
 }
 
 .spec-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: clamp(1.5rem, 3vw, 2.75rem);
+    gap: clamp(1.75rem, 3vw, 2.75rem);
 }
 
-.spec-panel {
+.spec-chapter {
     position: relative;
-    padding: clamp(2rem, 3.5vw, 3rem);
-    border: 1px solid var(--paper-line);
-    background: rgba(255, 250, 240, 0.36);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 1.75rem;
-    transition: border-color 0.3s ease, background 0.3s ease, transform 0.35s var(--ease);
+    border: 1px solid rgba(91, 77, 62, 0.36);
+    background: rgba(255, 250, 240, 0.42);
+    box-shadow: 0 18px 44px rgba(42, 29, 16, 0.12);
+    transition: transform 0.4s var(--ease), border-color 0.3s ease, box-shadow 0.35s ease;
+    overflow: hidden;
 }
 
-/* Inner filigree frame on parchment panels */
-.spec-panel::before {
+.spec-chapter:hover {
+    transform: translateY(-6px);
+    border-color: rgba(142, 36, 33, 0.65);
+    box-shadow: 0 26px 56px rgba(42, 29, 16, 0.2);
+}
+
+/* Framed preview window at top of each discipline chapter */
+.spec-visual {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #211a13;
+    border-bottom: 1px solid rgba(142, 36, 33, 0.32);
+}
+
+.spec-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(0.24) contrast(1.04) brightness(0.9);
+    transition: transform 0.75s var(--ease), filter 0.45s ease;
+}
+
+.spec-chapter:hover .spec-visual img {
+    transform: scale(1.06);
+    filter: sepia(0) contrast(1.05) brightness(1);
+}
+
+.spec-visual::after {
     content: "";
     position: absolute;
-    inset: 6px;
-    border: 1px solid rgba(142, 36, 33, 0.14);
+    inset: 10px;
+    border: 1px solid rgba(226, 186, 116, 0.45);
     pointer-events: none;
-    transition: border-color 0.3s ease;
+    transition: border-color 0.35s ease;
 }
 
-.spec-panel:hover {
-    border-color: rgba(142, 36, 33, 0.55);
-    background: rgba(255, 250, 240, 0.58);
-    transform: translateY(-4px);
+.spec-chapter:hover .spec-visual::after {
+    border-color: rgba(226, 186, 116, 0.85);
 }
 
-.spec-panel:hover::before {
-    border-color: rgba(142, 36, 33, 0.32);
+/* Roman Numeral Crest overlapping visual & paper */
+.spec-roman-badge {
+    position: absolute;
+    bottom: -22px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 44px;
+    height: 44px;
+    background: var(--paper-bg);
+    border: 1px solid rgba(142, 36, 33, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    box-shadow: 0 6px 16px rgba(30, 24, 18, 0.18);
+    transition: background 0.3s ease, border-color 0.3s ease;
 }
 
-.spec-panel h3 {
-    font-size: clamp(1.55rem, 2.4vw, 2.15rem);
-    letter-spacing: 0.06em;
+.spec-roman-badge span {
+    transform: rotate(-45deg);
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--crimson);
+    transition: color 0.3s ease;
+}
+
+.spec-chapter:hover .spec-roman-badge {
+    background: var(--crimson);
+    border-color: var(--crimson);
+}
+
+.spec-chapter:hover .spec-roman-badge span {
+    color: #f6efe2;
+}
+
+.spec-visual-wrap {
+    position: relative;
+}
+
+.spec-body {
+    padding: 2.35rem clamp(1.5rem, 3vw, 2.5rem) 2.15rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.spec-emblem {
+    width: 32px;
+    height: 32px;
+    color: var(--crimson);
+    opacity: 0.85;
+    margin: 0 auto 0.5rem;
+}
+
+.spec-body h3 {
+    font-size: clamp(1.6rem, 2.3vw, 2.1rem);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    margin-bottom: 1.15rem;
+    margin-bottom: 0.85rem;
 }
 
 .spec-list {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
-    gap: 0.55rem 0.9rem;
-    font-size: 1.1rem;
+    gap: 0.4rem 0.85rem;
+    font-size: 1.08rem;
     color: var(--paper-muted);
 }
 
 .spec-list li {
     display: inline-flex;
     align-items: center;
-    gap: 0.9rem;
+    gap: 0.85rem;
+}
+
+.spec-list li a {
+    transition: color 0.2s ease;
+}
+
+.spec-list li a:hover {
+    color: var(--crimson);
 }
 
 .spec-list li:not(:last-child)::after {
     content: "✦";
     color: var(--crimson);
-    font-size: 0.72rem;
-    opacity: 0.75;
+    font-size: 0.68rem;
+    opacity: 0.7;
 }
 
-.spec-extra-row {
+/* Artisanal 2D Art Banner beneath the two main disciplines */
+.spec-2d-banner {
     margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--paper-line);
-    display: flex;
+    display: grid;
+    grid-template-columns: 200px 1fr auto;
     align-items: center;
-    justify-content: center;
-    gap: 1.25rem;
-    flex-wrap: wrap;
-    font-family: var(--font-caps);
-    font-size: 0.88rem;
-    letter-spacing: 0.12em;
+    gap: 1.5rem 2rem;
+    padding: 1rem 1.75rem 1rem 1rem;
+    border: 1px solid rgba(91, 77, 62, 0.34);
+    background: rgba(255, 250, 240, 0.38);
+    transition: border-color 0.3s ease, background 0.3s ease, transform 0.35s var(--ease);
+}
+
+.spec-2d-banner:hover {
+    border-color: rgba(142, 36, 33, 0.6);
+    background: rgba(255, 250, 240, 0.62);
+    transform: translateY(-3px);
+}
+
+.spec-2d-thumb {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid rgba(142, 36, 33, 0.35);
+    background: #221b14;
+}
+
+.spec-2d-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(0.2);
+    transition: transform 0.6s var(--ease), filter 0.35s ease;
+}
+
+.spec-2d-banner:hover .spec-2d-thumb img {
+    transform: scale(1.06);
+    filter: sepia(0);
+}
+
+.spec-2d-banner h3 {
+    font-size: 1.35rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--paper-muted);
 }
 
 /* ==========================================================================
-   3. FEATURED PROJECTS — DARK TROPHY HALL (FILIGREE FRAMES + FLIP OPTION)
+   3. PROJECTS HALL — CENTERED TITLE + DARK OBSIDIAN GALLERY
    ========================================================================== */
 .trophy-hall {
     position: relative;
-    padding: clamp(5rem, 8vw, 7.5rem) 0 clamp(4.5rem, 7vw, 6.5rem);
+    padding: clamp(5rem, 8vw, 7.5rem) 0 clamp(5rem, 7.5vw, 7rem);
     overflow: hidden;
     background:
-        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(200, 156, 84, 0.09) 0%, transparent 70%),
+        radial-gradient(ellipse 68% 42% at 50% 0%, rgba(200, 156, 84, 0.08) 0%, transparent 70%),
         var(--dark-bg);
     scroll-margin-top: 64px;
 }
 
-.hall-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1.5rem;
-    flex-wrap: wrap;
+.hall-header-centered {
+    text-align: center;
     margin-bottom: 2.75rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--dark-line);
 }
 
-.hall-header h2 {
-    font-size: clamp(2.1rem, 4.4vw, 3.6rem);
-    letter-spacing: 0.08em;
+.hall-header-centered h2 {
+    font-size: clamp(2.2rem, 4.6vw, 3.75rem);
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     line-height: 1;
 }
 
-.filter-tabs {
+.filter-tabs-centered {
     display: inline-flex;
     align-items: center;
-    gap: 1.5rem;
+    justify-content: center;
+    gap: 1.75rem;
     flex-wrap: wrap;
+    margin-top: 1.65rem;
 }
 
 .filter-btn {
@@ -852,21 +1010,16 @@ img, video {
     border: none;
     color: var(--dark-muted);
     font-family: var(--font-caps);
-    font-size: 0.84rem;
-    letter-spacing: 0.14em;
+    font-size: 0.86rem;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
     padding: 0.3rem 0;
     cursor: pointer;
     transition: color 0.2s ease;
 }
 
-.filter-btn:hover {
-    color: var(--dark-text);
-}
-
-.filter-btn.active {
-    color: var(--gold-bright);
-}
+.filter-btn:hover { color: var(--dark-text); }
+.filter-btn.active { color: var(--gold-bright); }
 
 .filter-btn.active::after {
     content: "";
@@ -878,7 +1031,7 @@ img, video {
     background: var(--gold);
 }
 
-/* Framed Trophy Cards Grid */
+/* Framed Trophy Cards */
 .trophy-grid {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
@@ -904,13 +1057,8 @@ img, video {
     transition: transform 0.72s var(--ease);
 }
 
-.trophy-card-wrap.span-12 .trophy-card-inner {
-    min-height: 410px;
-}
-
-.trophy-card-wrap.is-flipped .trophy-card-inner {
-    transform: rotateY(180deg);
-}
+.trophy-card-wrap.span-12 .trophy-card-inner { min-height: 410px; }
+.trophy-card-wrap.is-flipped .trophy-card-inner { transform: rotateY(180deg); }
 
 .trophy-face {
     position: absolute;
@@ -923,7 +1071,6 @@ img, video {
     box-shadow: 0 22px 54px rgba(0, 0, 0, 0.58);
 }
 
-/* Inner golden filigree border */
 .trophy-face::before {
     content: "";
     position: absolute;
@@ -938,7 +1085,6 @@ img, video {
     border-color: rgba(226, 186, 116, 0.6);
 }
 
-/* Front Face */
 .trophy-front {
     display: flex;
     flex-direction: column;
@@ -961,24 +1107,16 @@ img, video {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.75s var(--ease), filter 0.35s ease;
+    transition: transform 0.75s var(--ease);
 }
 
-.trophy-card-wrap:hover .trophy-media img {
-    transform: scale(1.045);
-}
+.trophy-card-wrap:hover .trophy-media img { transform: scale(1.045); }
 
 .trophy-front::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        to top,
-        rgba(10, 9, 7, 0.92) 0%,
-        rgba(10, 9, 7, 0.42) 34%,
-        rgba(10, 9, 7, 0.04) 68%,
-        rgba(10, 9, 7, 0.28) 100%
-    );
+    background: linear-gradient(to top, rgba(10, 9, 7, 0.92) 0%, rgba(10, 9, 7, 0.38) 34%, rgba(10, 9, 7, 0.04) 68%, rgba(10, 9, 7, 0.24) 100%);
     z-index: 2;
     pointer-events: none;
 }
@@ -1020,7 +1158,6 @@ img, video {
     color: rgba(240, 232, 216, 0.75);
 }
 
-/* Flip medallion button on top-right so image stays pristine unless user clicks flip */
 .card-flip-btn {
     position: absolute;
     top: 1.2rem;
@@ -1036,30 +1173,24 @@ img, video {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .card-flip-btn:hover {
     background: var(--gold);
-    border-color: var(--gold);
     color: #12100d;
 }
 
-/* Back Face (Obsidian Relic Specs — Tradmontero card back) */
 .trophy-back {
     transform: rotateY(180deg);
-    background:
-        radial-gradient(circle at 50% 0%, rgba(200, 156, 84, 0.12) 0%, transparent 65%),
-        #12100d;
+    background: radial-gradient(circle at 50% 0%, rgba(200, 156, 84, 0.12) 0%, transparent 65%), #12100d;
     padding: 2.1rem 2.25rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
 
-.trophy-back-head {
-    padding-right: 2.5rem;
-}
+.trophy-back-head { padding-right: 2.5rem; }
 
 .trophy-back-specs {
     list-style: none;
@@ -1103,7 +1234,6 @@ img, video {
     justify-content: center;
 }
 
-/* Missing-image clean dark placeholder */
 .img-missing-badge {
     position: absolute;
     inset: 0;
@@ -1130,74 +1260,86 @@ img, video {
 }
 
 /* ==========================================================================
-   4. PROPS INSPECTION HALL (BG3 ITEM INSPECT + CANVA 'AXE' STAGE)
+   4. PROPS HALL — DISTINCT SMOKED-UMBER BG + CENTRAL PARCHMENT RIBBON
+      - Centered title
+      - No circle ornament
+      - Solid seamless background word (NO stroke overlap)
+      - Arrows only (NO Previous/Next/name, NO tool list)
+      - Smart raycast zoom (only zooms when cursor is directly on 3D mesh)
    ========================================================================== */
 .props-hall {
     position: relative;
-    min-height: 92vh;
-    padding: clamp(4.5rem, 7vw, 6.5rem) 0 clamp(4rem, 6vw, 5.5rem);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    padding: clamp(5rem, 8vw, 7rem) 0 clamp(4.5rem, 7vw, 6.5rem);
     overflow: hidden;
     border-top: 1px solid var(--dark-line);
     background:
-        radial-gradient(ellipse 52% 52% at 50% 53%, rgba(200, 156, 84, 0.15) 0%, rgba(142, 36, 33, 0.04) 44%, transparent 72%),
-        var(--dark-bg);
+        radial-gradient(ellipse 75% 60% at 50% 50%, rgba(112, 68, 28, 0.24) 0%, rgba(34, 24, 15, 0.9) 55%, #16110d 100%);
     scroll-margin-top: 64px;
+    z-index: 2;
 }
 
-.props-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1.5rem;
-    flex-wrap: wrap;
+.props-header-centered {
+    text-align: center;
+    margin-bottom: 1.5rem;
 }
 
-.props-header h2 {
-    font-size: clamp(2.2rem, 4.6vw, 3.8rem);
-    letter-spacing: 0.1em;
+.props-header-centered h2 {
+    font-size: clamp(2.2rem, 4.6vw, 3.75rem);
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     line-height: 1;
-}
-
-.props-counter {
-    font-family: var(--font-caps);
-    font-size: 0.9rem;
-    letter-spacing: 0.18em;
-    color: var(--gold-bright);
 }
 
 .prop-stage {
     position: relative;
     width: 100%;
-    height: clamp(440px, 58vh, 640px);
+    height: clamp(460px, 60vh, 650px);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0.5rem 0;
 }
 
-/* Subtle etched golden astrolabe ring behind 3D model */
-.prop-ring-ornament {
+/* Central Horizontal Torn Parchment Ribbon behind the 3D prop for high contrast */
+.prop-parchment-ribbon {
     position: absolute;
-    width: clamp(310px, 38vw, 500px);
-    height: clamp(310px, 38vw, 500px);
-    border-radius: 50%;
-    border: 1px solid rgba(200, 156, 84, 0.16);
-    pointer-events: none;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: clamp(210px, 30vh, 310px);
+    background-color: var(--paper-bg);
+    background-image:
+        radial-gradient(ellipse 80% 90% at 50% 50%, rgba(255, 251, 240, 0.55) 0%, rgba(196, 174, 136, 0.35) 85%, rgba(154, 126, 86, 0.35) 100%);
     z-index: 1;
+    pointer-events: none;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
 }
 
-.prop-ring-ornament::before {
-    content: "";
+.prop-parchment-ribbon .ribbon-edge {
     position: absolute;
-    inset: 14px;
-    border-radius: 50%;
-    border: 1px dashed rgba(200, 156, 84, 0.12);
+    left: 0;
+    width: 100%;
+    line-height: 0;
+    overflow: hidden;
 }
 
+.prop-parchment-ribbon .ribbon-edge svg {
+    display: block;
+    width: 100%;
+    height: 26px;
+}
+
+.prop-parchment-ribbon .ribbon-top {
+    bottom: 100%;
+    margin-bottom: -1px;
+}
+
+.prop-parchment-ribbon .ribbon-bottom {
+    top: 100%;
+    margin-top: -1px;
+}
+
+/* Seamless monumental wordmark ON the parchment ribbon (NO stroke = NO overlapping joints) */
 .prop-bg-word {
     position: absolute;
     inset: 0;
@@ -1206,37 +1348,37 @@ img, video {
     justify-content: center;
     text-align: center;
     font-family: var(--font-display);
-    font-size: clamp(4.8rem, 16vw, 15.5rem);
+    font-size: clamp(4.5rem, 15vw, 14rem);
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.14em;
     line-height: 0.9;
     text-transform: uppercase;
-    color: rgba(240, 232, 216, 0.065);
-    -webkit-text-stroke: 1px rgba(200, 156, 84, 0.18);
+    color: rgba(48, 36, 24, 0.13);
     user-select: none;
     pointer-events: none;
-    z-index: 1;
+    z-index: 2;
     padding: 0 2rem;
 }
 
+/* Soft grounded shadow under the 3D prop */
 .prop-stage::after {
     content: "";
     position: absolute;
-    bottom: 28px;
+    bottom: 36px;
     left: 50%;
-    width: min(440px, 60%);
-    height: 40px;
+    width: min(360px, 52%);
+    height: 30px;
     transform: translateX(-50%);
-    background: radial-gradient(ellipse at center, rgba(200, 156, 84, 0.28) 0%, rgba(200, 156, 84, 0.06) 50%, transparent 76%);
-    filter: blur(12px);
-    z-index: 1;
+    background: radial-gradient(ellipse at center, rgba(18, 13, 8, 0.55) 0%, transparent 72%);
+    filter: blur(8px);
+    z-index: 2;
     pointer-events: none;
 }
 
 .prop-viewer-wrap {
     position: relative;
     z-index: 3;
-    width: min(740px, 72vw);
+    width: min(680px, 76vw);
     height: 100%;
 }
 
@@ -1248,119 +1390,77 @@ model-viewer {
     --progress-bar-color: transparent;
     --progress-bar-height: 0px;
     --progress-mask: transparent;
+    cursor: default;
 }
 
-/* Flanking clickable triggers */
-.prop-peek {
+model-viewer.on-mesh {
+    cursor: grab;
+}
+
+model-viewer.on-mesh:active {
+    cursor: grabbing;
+}
+
+/* Arrows-Only Ornate Side Controls */
+.prop-arrow-btn {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    z-index: 5;
-    width: clamp(120px, 16vw, 230px);
-    height: 58%;
+    z-index: 6;
+    width: 54px;
+    height: 54px;
     background: transparent;
     border: none;
+    color: var(--crimson);
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.28s var(--ease), color 0.2s ease;
+}
+
+.prop-arrow-btn::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(142, 36, 33, 0.65);
+    background: rgba(235, 226, 207, 0.85);
+    transform: rotate(45deg);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.35s var(--ease);
+}
+
+.prop-arrow-btn svg {
+    position: relative;
+    z-index: 2;
+}
+
+.prop-arrow-btn.prev { left: clamp(1rem, 4vw, 3.5rem); }
+.prop-arrow-btn.next { right: clamp(1rem, 4vw, 3.5rem); }
+
+.prop-arrow-btn:hover {
+    color: #f6efe2;
+}
+
+.prop-arrow-btn:hover::before {
+    background: var(--crimson);
+    border-color: var(--gold-bright);
+    transform: rotate(135deg);
+}
+
+/* Minimal Footer under Props (Just diamond indicators + project link) */
+.props-footer-minimal {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    color: var(--dark-muted);
-    opacity: 0.7;
-    transition: opacity 0.25s ease, color 0.25s ease, transform 0.35s var(--ease);
-}
-
-.prop-peek:hover {
-    opacity: 1;
-    color: var(--gold-bright);
-}
-
-.prop-peek.prev {
-    left: 0;
-    align-items: flex-start;
-    text-align: left;
-    padding-left: var(--gutter);
-}
-
-.prop-peek.next {
-    right: 0;
-    align-items: flex-end;
-    text-align: right;
-    padding-right: var(--gutter);
-}
-
-.prop-peek.prev:hover { transform: translateY(-50%) translateX(6px); }
-.prop-peek.next:hover { transform: translateY(-50%) translateX(-6px); }
-
-.prop-peek-img {
-    width: 100%;
-    max-height: 200px;
-    object-fit: contain;
-    filter: blur(1.5px) brightness(0.65);
-    margin-bottom: 0.7rem;
-    transition: filter 0.35s ease, transform 0.4s var(--ease);
-}
-
-.prop-peek:hover .prop-peek-img {
-    filter: blur(0) brightness(0.95);
-    transform: scale(1.04);
-}
-
-.prop-peek-dir {
-    font-family: var(--font-caps);
-    font-size: 0.74rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 0.2rem;
-}
-
-.prop-peek-name {
-    font-family: var(--font-display);
-    font-size: clamp(0.95rem, 1.35vw, 1.25rem);
-    letter-spacing: 0.04em;
-}
-
-.props-bottom-bar {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--dark-line);
-}
-
-.prop-active-info {
-    display: flex;
-    align-items: baseline;
-    gap: 1.25rem;
-    flex-wrap: wrap;
-}
-
-.prop-active-name {
-    font-family: var(--font-display);
-    font-size: clamp(1.25rem, 1.8vw, 1.65rem);
-    letter-spacing: 0.04em;
-}
-
-.prop-active-meta {
-    font-family: var(--font-caps);
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    color: var(--dark-muted);
-}
-
-.prop-bottom-right {
-    display: flex;
     align-items: center;
-    gap: 1.6rem;
-    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
 }
 
 .prop-steps {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.85rem;
 }
 
 .prop-step-btn {
@@ -1375,29 +1475,28 @@ model-viewer {
 
 .prop-step-btn.active {
     background: var(--gold);
-    transform: rotate(45deg) scale(1.2);
+    transform: rotate(45deg) scale(1.25);
 }
 
 /* ==========================================================================
-   5. ABOUT SECTION (AGED PARCHMENT MANUSCRIPT — NO CHARACTER SHEET)
+   5. ABOUT SECTION (PARCHMENT COLORS + ANIMATED MEDIEVAL APP ICONS)
    ========================================================================== */
 .about-parchment {
-    padding: clamp(4rem, 7.5vw, 6.5rem) 0 clamp(4.5rem, 8vw, 7rem);
+    padding: clamp(4.25rem, 7.5vw, 6.5rem) 0 clamp(4.75rem, 8vw, 7rem);
     scroll-margin-top: 64px;
 }
 
 .about-manuscript-grid {
     display: grid;
-    grid-template-columns: minmax(240px, 340px) 1fr;
+    grid-template-columns: minmax(240px, 330px) 1fr;
     gap: clamp(2.5rem, 5.5vw, 5.5rem);
     align-items: center;
 }
 
-/* Arched illuminated-manuscript portrait frame */
 .portrait-arch {
     position: relative;
     width: 100%;
-    max-width: 330px;
+    max-width: 325px;
     aspect-ratio: 3 / 3.7;
     margin: 0 auto;
     border-radius: 170px 170px 6px 6px;
@@ -1423,9 +1522,7 @@ model-viewer {
     transition: transform 0.6s var(--ease);
 }
 
-.portrait-arch:hover .portrait-arch-inner img {
-    transform: scale(1.04);
-}
+.portrait-arch:hover .portrait-arch-inner img { transform: scale(1.04); }
 
 .about-heading {
     font-size: clamp(2.2rem, 4.4vw, 3.6rem);
@@ -1434,11 +1531,8 @@ model-viewer {
     margin-bottom: 1.5rem;
 }
 
-.about-heading span {
-    color: var(--crimson);
-}
+.about-heading span { color: var(--crimson); }
 
-/* Drop-cap manuscript paragraph (like Tradmontero) */
 .manuscript-bio {
     max-width: 58ch;
     font-size: clamp(1.08rem, 1.25vw, 1.22rem);
@@ -1446,9 +1540,7 @@ model-viewer {
     color: var(--paper-ink);
 }
 
-.manuscript-bio p + p {
-    margin-top: 1.05rem;
-}
+.manuscript-bio p + p { margin-top: 1.05rem; }
 
 .manuscript-bio .dropcap::first-letter {
     float: left;
@@ -1460,158 +1552,286 @@ model-viewer {
     font-weight: 700;
 }
 
-/* Clean Tools Row on Parchment (No heavy boxes) */
-.tools-manuscript {
-    margin-top: 2.25rem;
-    padding-top: 1.5rem;
+/* --- ANIMATED MEDIEVAL TOOL ICONS (READY FOR CUSTOM PHOTOSHOP PNGS) --- */
+.tools-relic-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
     border-top: 1px solid var(--paper-line);
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
 }
 
-.tools-row-inline {
+.tools-group-row {
     display: flex;
-    align-items: baseline;
-    gap: 0.85rem 1.25rem;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
 }
+
+.tools-group-row:last-child { margin-bottom: 0; }
 
 .tools-label-caps {
     font-family: var(--font-caps);
     font-size: 0.78rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--crimson);
-    min-width: 130px;
 }
 
-.tools-list-plain {
+.tools-icon-shelf {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem 0.85rem;
-    font-size: 1.04rem;
-    color: var(--paper-ink);
-}
-
-.tools-list-plain span {
-    display: inline-flex;
+    gap: 1.15rem 1.35rem;
     align-items: center;
-    gap: 0.85rem;
 }
 
-.tools-list-plain span:not(:last-child)::after {
-    content: "✦";
-    font-size: 0.62rem;
-    color: var(--gold);
+.tool-medallion {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: default;
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+    transition: opacity 0.65s var(--ease), transform 0.65s var(--ease), filter 0.3s ease;
+    transition-delay: var(--icon-delay, 0ms);
 }
 
-.tools-list-plain.muted {
+.tools-icon-shelf.is-visible .tool-medallion {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Spotlight effect: hovering one icon subtly dims neighbors */
+.tools-icon-shelf:hover .tool-medallion:not(:hover) {
+    opacity: 0.58;
+}
+
+.tool-frame {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(142, 36, 33, 0.45);
+    background: linear-gradient(155deg, rgba(255, 250, 240, 0.72) 0%, rgba(215, 198, 166, 0.55) 100%);
+    box-shadow: 0 8px 20px rgba(42, 29, 16, 0.14), inset 0 0 0 3px rgba(200, 156, 84, 0.28);
+    overflow: hidden;
+    transition: transform 0.35s var(--ease), border-color 0.25s ease, box-shadow 0.35s ease;
+    animation: relic-float 5.5s ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+}
+
+.tool-medallion.secondary .tool-frame {
+    width: 58px;
+    height: 58px;
+    border-style: dashed;
+    opacity: 0.9;
+}
+
+.tool-medallion:hover .tool-frame {
+    animation-play-state: paused;
+    transform: translateY(-7px) scale(1.09) rotate(-2deg);
+    border-color: var(--crimson);
+    border-style: solid;
+    box-shadow: 0 16px 32px rgba(142, 36, 33, 0.25), 0 0 18px rgba(200, 156, 84, 0.45);
+}
+
+/* Glint sweep across the icon on hover */
+.tool-frame::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -120%;
+    width: 65%;
+    height: 180%;
+    background: linear-gradient(to right, transparent, rgba(255, 250, 235, 0.65), transparent);
+    transform: rotate(24deg);
+    transition: left 0.55s var(--ease);
+    pointer-events: none;
+}
+
+.tool-medallion:hover .tool-frame::after {
+    left: 140%;
+}
+
+.tool-frame img {
+    width: 78%;
+    height: 78%;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.35s var(--ease);
+}
+
+.tool-medallion:hover .tool-frame img {
+    transform: scale(1.06);
+}
+
+/* Fallback medieval monogram shield until Arnau drops his Photoshop PNGs into img/icons/ */
+.tool-monogram {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.06em;
+    color: var(--crimson);
+    position: relative;
+    z-index: 2;
+}
+
+.tool-medallion.secondary .tool-monogram {
+    font-size: 0.98rem;
     color: var(--paper-muted);
 }
 
+.tool-name-tag {
+    font-family: var(--font-caps);
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--paper-muted);
+    transition: color 0.25s ease, transform 0.25s var(--ease);
+}
+
+.tool-medallion:hover .tool-name-tag {
+    color: var(--crimson);
+    transform: translateY(-2px);
+}
+
+@keyframes relic-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
 /* ==========================================================================
-   6. CONTACT — THE WAX-SEALED LETTER (TRADMONTERO SIGNATURE CLOSER)
+   6. WRITE TO ME — INTERACTIVE SEALED ENVELOPE + REAL PROSE LETTER
+      (Inspired directly by tradmontero.com)
    ========================================================================== */
 .contact-hall {
     position: relative;
-    padding: clamp(5rem, 8.5vw, 7.5rem) 0 clamp(4.5rem, 7vw, 6.5rem);
+    padding: clamp(5.5rem, 9vw, 8.5rem) 0 clamp(5rem, 7.5vw, 7rem);
     background:
-        radial-gradient(ellipse 65% 55% at 50% 45%, rgba(142, 36, 33, 0.12) 0%, rgba(200, 156, 84, 0.05) 45%, transparent 74%),
+        radial-gradient(ellipse 65% 55% at 50% 45%, rgba(142, 36, 33, 0.14) 0%, rgba(200, 156, 84, 0.05) 45%, transparent 74%),
         var(--dark-bg);
     scroll-margin-top: 64px;
 }
 
+.envelope-scene {
+    position: relative;
+    max-width: 840px;
+    margin: 0 auto;
+    padding-top: 72px;
+}
+
+/* Envelope Back Flap (Opens dynamically on scroll into view) */
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    z-index: 1;
+    pointer-events: none;
+    transform-origin: bottom center;
+    transform: perspective(900px) rotateX(68deg);
+    opacity: 0.65;
+    transition: transform 1.05s var(--ease), opacity 0.8s ease;
+}
+
+.envelope-scene.is-open .envelope-flap {
+    transform: perspective(900px) rotateX(0deg);
+    opacity: 1;
+}
+
+.envelope-flap svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* The Letter rising out of the envelope */
 .letter-sheet {
     position: relative;
-    max-width: 860px;
-    margin: 0 auto;
-    padding: clamp(3rem, 5.5vw, 4.5rem) clamp(1.75rem, 5vw, 4.25rem) clamp(2.5rem, 4.5vw, 3.5rem);
+    z-index: 3;
+    padding: clamp(2.8rem, 5.5vw, 4.4rem) clamp(1.75rem, 5vw, 4.5rem) clamp(2.5rem, 4.5vw, 3.5rem);
     background-color: var(--paper-bg);
     color: var(--paper-ink);
     background-image:
-        radial-gradient(circle at 50% 0%, rgba(255, 250, 238, 0.5) 0%, rgba(186, 160, 120, 0.22) 100%);
-    border: 1px solid rgba(200, 156, 84, 0.55);
-    box-shadow: 0 32px 84px rgba(0, 0, 0, 0.72);
+        radial-gradient(circle at 50% 0%, rgba(255, 250, 238, 0.55) 0%, rgba(186, 160, 120, 0.24) 100%);
+    border: 1px solid rgba(200, 156, 84, 0.62);
+    box-shadow: 0 34px 90px rgba(0, 0, 0, 0.78);
+    transform: translateY(34px);
+    transition: transform 0.95s var(--ease), opacity 0.7s ease;
+}
+
+.envelope-scene.is-open .letter-sheet {
+    transform: translateY(0);
 }
 
 .letter-sheet::before {
     content: "";
     position: absolute;
-    inset: 10px;
+    inset: 11px;
     border: 1px solid rgba(142, 36, 33, 0.22);
     pointer-events: none;
 }
 
-/* Wax Seal Medallion at Top Edge */
-.wax-seal {
+/* Crimson Wax Seal on Top of Letter */
+.wax-seal-top {
     position: absolute;
-    top: -31px;
+    top: -28px;
     left: 50%;
     transform: translateX(-50%);
-    width: 62px;
-    height: 62px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #b83732 0%, #8e2421 55%, #5c1412 100%);
-    border: 2px solid rgba(226, 186, 116, 0.6);
+    background: radial-gradient(circle at 35% 30%, #b83732 0%, #8e2421 56%, #5c1412 100%);
+    border: 2px solid rgba(226, 186, 116, 0.62);
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 2px 6px rgba(255, 215, 195, 0.25);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.05rem;
-    letter-spacing: 0.08em;
     color: #f3dfb9;
     user-select: none;
 }
 
-.letter-header {
-    text-align: center;
-    margin-bottom: 2rem;
-}
-
-.letter-header h2 {
-    color: var(--paper-ink);
-    font-size: clamp(1.9rem, 3.6vw, 2.9rem);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-
-.letter-email-bar {
+.letter-top-meta {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     gap: 1rem;
     flex-wrap: wrap;
-    padding: 0.95rem 0;
-    margin-bottom: 2.25rem;
-    border-top: 1px solid var(--paper-line);
+    padding-bottom: 1.25rem;
+    margin-bottom: 2rem;
     border-bottom: 1px solid var(--paper-line);
+}
+
+.letter-email-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
 }
 
 .letter-email-link {
     font-family: var(--font-display);
-    font-size: clamp(1.05rem, 1.8vw, 1.38rem);
+    font-size: clamp(0.95rem, 1.4vw, 1.15rem);
     font-weight: 600;
     color: var(--paper-ink);
-    letter-spacing: 0.02em;
     transition: color 0.2s ease;
 }
 
-.letter-email-link:hover {
-    color: var(--crimson);
-}
+.letter-email-link:hover { color: var(--crimson); }
 
 .btn-copy-wax {
     background: transparent;
     border: 1px solid rgba(142, 36, 33, 0.5);
     color: var(--crimson);
     font-family: var(--font-caps);
-    font-size: 0.74rem;
+    font-size: 0.7rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    padding: 0.34rem 0.75rem;
+    padding: 0.26rem 0.65rem;
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease;
 }
@@ -1621,76 +1841,111 @@ model-viewer {
     color: #f6efe2;
 }
 
-/* Letter Form */
-.letter-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.45rem;
+/* Real Letter Prose Form (Mad-libs inline inputs like Tradmontero) */
+.letter-prose-form {
+    font-family: var(--font-body);
+    font-size: clamp(1.12rem, 1.55vw, 1.32rem);
+    line-height: 2.15;
+    color: var(--paper-ink);
 }
 
-.letter-form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
+.letter-salutation {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+    color: var(--crimson);
+    margin-bottom: 0.9rem;
+    letter-spacing: 0.04em;
 }
 
-.letter-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-}
-
-.letter-field label {
-    font-family: var(--font-caps);
-    font-size: 0.76rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--paper-muted);
-}
-
-.letter-field input,
-.letter-field textarea {
-    width: 100%;
+.letter-inline-input {
+    display: inline-block;
     background: transparent;
     border: none;
-    border-bottom: 1px solid rgba(91, 77, 62, 0.42);
-    padding: 0.55rem 0.15rem;
-    color: var(--paper-ink);
+    border-bottom: 1.5px dashed rgba(142, 36, 33, 0.55);
+    padding: 0 0.35rem 0.08rem;
+    margin: 0 0.2rem;
     font-family: var(--font-body);
-    font-size: 1.08rem;
-    outline: none;
-    transition: border-color 0.25s ease;
-}
-
-.letter-field textarea {
-    min-height: 105px;
-    resize: vertical;
-}
-
-.letter-field input:focus,
-.letter-field textarea:focus {
-    border-bottom-color: var(--crimson);
-}
-
-.letter-field input::placeholder,
-.letter-field textarea::placeholder {
-    color: rgba(91, 77, 62, 0.52);
     font-style: italic;
+    font-size: inherit;
+    color: var(--crimson);
+    outline: none;
+    width: clamp(160px, 24vw, 240px);
+    transition: border-color 0.25s ease, background 0.25s ease;
 }
 
-.letter-actions {
+.letter-inline-input:focus {
+    border-bottom-style: solid;
+    border-bottom-color: var(--crimson);
+    background: rgba(142, 36, 33, 0.06);
+}
+
+.letter-inline-input::placeholder {
+    color: rgba(91, 77, 62, 0.52);
+}
+
+.letter-body-textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.85rem;
+    min-height: 118px;
+    resize: vertical;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 37px,
+        rgba(91, 77, 62, 0.22) 38px
+    );
+    border: none;
+    padding: 0.25rem 0.2rem;
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: clamp(1.08rem, 1.4vw, 1.25rem);
+    line-height: 38px;
+    color: var(--paper-ink);
+    outline: none;
+}
+
+.letter-body-textarea::placeholder {
+    color: rgba(91, 77, 62, 0.5);
+}
+
+.letter-footer-seal {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.25rem;
+    gap: 1.5rem;
     flex-wrap: wrap;
-    padding-top: 0.5rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--paper-line);
+}
+
+.wax-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    background: linear-gradient(180deg, var(--crimson-hover) 0%, var(--crimson) 100%);
+    color: #f6efe2;
+    border: 1px solid rgba(226, 186, 116, 0.6);
+    padding: 0.82rem 1.85rem;
+    font-family: var(--font-caps);
+    font-size: 0.88rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(94, 21, 19, 0.32);
+    transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
+}
+
+.wax-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(142, 36, 33, 0.45);
 }
 
 .form-status {
     font-family: var(--font-body);
     font-style: italic;
-    font-size: 0.94rem;
+    font-size: 0.96rem;
     color: var(--paper-muted);
 }
 
@@ -1699,22 +1954,22 @@ model-viewer {
     font-weight: 600;
 }
 
-.letter-socials {
+/* Sealed confirmation state animation */
+.letter-sheet.is-sealed {
+    transform: scale(0.985);
+}
+
+.letter-socials-row {
     display: flex;
-    align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    margin-top: 2.25rem;
-    padding-top: 1.35rem;
-    border-top: 1px solid var(--paper-line);
+    margin-top: 2.5rem;
 }
 
 /* ==========================================================================
-   SUBPAGE HEADERS (3D, DG, 2D, ABOUT)
+   SUBPAGE HEADERS (3D, DG, 2D, ABOUT) — NO CONTACT SECTION ON SUBPAGES
    ========================================================================== */
 .subpage-hero {
-    padding: clamp(7.5rem, 11vw, 10rem) 0 clamp(3rem, 5vw, 4.5rem);
+    padding: clamp(7.5rem, 11vw, 10rem) 0 clamp(3rem, 5vw, 4.25rem);
     text-align: center;
     background: radial-gradient(ellipse 65% 75% at 50% 0%, rgba(200, 156, 84, 0.14) 0%, transparent 72%);
 }
@@ -1726,9 +1981,7 @@ model-viewer {
     line-height: 1.06;
 }
 
-.subpage-hero h1 span {
-    color: var(--gold-bright);
-}
+.subpage-hero h1 span { color: var(--gold-bright); }
 
 .subpage-hero.parchment-hero {
     background: var(--paper-bg);
@@ -1736,28 +1989,23 @@ model-viewer {
     background-image: radial-gradient(ellipse 80% 70% at 50% 0%, rgba(255, 250, 238, 0.55) 0%, rgba(196, 174, 136, 0.2) 85%);
 }
 
-.subpage-hero.parchment-hero h1 {
-    color: var(--paper-ink);
-}
-
-.subpage-hero.parchment-hero h1 span {
-    color: var(--crimson);
-}
+.subpage-hero.parchment-hero h1 { color: var(--paper-ink); }
+.subpage-hero.parchment-hero h1 span { color: var(--crimson); }
 
 .subpage-actions {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 1.25rem;
     margin-top: 1.85rem;
 }
 
 /* ==========================================================================
-   PROJECT DETAIL CASE STUDY (project.html)
+   PROJECT DETAIL PAGE — IMAGE-FIRST CINEMATIC SHOWCASE (NO HEAVY SIDEBAR!)
    ========================================================================== */
 .project-detail-main {
-    padding-top: 6rem;
+    padding-top: 5.5rem;
 }
 
 .project-topbar {
@@ -1765,145 +2013,191 @@ model-viewer {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1.25rem 0 1.75rem;
+    padding: 1.15rem 0 1.4rem;
 }
 
-.project-hero-frame {
+.project-counter-roman {
+    font-family: var(--font-caps);
+    font-size: 0.86rem;
+    letter-spacing: 0.18em;
+    color: var(--gold-bright);
+}
+
+/* Massive Full-Width Hero Image/Video */
+.project-hero-stage {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-    max-height: 76vh;
+    max-height: 82vh;
     overflow: hidden;
     border: 1px solid var(--dark-line-strong);
     background: var(--dark-surface);
-    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.62);
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.65);
+    cursor: zoom-in;
 }
 
-.project-hero-frame img,
-.project-hero-frame video {
+.project-hero-stage img,
+.project-hero-stage video {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.project-headline {
-    padding: 2.35rem 0 2.15rem;
-    border-bottom: 1px solid var(--dark-line);
+/* Compact Centered Title + Horizontal Specs Ribbon */
+.project-intro-compact {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.75rem 0 3rem;
+}
+
+.project-title-row {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: 1.5rem;
     flex-wrap: wrap;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--dark-line);
 }
 
-.project-headline h1 {
-    font-size: clamp(2.2rem, 4.6vw, 4rem);
-    letter-spacing: 0.05em;
-    line-height: 1.06;
+.project-title-row h1 {
+    font-size: clamp(2.1rem, 4.4vw, 3.8rem);
+    letter-spacing: 0.06em;
+    line-height: 1.05;
 }
 
-.project-tools-inline {
+.project-meta-strip {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.55rem;
-}
-
-.project-tools-inline span {
-    font-family: var(--font-caps);
-    font-size: 0.76rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 0.32rem 0.72rem;
-    border: 1px solid var(--dark-line-strong);
-    color: var(--gold-bright);
-}
-
-.project-split {
-    display: grid;
-    grid-template-columns: minmax(290px, 380px) 1fr;
-    gap: clamp(2.5rem, 5vw, 4.5rem);
-    padding: 3.5rem 0 5rem;
-    align-items: start;
-}
-
-.project-ledger {
-    position: sticky;
-    top: 5.5rem;
-    padding: 2rem;
-    border: 1px solid var(--dark-line-strong);
-    background: var(--dark-surface);
-    display: flex;
-    flex-direction: column;
-    gap: 1.85rem;
-}
-
-.ledger-block h3 {
-    font-family: var(--font-caps);
-    font-size: 0.8rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 0.6rem;
-}
-
-.ledger-block p {
-    color: rgba(240, 232, 216, 0.84);
-    font-size: 1.02rem;
-    line-height: 1.68;
-}
-
-.specs-table {
-    list-style: none;
-    border-top: 1px solid var(--dark-line);
-}
-
-.specs-table li {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.65rem 0;
+    align-items: center;
+    gap: 1rem 2.25rem;
+    padding: 1.15rem 0;
     border-bottom: 1px solid var(--dark-line);
     font-size: 0.96rem;
 }
 
-.specs-table li span:first-child {
-    font-family: var(--font-caps);
-    font-size: 0.74rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--dark-muted);
-}
-
-.specs-table li span:last-child {
-    color: var(--dark-text);
-    text-align: right;
-}
-
-.project-body-col {
+.meta-pair {
     display: flex;
     flex-direction: column;
-    gap: 3.5rem;
+    gap: 0.1rem;
 }
 
-.block-heading {
-    font-size: 1.45rem;
-    letter-spacing: 0.08em;
+.meta-pair span:first-child {
+    font-family: var(--font-caps);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    margin-bottom: 1.35rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--dark-line);
+    color: var(--gold);
+}
+
+.meta-pair span:last-child {
+    color: var(--dark-text);
+}
+
+/* Light, compact 2-column summary below specs so images dominate */
+.project-text-compact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem 3rem;
+    padding-top: 1.5rem;
+}
+
+.project-text-compact h3 {
+    font-family: var(--font-caps);
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.45rem;
+}
+
+.project-text-compact p {
+    color: rgba(240, 232, 216, 0.8);
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+/* FULL-WIDTH IMAGE-FIRST GALLERY */
+.project-visual-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 1.85rem;
+    padding-bottom: 4.5rem;
+}
+
+.gallery-hero-wide {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--dark-surface);
+    border: 1px solid var(--dark-line-strong);
+    cursor: zoom-in;
+}
+
+.gallery-pair-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.gallery-frame {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--dark-surface);
+    border: 1px solid var(--dark-line-strong);
+    cursor: zoom-in;
+}
+
+.gallery-hero-wide img,
+.gallery-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease);
+}
+
+.gallery-hero-wide:hover img,
+.gallery-frame:hover img {
+    transform: scale(1.03);
+}
+
+.gallery-caption-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0.85rem 1.25rem;
+    background: linear-gradient(to top, rgba(10, 9, 7, 0.82), transparent);
+    font-family: var(--font-caps);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(240, 232, 216, 0.88);
+    pointer-events: none;
+}
+
+.process-section-block {
+    padding-top: 1.5rem;
+}
+
+.process-heading {
+    text-align: center;
+    font-size: 1.45rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: var(--gold-bright);
+    margin-bottom: 1.65rem;
 }
 
 .steps-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.35rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem;
 }
 
-.step-card {
-    cursor: zoom-in;
-}
+.step-card { cursor: zoom-in; }
 
 .step-media {
     position: relative;
@@ -1920,56 +2214,22 @@ model-viewer {
     transition: transform 0.6s var(--ease);
 }
 
-.step-card:hover .step-media img {
-    transform: scale(1.04);
-}
+.step-card:hover .step-media img { transform: scale(1.04); }
 
 .step-caption {
-    padding-top: 0.85rem;
+    padding-top: 0.75rem;
 }
 
 .step-caption strong {
     display: block;
     font-family: var(--font-display);
-    font-size: 1rem;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.2rem;
+    font-size: 0.96rem;
+    letter-spacing: 0.05em;
 }
 
 .step-caption span {
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     color: var(--dark-muted);
-}
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.35rem;
-}
-
-.gallery-item {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: var(--dark-surface);
-    border: 1px solid var(--dark-line-strong);
-    cursor: zoom-in;
-}
-
-.gallery-item.wide {
-    grid-column: span 2;
-    aspect-ratio: 16 / 9;
-}
-
-.gallery-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.65s var(--ease);
-}
-
-.gallery-item:hover img {
-    transform: scale(1.035);
 }
 
 .project-pager {
@@ -1987,16 +2247,8 @@ model-viewer {
     padding: 2rem 1.5rem;
 }
 
-.pager-link.prev {
-    border-right: 1px solid var(--dark-line);
-    padding-left: 0;
-}
-
-.pager-link.next {
-    text-align: right;
-    align-items: flex-end;
-    padding-right: 0;
-}
+.pager-link.prev { border-right: 1px solid var(--dark-line); padding-left: 0; }
+.pager-link.next { text-align: right; align-items: flex-end; padding-right: 0; }
 
 .pager-label {
     font-family: var(--font-caps);
@@ -2013,9 +2265,7 @@ model-viewer {
     transition: color 0.2s ease;
 }
 
-.pager-link:hover .pager-title {
-    color: var(--gold-bright);
-}
+.pager-link:hover .pager-title { color: var(--gold-bright); }
 
 /* ==========================================================================
    2D GALLERY & LIGHTBOX
@@ -2024,12 +2274,10 @@ model-viewer {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.65rem;
-    padding: 2.5rem 0 5rem;
+    padding: 2.5rem 0 5.5rem;
 }
 
-.art2d-item {
-    cursor: zoom-in;
-}
+.art2d-item { cursor: zoom-in; }
 
 .art2d-media {
     position: relative;
@@ -2047,23 +2295,11 @@ model-viewer {
     transition: transform 0.65s var(--ease);
 }
 
-.art2d-item:hover .art2d-media {
-    border-color: var(--gold-bright);
-}
+.art2d-item:hover .art2d-media { border-color: var(--gold-bright); }
+.art2d-item:hover .art2d-media img { transform: scale(1.04); }
 
-.art2d-item:hover .art2d-media img {
-    transform: scale(1.04);
-}
-
-.art2d-meta {
-    padding-top: 0.8rem;
-}
-
-.art2d-meta h3 {
-    font-size: 1.12rem;
-    letter-spacing: 0.04em;
-}
-
+.art2d-meta { padding-top: 0.8rem; }
+.art2d-meta h3 { font-size: 1.12rem; letter-spacing: 0.04em; }
 .art2d-meta p {
     font-family: var(--font-caps);
     font-size: 0.78rem;
@@ -2089,14 +2325,11 @@ model-viewer {
     transition: opacity 0.25s ease;
 }
 
-.lightbox.open {
-    opacity: 1;
-    pointer-events: auto;
-}
+.lightbox.open { opacity: 1; pointer-events: auto; }
 
 .lightbox img {
-    max-width: min(92vw, 1460px);
-    max-height: 82vh;
+    max-width: min(94vw, 1520px);
+    max-height: 84vh;
     object-fit: contain;
     border: 1px solid var(--dark-line-strong);
 }
@@ -2126,13 +2359,10 @@ model-viewer {
     justify-content: center;
 }
 
-.lightbox-close:hover {
-    background: var(--gold);
-    color: #13110e;
-}
+.lightbox-close:hover { background: var(--gold); color: #13110e; }
 
 /* ==========================================================================
-   EDUCATION ROW ON ABOUT.HTML
+   ABOUT & DG EXTRAS
    ========================================================================== */
 .edu-block {
     margin-top: 3.25rem;
@@ -2144,10 +2374,7 @@ model-viewer {
     align-items: baseline;
 }
 
-.edu-block h2 {
-    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-    margin-bottom: 0.3rem;
-}
+.edu-block h2 { font-size: clamp(1.35rem, 2.2vw, 1.85rem); margin-bottom: 0.3rem; }
 
 .edu-place {
     font-family: var(--font-caps);
@@ -2157,17 +2384,12 @@ model-viewer {
     color: var(--crimson);
 }
 
-/* ==========================================================================
-   DG.HTML — CLEAN PARCHMENT PROJECT CARDS FOR GRAPHIC DESIGN
-   ========================================================================== */
 .parchment-band .trophy-face {
     border-color: rgba(91, 77, 62, 0.35);
     box-shadow: 0 18px 44px rgba(42, 29, 16, 0.18);
 }
 
-.parchment-band .trophy-back {
-    background: #171410;
-}
+.parchment-band .trophy-back { background: #171410; }
 
 .dg-cross-link {
     margin-top: 3rem;
@@ -2211,16 +2433,15 @@ model-viewer {
     gap: 1.4rem;
 }
 
-.footer-links a:hover {
-    color: var(--gold-bright);
-}
+.footer-links a:hover { color: var(--gold-bright); }
 
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
-    .hero-continue { animation: none; }
+    .hero-continue, .tool-frame { animation: none; }
+    .tool-medallion { opacity: 1; transform: none; }
 }
 
 @media (max-width: 1120px) {
@@ -2232,35 +2453,33 @@ model-viewer {
     }
 
     .about-manuscript-grid,
-    .project-split,
     .edu-block {
         grid-template-columns: 1fr;
     }
 
-    .project-ledger {
-        position: static;
-    }
-
-    .art2d-grid {
+    .art2d-grid,
+    .steps-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 840px) {
-    .nav-links {
-        display: none;
-    }
-
-    .nav-toggle {
-        display: inline-flex;
-    }
+    .nav-links { display: none; }
+    .nav-toggle { display: inline-flex; }
 
     .spec-grid,
-    .letter-form-row,
-    .gallery-grid,
+    .spec-2d-banner,
+    .project-text-compact,
+    .gallery-pair-grid,
     .art2d-grid,
+    .steps-grid,
     .project-pager {
         grid-template-columns: 1fr;
+    }
+
+    .spec-2d-banner {
+        padding: 1.25rem;
+        text-align: center;
     }
 
     .trophy-card-wrap,
@@ -2270,13 +2489,7 @@ model-viewer {
         grid-column: span 12;
     }
 
-    .trophy-card-inner {
-        min-height: 360px;
-    }
-
-    .gallery-item.wide {
-        grid-column: span 1;
-    }
+    .trophy-card-inner { min-height: 360px; }
 
     .pager-link.prev {
         border-right: none;
@@ -2284,31 +2497,18 @@ model-viewer {
         padding: 1.5rem 0;
     }
 
-    .pager-link.next {
-        padding: 1.5rem 0;
+    .pager-link.next { padding: 1.5rem 0; }
+
+    .prop-stage { height: 400px; }
+    .prop-viewer-wrap { width: 100%; }
+
+    .prop-arrow-btn {
+        width: 44px;
+        height: 44px;
     }
 
-    .prop-stage {
-        height: 400px;
-    }
-
-    .prop-viewer-wrap {
+    .letter-inline-input {
         width: 100%;
+        margin: 0.2rem 0;
     }
-
-    .prop-peek {
-        width: auto;
-        height: auto;
-        top: auto;
-        bottom: 0.25rem;
-        transform: none;
-        padding: 0.38rem 0.65rem;
-        background: rgba(13, 12, 10, 0.85);
-        border: 1px solid var(--dark-line-strong);
-    }
-
-    .prop-peek.prev { left: var(--gutter); padding-left: 0.65rem; }
-    .prop-peek.next { right: var(--gutter); padding-right: 0.65rem; }
-    .prop-peek.prev:hover, .prop-peek.next:hover { transform: none; }
-    .prop-peek-img, .prop-peek-name { display: none; }
 }

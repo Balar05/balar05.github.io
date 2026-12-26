@@ -15,11 +15,8 @@
 <body>
     <canvas id="embersCanvas" aria-hidden="true"></canvas>
 
-    <header class="site-header" id="siteHeader">
-        <a href="index.html" class="brand-crest">
-            <span class="crest-diamond"><span>AB</span></span>
-            <span>Arnau Balasch</span>
-        </a>
+    <header class="site-header reveal-on-scroll" id="siteHeader">
+        <a href="index.html" class="brand-word">Arnau <span>Balasch</span></a>
 
         <div class="nav-right">
             <nav class="nav-links" aria-label="Main navigation">
@@ -63,38 +60,45 @@
         <a href="#contact" data-i18n="nav_contact">Contact</a>
     </div>
 
-    <!-- 1. GAME TITLE SCREEN HERO (VIDEO REEL + EMBERS + MEDALLION) -->
+    <!-- 1. HERO VIDEO (NO AB LOGO · NAVBAR HIDDEN AT TOP · SINGLE "SEE PROJECTS" BUTTON) -->
     <section class="hero-title-screen" id="hero">
         <video id="bgVideo" autoplay muted loop playsinline preload="auto" fetchpriority="high">
             <source src="img/reel.mp4" type="video/mp4" />
         </video>
 
         <div class="hero-center">
-            <div class="hero-medallion" aria-hidden="true">
-                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <polygon points="40,4 76,40 40,76 4,40" stroke="#c89c54" stroke-width="1.3"/>
-                    <polygon points="40,12 68,40 40,68 12,40" stroke="rgba(200,156,84,0.45)" stroke-width="1"/>
-                    <circle cx="40" cy="4" r="2.2" fill="#e2ba74"/>
-                    <circle cx="76" cy="40" r="2.2" fill="#e2ba74"/>
-                    <circle cx="40" cy="76" r="2.2" fill="#e2ba74"/>
-                    <circle cx="4" cy="40" r="2.2" fill="#e2ba74"/>
-                    <text x="40" y="45" text-anchor="middle" fill="#e2ba74" font-family="Cinzel, Georgia, serif" font-size="18" font-weight="700" letter-spacing="2">AB</text>
-                </svg>
-            </div>
             <h1 class="hero-name">Arnau <span>Balasch</span></h1>
             <p class="hero-role" data-i18n="hero_role">3D Prop &amp; Environment Artist</p>
 
-            <div class="hero-buttons">
-                <a href="#projects" class="btn-crimson" data-i18n="hero_cta">View Projects</a>
-                <a href="#contact" class="btn-gold" data-i18n="hero_contact">Write to Me</a>
+            <div class="hero-cta-wrap">
+                <a href="#projects" class="btn-crimson" data-i18n="hero_cta">See Projects</a>
             </div>
 
-            <div class="hero-socials">
-                <a href="https://www.linkedin.com/in/arnaubalasch/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <span class="sep" aria-hidden="true">✦</span>
-                <a href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer">ArtStation</a>
-                <span class="sep" aria-hidden="true">✦</span>
-                <a href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
+            <div class="social-medallions">
+                <a class="social-crest" href="https://www.linkedin.com/in/arnaubalasch/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-tooltip="LinkedIn">
+                    <span class="social-crest-frame">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                        </svg>
+                    </span>
+                </a>
+                <a class="social-crest" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer" aria-label="ArtStation" data-tooltip="ArtStation">
+                    <span class="social-crest-frame">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.142-1.289H9.419L21.598 22.54l1.92-3.325c.378-.637.482-.919.482-1.467zm-11.129-3.462L7.428 4.858l-5.444 9.428h10.887z"/>
+                        </svg>
+                    </span>
+                </a>
+                <a class="social-crest" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="CV (PDF)" data-tooltip="CV · PDF">
+                    <span class="social-crest-frame">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="8" y1="13" x2="16" y2="13"/>
+                            <line x1="8" y1="17" x2="13" y2="17"/>
+                        </svg>
+                    </span>
+                </a>
             </div>
         </div>
 
@@ -104,7 +108,7 @@
     </section>
 
     <main>
-        <!-- 2. TWO DISCIPLINES (AGED PARCHMENT BAND WITH TORN EDGES) -->
+        <!-- 2. TWO DISCIPLINES — CRAFTED ILLUMINATED PARCHMENT CHAPTERS -->
         <div class="torn-edge torn-top" aria-hidden="true">
         <svg viewBox="0 0 1440 54" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M0,54 L0,28 L34,24 L68,31 L104,19 L142,26 L186,16 L228,29 L266,22 L310,14 L352,25 L398,18 L446,28 L492,15 L538,24 L584,19 L632,12 L680,25 L726,17 L774,27 L822,16 L868,24 L914,13 L960,26 L1008,19 L1056,28 L1102,15 L1148,25 L1196,18 L1244,29 L1292,17 L1338,26 L1386,20 L1440,27 L1440,54 Z" fill="#ebe2cf"/>
@@ -123,31 +127,59 @@
                 </div>
 
                 <div class="spec-grid">
-                    <div class="spec-panel reveal">
-                        <div>
-                            <h3 data-i18n="spec_3d_title">3D Art</h3>
-                            <ul class="spec-list" id="specList3d"></ul>
+                    <!-- I. 3D ART -->
+                    <article class="spec-chapter reveal">
+                        <div class="spec-visual-wrap">
+                            <a href="3d.html" class="spec-visual" style="display:block;">
+                                <img src="img/portada_3d.jpg" alt="3D Art" loading="lazy" onerror="handlePortfolioImgError(this, '', 'img/portada_3d.jpg')" />
+                            </a>
+                            <div class="spec-roman-badge" aria-hidden="true"><span>I</span></div>
                         </div>
-                        <div>
+                        <div class="spec-body">
+                            <div>
+                                <svg class="spec-emblem" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                                    <polygon points="16,3 28,9.5 28,22.5 16,29 4,22.5 4,9.5"/>
+                                    <polyline points="4,9.5 16,16 28,9.5"/>
+                                    <line x1="16" y1="16" x2="16" y2="29"/>
+                                </svg>
+                                <h3 data-i18n="spec_3d_title">3D Art</h3>
+                                <ul class="spec-list" id="specList3d"></ul>
+                            </div>
                             <a class="btn-ink" href="3d.html" data-i18n="spec_3d_btn">See 3D Work</a>
                         </div>
-                    </div>
+                    </article>
 
-                    <div class="spec-panel reveal" style="--delay: 90ms;">
-                        <div>
-                            <h3 data-i18n="spec_dg_title">Graphic Design</h3>
-                            <ul class="spec-list" id="specListDg"></ul>
+                    <!-- II. GRAPHIC DESIGN -->
+                    <article class="spec-chapter reveal" style="--delay: 100ms;">
+                        <div class="spec-visual-wrap">
+                            <a href="dg.html" class="spec-visual" style="display:block;">
+                                <img src="img/portada_dg.jpg" alt="Graphic Design" loading="lazy" onerror="handlePortfolioImgError(this, '', 'img/portada_dg.jpg')" />
+                            </a>
+                            <div class="spec-roman-badge" aria-hidden="true"><span>II</span></div>
                         </div>
-                        <div>
+                        <div class="spec-body">
+                            <div>
+                                <svg class="spec-emblem" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                                    <path d="M16 4 L23 19 L16 28 L9 19 Z"/>
+                                    <line x1="16" y1="4" x2="16" y2="17"/>
+                                    <circle cx="16" cy="18.5" r="2"/>
+                                </svg>
+                                <h3 data-i18n="spec_dg_title">Graphic Design</h3>
+                                <ul class="spec-list" id="specListDg"></ul>
+                            </div>
                             <a class="btn-ink" href="dg.html" data-i18n="spec_dg_btn">See Graphic Design</a>
                         </div>
-                    </div>
+                    </article>
                 </div>
 
-                <div class="spec-extra-row reveal">
-                    <span data-i18n="spec_2d_prefix">Also:</span>
-                    <a class="link-crimson" href="2d.html"><span data-i18n="spec_2d_link">2D Art Gallery</span> →</a>
-                </div>
+                <!-- 2D ART GALLERY BANNER -->
+                <a class="spec-2d-banner reveal" href="2d.html">
+                    <div class="spec-2d-thumb">
+                        <img src="img/portada_2d.jpg" alt="2D Art" loading="lazy" onerror="handlePortfolioImgError(this, '', 'img/portada_2d.jpg')" />
+                    </div>
+                    <h3 data-i18n="spec_2d_title">2D Art Gallery</h3>
+                    <span class="btn-ink" data-i18n="spec_2d_btn">Explore 2D</span>
+                </a>
             </div>
         </section>
         <div class="torn-edge torn-bottom" aria-hidden="true">
@@ -157,13 +189,18 @@
         </svg>
     </div>
 
-        <!-- 3. FEATURED PROJECTS (DARK TROPHY HALL + FRAMED FLIPPABLE CARDS) -->
+        <!-- 3. PROJECTS (CENTERED TITLE · DARK OBSIDIAN HALL) -->
         <section class="dark-hall trophy-hall" id="projects">
             <div class="wrap">
-                <div class="hall-header reveal">
-                    <h2 data-i18n="sec_projects_title">Featured Projects</h2>
+                <div class="hall-header-centered reveal">
+                    <h2 data-i18n="sec_projects_title">Projects</h2>
+                    <div class="ornament-divider" aria-hidden="true">
+        <span class="orn-line"></span>
+        <span class="orn-diamond"></span>
+        <span class="orn-line"></span>
+    </div>
 
-                    <div class="filter-tabs" data-filter-bar="home3dGrid" role="tablist" aria-label="Filter projects">
+                    <div class="filter-tabs-centered" data-filter-bar="home3dGrid" role="tablist" aria-label="Filter projects">
                         <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter_all">All</button>
                         <button type="button" class="filter-btn" data-filter="environment" data-i18n="filter_env">Environments</button>
                         <button type="button" class="filter-btn" data-filter="character" data-i18n="filter_char">Character</button>
@@ -178,20 +215,43 @@
             </div>
         </section>
 
-        <!-- 4. PROPS INSPECTION HALL (DARK SANCTUARY + 3D MODEL-VIEWER) -->
-        <section class="dark-hall props-hall" id="props">
+        <!-- 4. PROPS (DISTINCT WARM-UMBER BG + CENTRAL PARCHMENT RIBBON · ARROWS ONLY · MESH-ONLY ZOOM) -->
+        <section class="props-hall" id="props">
             <div class="wrap">
-                <div class="props-header reveal">
+                <div class="props-header-centered reveal">
                     <h2 data-i18n="sec_props_title">Props</h2>
-                    <span class="props-counter" id="propCounter">I / III</span>
+                    <div class="ornament-divider" aria-hidden="true">
+        <span class="orn-line"></span>
+        <span class="orn-diamond"></span>
+        <span class="orn-line"></span>
+    </div>
                 </div>
             </div>
 
             <div class="prop-stage reveal">
-                <div class="prop-ring-ornament" aria-hidden="true"></div>
+                <!-- Torn Parchment Ribbon running horizontally behind the 3D prop -->
+                <div class="prop-parchment-ribbon" aria-hidden="true">
+                    <div class="ribbon-edge ribbon-top">
+                        <svg viewBox="0 0 1440 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0,28 L0,14 L46,11 L94,18 L148,9 L204,16 L262,10 L320,17 L384,8 L442,15 L506,10 L568,18 L630,9 L694,16 L758,11 L824,18 L888,9 L952,16 L1018,10 L1082,17 L1148,9 L1212,15 L1278,10 L1344,17 L1404,11 L1440,14 L1440,28 Z" fill="#ebe2cf"/>
+                        </svg>
+                    </div>
+                    <div class="ribbon-edge ribbon-bottom">
+                        <svg viewBox="0 0 1440 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0,0 L1440,0 L1440,13 L1388,18 L1330,10 L1272,17 L1210,11 L1148,19 L1086,10 L1022,17 L958,11 L894,18 L830,9 L766,17 L702,11 L638,18 L574,10 L510,17 L446,11 L382,19 L318,10 L254,17 L190,11 L126,18 L64,10 L0,15 Z" fill="#ebe2cf"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Seamless solid giant text (zero stroke overlap) -->
                 <div class="prop-bg-word" id="propBgWord" aria-hidden="true">AXE</div>
 
-                <button type="button" class="prop-peek prev" id="prevProp" aria-label="Previous prop"></button>
+                <!-- Arrows ONLY -->
+                <button type="button" class="prop-arrow-btn prev" id="prevProp" aria-label="Previous prop">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
 
                 <div class="prop-viewer-wrap">
                     <model-viewer id="portfolioViewer"
@@ -199,6 +259,7 @@
                                   auto-rotate-delay="0"
                                   rotation-per-second="12deg"
                                   camera-controls
+                                  disable-zoom
                                   bounds="tight"
                                   loading="eager"
                                   touch-action="pan-y"
@@ -208,25 +269,22 @@
                     </model-viewer>
                 </div>
 
-                <button type="button" class="prop-peek next" id="nextProp" aria-label="Next prop"></button>
+                <button type="button" class="prop-arrow-btn next" id="nextProp" aria-label="Next prop">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
             </div>
 
             <div class="wrap">
-                <div class="props-bottom-bar reveal">
-                    <div class="prop-active-info">
-                        <span class="prop-active-name" id="propActiveName">Axe</span>
-                        <span class="prop-active-meta" id="propActiveMeta">Maya · Substance 3D Painter</span>
-                    </div>
-
-                    <div class="prop-bottom-right">
-                        <div class="prop-steps" id="propSteps"></div>
-                        <a class="link-gold" id="propActiveLink" href="project.html?id=medieval-tavern"><span data-i18n="btn_view_project">View Project</span> →</a>
-                    </div>
+                <div class="props-footer-minimal reveal">
+                    <div class="prop-steps" id="propSteps"></div>
+                    <a class="link-gold" id="propActiveLink" href="project.html?id=medieval-tavern"><span data-i18n="btn_view_project">View Project</span> →</a>
                 </div>
             </div>
         </section>
 
-        <!-- 5. ABOUT ME (AGED PARCHMENT MANUSCRIPT — NO CHARACTER SHEET) -->
+        <!-- 5. ABOUT ME (PARCHMENT COLORS + ANIMATED MEDIEVAL TOOL ICONS) -->
         <div class="torn-edge torn-top" aria-hidden="true">
         <svg viewBox="0 0 1440 54" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M0,54 L0,28 L34,24 L68,31 L104,19 L142,26 L186,16 L228,29 L266,22 L310,14 L352,25 L398,18 L446,28 L492,15 L538,24 L584,19 L632,12 L680,25 L726,17 L774,27 L822,16 L868,24 L914,13 L960,26 L1008,19 L1056,28 L1102,15 L1148,25 L1196,18 L1244,29 L1292,17 L1338,26 L1386,20 L1440,27 L1440,54 Z" fill="#ebe2cf"/>
@@ -250,20 +308,21 @@
                             <p data-i18n="artist_bio_p2"></p>
                         </div>
 
-                        <div class="tools-manuscript">
-                            <div class="tools-row-inline">
-                                <span class="tools-label-caps" data-i18n="tools_main">Main Tools</span>
-                                <div class="tools-list-plain" id="primaryTools"></div>
-                            </div>
-                            <div class="tools-row-inline">
-                                <span class="tools-label-caps" data-i18n="tools_secondary">Secondary</span>
-                                <div class="tools-list-plain muted" id="secondaryTools"></div>
-                            </div>
-                        </div>
-
-                        <div style="margin-top: 1.85rem;">
+                        <div style="margin-top: 1.75rem;">
                             <a class="link-crimson" href="about.html"><span data-i18n="btn_more_about">More About Me</span> →</a>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Animated Medieval App Icons (img/icons/*.png with brass monogram fallback) -->
+                <div class="tools-relic-section">
+                    <div class="tools-group-row">
+                        <span class="tools-label-caps" data-i18n="tools_main">Main Tools</span>
+                        <div class="tools-icon-shelf" id="primaryTools"></div>
+                    </div>
+                    <div class="tools-group-row">
+                        <span class="tools-label-caps" data-i18n="tools_secondary">Secondary</span>
+                        <div class="tools-icon-shelf" id="secondaryTools"></div>
                     </div>
                 </div>
             </div>
@@ -275,54 +334,98 @@
         </svg>
     </div>
 
-        <!-- 6. CONTACT — THE WAX-SEALED LETTER -->
+        <!-- 6. WRITE TO ME — REAL LETTER FORMAT INSIDE AN OPENING ENVELOPE (TRADMONTERO STYLE) -->
         <section class="contact-hall" id="contact">
             <div class="wrap">
-                <div class="letter-sheet reveal">
-                    <div class="wax-seal" aria-hidden="true">AB</div>
-
-                    <div class="letter-header">
-                        <h2 data-i18n="contact_title">Write to Me</h2>
-                        <div class="ornament-divider" aria-hidden="true">
+                <div class="section-heading-center reveal" style="margin-bottom: 2rem;">
+                    <h2 data-i18n="letter_heading" style="color:var(--dark-text);">Write to Me</h2>
+                    <div class="ornament-divider" aria-hidden="true">
         <span class="orn-line"></span>
         <span class="orn-diamond"></span>
         <span class="orn-line"></span>
     </div>
+                </div>
+
+                <div class="envelope-scene" id="envelopeScene">
+                    <!-- Opening Envelope Flap -->
+                    <div class="envelope-flap" aria-hidden="true">
+                        <svg viewBox="0 0 840 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="0,120 420,4 840,120" fill="#1e1913" stroke="#c89c54" stroke-width="1.2"/>
+                            <polygon points="24,120 420,18 816,120" fill="none" stroke="rgba(200,156,84,0.28)" stroke-width="1"/>
+                        </svg>
                     </div>
 
-                    <div class="letter-email-bar">
-                        <a class="letter-email-link" href="mailto:arnaubalasch0506@gmail.com">arnaubalasch0506@gmail.com</a>
-                        <button type="button" class="btn-copy-wax" data-copy-email data-i18n="btn_copy">Copy</button>
-                    </div>
+                    <div class="letter-sheet">
+                        <div class="wax-seal-top" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/>
+                                <line x1="16" y1="8" x2="2" y2="22"/>
+                                <line x1="17.5" y1="15" x2="9" y2="15"/>
+                            </svg>
+                        </div>
 
-                    <form class="letter-form">
-                        <div class="letter-form-row">
-                            <div class="letter-field">
-                                <label for="cName" data-i18n="form_name">Name</label>
-                                <input id="cName" name="name" type="text" required data-i18n-placeholder="form_name_ph" placeholder="Your name" />
+                        <div class="letter-top-meta">
+                            <div class="letter-email-group">
+                                <a class="letter-email-link" href="mailto:arnaubalasch0506@gmail.com">arnaubalasch0506@gmail.com</a>
+                                <button type="button" class="btn-copy-wax" data-copy-email data-i18n="btn_copy">Copy</button>
                             </div>
-                            <div class="letter-field">
-                                <label for="cEmail" data-i18n="form_email">Email</label>
-                                <input id="cEmail" name="email" type="email" required data-i18n-placeholder="form_email_ph" placeholder="your@email.com" />
+                        </div>
+
+                        <form class="letter-prose-form">
+                            <p class="letter-salutation" data-i18n="letter_salutation">Dear Arnau,</p>
+
+                            <p>
+                                <span data-i18n="letter_p1_a">My name is</span>
+                                <input class="letter-inline-input" type="text" name="name" required data-i18n-placeholder="letter_name_ph" placeholder="your name" aria-label="Name" />
+                                <span data-i18n="letter_p1_b">and you can reach me at</span>
+                                <input class="letter-inline-input" type="email" name="email" required data-i18n-placeholder="letter_email_ph" placeholder="your@email.com" aria-label="Email" />.
+                            </p>
+
+                            <p style="margin-top: 0.65rem;" data-i18n="letter_p2">I am writing to you about:</p>
+
+                            <textarea class="letter-body-textarea" name="message" required data-i18n-placeholder="letter_msg_ph" placeholder="your project, studio, or internship opportunity..." aria-label="Message"></textarea>
+
+                            <div class="letter-footer-seal">
+                                <button type="submit" class="wax-submit-btn">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <polygon points="12,7 15,12 12,17 9,12"/>
+                                    </svg>
+                                    <span data-i18n="letter_send">Seal &amp; Send</span>
+                                </button>
+                                <span class="form-status" data-default-note></span>
                             </div>
-                        </div>
-
-                        <div class="letter-field">
-                            <label for="cMsg" data-i18n="form_msg">Message</label>
-                            <textarea id="cMsg" name="message" required data-i18n-placeholder="form_msg_ph" placeholder="Tell me about your project or team..."></textarea>
-                        </div>
-
-                        <div class="letter-actions">
-                            <button type="submit" class="btn-crimson" data-i18n="form_submit">Send Letter</button>
-                            <span class="form-status" data-default-note></span>
-                        </div>
-                    </form>
-
-                    <div class="letter-socials">
-                        <a class="link-crimson" href="https://www.linkedin.com/in/arnaubalasch/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                        <a class="link-crimson" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer">ArtStation ↗</a>
-                        <a class="link-crimson" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV (PDF) ↗</a>
+                        </form>
                     </div>
+                </div>
+
+                <div class="letter-socials-row reveal">
+                    <div class="social-medallions">
+                <a class="social-crest" href="https://www.linkedin.com/in/arnaubalasch/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-tooltip="LinkedIn">
+                    <span class="social-crest-frame">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                        </svg>
+                    </span>
+                </a>
+                <a class="social-crest" href="https://www.artstation.com/balar05" target="_blank" rel="noopener noreferrer" aria-label="ArtStation" data-tooltip="ArtStation">
+                    <span class="social-crest-frame">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.142-1.289H9.419L21.598 22.54l1.92-3.325c.378-.637.482-.919.482-1.467zm-11.129-3.462L7.428 4.858l-5.444 9.428h10.887z"/>
+                        </svg>
+                    </span>
+                </a>
+                <a class="social-crest" href="https://drive.google.com/file/d/12GIczOy5hbxwDlpmNjX-xhOu3C3jWNVB/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="CV (PDF)" data-tooltip="CV · PDF">
+                    <span class="social-crest-frame">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="8" y1="13" x2="16" y2="13"/>
+                            <line x1="8" y1="17" x2="13" y2="17"/>
+                        </svg>
+                    </span>
+                </a>
+            </div>
                 </div>
             </div>
         </section>
@@ -337,7 +440,7 @@
                 <a href="2d.html" data-i18n="nav_2d">2D</a>
                 <a href="dg.html" data-i18n="nav_dg">Graphic Design</a>
                 <a href="about.html" data-i18n="nav_about">About</a>
-                <a href="mailto:arnaubalasch0506@gmail.com">Email</a>
+                <a href="index.html#contact" data-i18n="nav_contact">Contact</a>
             </div>
         </div>
     </footer>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ARNAU BALASCH — INTERACTION ENGINE
+   ARNAU BALASCH — PORTFOLIO INTERACTION ENGINE (V3)
    ========================================================================== */
 
 (function () {
@@ -19,6 +19,10 @@
         return val[currentLang] || val.en || "";
     }
 
+    function toRoman(num) {
+        return ["I", "II", "III", "IV", "V", "VI"][num - 1] || String(num);
+    }
+
     // --- GRACEFUL IMAGE FALLBACK ---
     window.handlePortfolioImgError = function (img, fallbackSrc, expectedPath) {
         if (fallbackSrc && !img.dataset.triedFallback) {
@@ -35,7 +39,18 @@
         parent.appendChild(badge);
     };
 
-    // --- 1. RISING WARM EMBERS (BG3 / TAVERN ATMOSPHERE) ---
+    // Fallback for custom Photoshop medieval tool icons
+    window.handleToolIconError = function (img, code) {
+        img.style.display = "none";
+        const frame = img.parentElement;
+        if (!frame || frame.querySelector(".tool-monogram")) return;
+        const mono = document.createElement("span");
+        mono.className = "tool-monogram";
+        mono.textContent = code;
+        frame.appendChild(mono);
+    };
+
+    // --- 1. WARM FLOATING EMBERS ---
     function initEmbers() {
         const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const canvas = document.getElementById("embersCanvas");
@@ -50,14 +65,14 @@
         }
 
         function create() {
-            const count = w < 768 ? 16 : 34;
+            const count = w < 768 ? 16 : 32;
             embers = Array.from({ length: count }, () => ({
                 x: Math.random() * w,
                 y: Math.random() * h,
                 r: Math.random() * 1.8 + 0.5,
                 vx: (Math.random() - 0.5) * 0.22,
                 vy: -(Math.random() * 0.34 + 0.1),
-                a: Math.random() * 0.42 + 0.1,
+                a: Math.random() * 0.4 + 0.1,
                 ph: Math.random() * Math.PI * 2,
                 sp: Math.random() * 0.018 + 0.006,
                 fiery: Math.random() > 0.65
@@ -95,26 +110,40 @@
         });
     }
 
-    // --- 2. SCROLL REVEAL ---
+    // --- 2. SCROLL REVEAL & ENVELOPE OPENING ---
     function initReveal() {
-        const els = document.querySelectorAll(".reveal:not(.is-visible)");
-        if (!els.length) return;
-        if ("IntersectionObserver" in window) {
-            const obs = new IntersectionObserver((entries, observer) => {
+        const els = document.querySelectorAll(".reveal:not(.is-visible), .tools-icon-shelf:not(.is-visible)");
+        if (els.length) {
+            if ("IntersectionObserver" in window) {
+                const obs = new IntersectionObserver((entries, observer) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("is-visible");
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1, rootMargin: "0px 0px -24px 0px" });
+                els.forEach((el) => obs.observe(el));
+            } else {
+                els.forEach((el) => el.classList.add("is-visible"));
+            }
+        }
+
+        // Scroll-driven envelope opening for the Contact Letter
+        const env = document.getElementById("envelopeScene");
+        if (env && "IntersectionObserver" in window) {
+            const envObs = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("is-visible");
-                        observer.unobserve(entry.target);
-                    }
+                    env.classList.toggle("is-open", entry.isIntersecting);
                 });
-            }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
-            els.forEach((el) => obs.observe(el));
-        } else {
-            els.forEach((el) => el.classList.add("is-visible"));
+            }, { threshold: 0.18 });
+            envObs.observe(env);
+        } else if (env) {
+            env.classList.add("is-open");
         }
     }
 
-    // --- 3. NAVIGATION + LANGUAGE + MOBILE DRAWER ---
+    // --- 3. TOP NAVIGATION (HIDDEN OVER HERO VIDEO ON INDEX.HTML UNTIL SCROLL) ---
     function initNav() {
         const header = document.getElementById("siteHeader");
         const langDropdown = document.getElementById("langDropdown");
@@ -122,10 +151,19 @@
         const navToggle = document.getElementById("navToggle");
         const mobileDrawer = document.getElementById("mobileDrawer");
 
-        if (header) {
-            const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 36);
-            window.addEventListener("scroll", onScroll, { passive: true });
-            onScroll();
+        if (header && header.classList.contains("reveal-on-scroll")) {
+            const hero = document.getElementById("hero");
+            const checkReveal = () => {
+                const threshold = hero ? Math.max(220, hero.offsetHeight * 0.52) : 280;
+                const shouldShow = window.scrollY > threshold;
+                header.classList.toggle("is-visible", shouldShow);
+                if (!shouldShow && mobileDrawer) {
+                    mobileDrawer.classList.remove("open");
+                }
+            };
+            window.addEventListener("scroll", checkReveal, { passive: true });
+            window.addEventListener("resize", checkReveal);
+            checkReveal();
         }
 
         if (langTrigger && langDropdown) {
@@ -180,7 +218,7 @@
         });
     }
 
-    // --- 4. LANGUAGE APPLICATION ---
+    // --- 4. LANGUAGE SWITCHER ---
     function setLanguage(lang) {
         currentLang = DATA.i18n[lang] ? lang : "en";
         localStorage.setItem("portfolio_lang", currentLang);
@@ -219,7 +257,7 @@
         initReveal();
     }
 
-    // --- 5. TWO DISCIPLINES LISTS ON PARCHMENT ---
+    // --- 5. TWO DISCIPLINES PROJECT LINKS ---
     function renderDisciplineLists() {
         const list3d = document.getElementById("specList3d");
         const listDg = document.getElementById("specListDg");
@@ -233,7 +271,7 @@
         }
     }
 
-    // --- 6. TROPHY HALL PROJECT CARDS (PRISTINE ART FRONT + OPTIONAL FLIP SPECS BACK) ---
+    // --- 6. TROPHY HALL PROJECT CARDS ---
     function renderTrophyGrids() {
         document.querySelectorAll("[data-projects-grid]").forEach((grid) => {
             const discipline = grid.getAttribute("data-projects-grid");
@@ -248,7 +286,6 @@
                 return `
                     <article class="trophy-card-wrap ${p.spanClass || ""}${hideClass}" data-filter="${p.filterKey}">
                         <div class="trophy-card-inner">
-                            <!-- FRONT FACE: CLEAN FRAMED ARTWORK -->
                             <div class="trophy-face trophy-front">
                                 <a class="trophy-link-cover" href="${href}" aria-label="${p.title}"></a>
                                 <div class="trophy-media">
@@ -272,7 +309,6 @@
                                 </div>
                             </div>
 
-                            <!-- BACK FACE: RECRUITER SPECS -->
                             <div class="trophy-face trophy-back">
                                 <button type="button" class="card-flip-btn" data-flip-toggle title="Flip back" aria-label="Flip back">×</button>
                                 <div class="trophy-back-head">
@@ -326,34 +362,16 @@
         });
     }
 
-    // --- 7. PROPS INSPECTION HALL ---
+    // --- 7. PROPS STAGE — ARROWS ONLY + MESH-ONLY SMART ZOOM ---
     let currentPropIndex = 0;
-
-    function toRoman(num) {
-        return ["I", "II", "III", "IV", "V", "VI"][num - 1] || String(num);
-    }
 
     function updatePropStageUI() {
         const bgWord = document.getElementById("propBgWord");
-        const counter = document.getElementById("propCounter");
-        const nameEl = document.getElementById("propActiveName");
-        const metaEl = document.getElementById("propActiveMeta");
         const linkEl = document.getElementById("propActiveLink");
-        const prevBtn = document.getElementById("prevProp");
-        const nextBtn = document.getElementById("nextProp");
-
-        const total = DATA.props.length;
         const prop = DATA.props[currentPropIndex];
-        if (!prop || !total) return;
-
-        const prevProp = DATA.props[(currentPropIndex - 1 + total) % total];
-        const nextProp = DATA.props[(currentPropIndex + 1) % total];
+        if (!prop) return;
 
         if (bgWord) bgWord.textContent = prop.bgWord;
-        if (counter) counter.textContent = `${toRoman(currentPropIndex + 1)} / ${toRoman(total)}`;
-        if (nameEl) nameEl.textContent = loc(prop.name);
-        if (metaEl) metaEl.textContent = loc(prop.meta);
-
         if (linkEl) {
             if (prop.projectId) {
                 linkEl.href = `project.html?id=${encodeURIComponent(prop.projectId)}`;
@@ -361,22 +379,6 @@
             } else {
                 linkEl.style.display = "none";
             }
-        }
-
-        if (prevBtn && prevProp) {
-            prevBtn.innerHTML = `
-                ${prevProp.previewImg ? `<img class="prop-peek-img" src="${prevProp.previewImg}" alt="" />` : ""}
-                <span class="prop-peek-dir">← ${t("prop_prev")}</span>
-                <span class="prop-peek-name">${loc(prevProp.name)}</span>
-            `;
-        }
-
-        if (nextBtn && nextProp) {
-            nextBtn.innerHTML = `
-                ${nextProp.previewImg ? `<img class="prop-peek-img" src="${nextProp.previewImg}" alt="" />` : ""}
-                <span class="prop-peek-dir">${t("prop_next")} →</span>
-                <span class="prop-peek-name">${loc(nextProp.name)}</span>
-            `;
         }
     }
 
@@ -389,12 +391,34 @@
 
         const autoChangeMs = 7500;
         let isHolding = false;
-        let isPointerInside = false;
+        let isOnMesh = false;
         let isManipulating = false;
         let isVisible = false;
         let timerId = null;
         let started = false;
         let preloaded = false;
+
+        // Keep zoom disabled by default so page scroll is NEVER trapped
+        viewer.setAttribute("disable-zoom", "");
+
+        function setZoomState(overMesh) {
+            isOnMesh = overMesh;
+            viewer.classList.toggle("on-mesh", overMesh);
+            if (overMesh) {
+                viewer.removeAttribute("disable-zoom");
+            } else {
+                viewer.setAttribute("disable-zoom", "");
+            }
+        }
+
+        function checkHitMesh(clientX, clientY) {
+            if (typeof viewer.positionAndNormalFromPoint !== "function") return false;
+            try {
+                return viewer.positionAndNormalFromPoint(clientX, clientY) !== null;
+            } catch {
+                return false;
+            }
+        }
 
         function updateAutoRotate() {
             const shouldRotate = isVisible && !isHolding && !isManipulating;
@@ -423,6 +447,7 @@
             clearTimeout(timerId);
 
             if (viewer.getAttribute("src") !== targetSrc) {
+                setZoomState(false);
                 viewer.setAttribute("src", targetSrc);
             } else {
                 updateAutoRotate();
@@ -469,13 +494,35 @@
         if (prevBtn) prevBtn.addEventListener("click", () => { started = true; isManipulating = false; showModel(currentPropIndex - 1); updateAutoRotate(); });
         if (nextBtn) nextBtn.addEventListener("click", () => { started = true; isManipulating = false; showModel(currentPropIndex + 1); updateAutoRotate(); });
 
-        viewer.addEventListener("pointerenter", () => { isPointerInside = true; });
+        // Raycast on pointermove so zoom activates ONLY when cursor is directly over the 3D prop mesh
+        let lastCheck = 0;
+        viewer.addEventListener("pointermove", (e) => {
+            if (e.pointerType === "touch") return;
+            const now = performance.now();
+            if (now - lastCheck < 40) return;
+            lastCheck = now;
+            setZoomState(checkHitMesh(e.clientX, e.clientY));
+        });
+
+        // Double-check at wheel moment so fast scrolls over empty canvas scroll the page seamlessly
+        viewer.addEventListener("wheel", (e) => {
+            const hit = checkHitMesh(e.clientX, e.clientY);
+            setZoomState(hit);
+            if (hit) {
+                stopWhileManipulating();
+            }
+        }, { capture: true, passive: true });
+
         viewer.addEventListener("pointerdown", (e) => {
-            if (e.pointerType !== "touch") isPointerInside = true;
+            if (e.pointerType !== "touch") {
+                const hit = checkHitMesh(e.clientX, e.clientY);
+                setZoomState(hit);
+                if (!hit) return;
+            }
             isHolding = true;
             stopWhileManipulating();
         });
-        viewer.addEventListener("wheel", () => { isPointerInside = true; stopWhileManipulating(); }, { passive: true });
+
         viewer.addEventListener("camera-change", (ev) => {
             if (ev.detail && ev.detail.source === "user-interaction") stopWhileManipulating();
         });
@@ -483,7 +530,7 @@
         const release = (e) => {
             if (!isHolding) return;
             isHolding = false;
-            if ((e && e.pointerType === "touch") || !isPointerInside) {
+            if ((e && e.pointerType === "touch") || !isOnMesh) {
                 isManipulating = false;
                 updateAutoRotate();
                 restartTimer();
@@ -493,7 +540,7 @@
         window.addEventListener("pointercancel", release);
 
         viewer.addEventListener("pointerleave", () => {
-            isPointerInside = false;
+            setZoomState(false);
             if (!isHolding && isManipulating) {
                 isManipulating = false;
                 updateAutoRotate();
@@ -512,7 +559,7 @@
                 entries.forEach((entry) => {
                     isVisible = entry.isIntersecting;
                     if (isVisible) { start(); updateAutoRotate(); restartTimer(); }
-                    else { isManipulating = false; isPointerInside = false; clearTimeout(timerId); updateAutoRotate(); }
+                    else { isManipulating = false; setZoomState(false); clearTimeout(timerId); updateAutoRotate(); }
                 });
             }, { threshold: 0.08 });
             obs.observe(viewer);
@@ -524,12 +571,27 @@
         updatePropStageUI();
     }
 
-    // --- 8. TOOLS RENDERER (CLEAN MANUSCRIPT STYLE) ---
+    // --- 8. ANIMATED MEDIEVAL TOOL MEDALLIONS ---
     function renderTools() {
         const prim = document.getElementById("primaryTools");
         const sec = document.getElementById("secondaryTools");
-        if (prim) prim.innerHTML = DATA.tools.primary.map((tool) => `<span>${tool}</span>`).join("");
-        if (sec) sec.innerHTML = DATA.tools.secondary.map((tool) => `<span>${tool}</span>`).join("");
+
+        function buildIconCard(tool, idx, isSecondary) {
+            const cls = isSecondary ? "tool-medallion secondary" : "tool-medallion";
+            const delayMs = idx * 75;
+            const floatDelay = (idx * 0.45).toFixed(2);
+            return `
+                <div class="${cls}" style="--icon-delay:${delayMs}ms; --float-delay:${floatDelay}s;">
+                    <div class="tool-frame">
+                        <img src="${tool.icon}" alt="${tool.name}" loading="lazy" onerror="handleToolIconError(this, '${tool.code}')" />
+                    </div>
+                    <span class="tool-name-tag">${tool.name}</span>
+                </div>
+            `;
+        }
+
+        if (prim) prim.innerHTML = DATA.tools.primary.map((tool, i) => buildIconCard(tool, i, false)).join("");
+        if (sec) sec.innerHTML = DATA.tools.secondary.map((tool, i) => buildIconCard(tool, i, true)).join("");
     }
 
     // --- 9. 2D GALLERY ---
@@ -557,7 +619,7 @@
         bindLightboxTriggers();
     }
 
-    // --- 10. PROJECT DETAIL CASE STUDY ---
+    // --- 10. IMAGE-FIRST PROJECT DETAIL PAGE (NO SIDEBAR) ---
     function renderProjectDetail() {
         const root = document.getElementById("projectDetailRoot");
         if (!root) return;
@@ -581,19 +643,48 @@
             : discLabel;
 
         const heroMediaHtml = project.heroVideo
-            ? `<video autoplay muted loop playsinline controls poster="${project.cover}"><source src="${project.heroVideo}" type="video/mp4" /></video>`
-            : `<img src="${project.cover}" alt="${project.title}" onerror="handlePortfolioImgError(this, '${project.fallbackCover || ""}', '${project.cover}')" />`;
+            ? `<div class="project-hero-stage" style="cursor:default;"><video autoplay muted loop playsinline controls poster="${project.cover}"><source src="${project.heroVideo}" type="video/mp4" /></video></div>`
+            : `<div class="project-hero-stage" data-lightbox-src="${project.cover}" data-lightbox-fallback="${project.fallbackCover || ""}" data-lightbox-caption="${project.title}"><img src="${project.cover}" alt="${project.title}" onerror="handlePortfolioImgError(this, '${project.fallbackCover || ""}', '${project.cover}')" /></div>`;
 
         const artstationBtn = project.artstation
-            ? `<div class="ledger-block"><a class="btn-crimson" style="width:100%;" href="${project.artstation}" target="_blank" rel="noopener noreferrer">${t("btn_artstation")} ↗</a></div>`
+            ? `<a class="btn-crimson" href="${project.artstation}" target="_blank" rel="noopener noreferrer">${t("btn_artstation")} ↗</a>`
             : "";
+
+        // Build full-width & paired large gallery flow
+        let visualFlowHtml = "";
+        if (project.gallery && project.gallery.length) {
+            const wideItems = project.gallery.filter((g) => g.wide);
+            const pairItems = project.gallery.filter((g) => !g.wide);
+
+            wideItems.forEach((g) => {
+                visualFlowHtml += `
+                    <figure class="gallery-hero-wide" data-lightbox-src="${g.img}" data-lightbox-fallback="${g.fallback || ""}" data-lightbox-caption="${loc(g.caption)}">
+                        <img src="${g.img}" alt="${loc(g.caption)}" loading="lazy" onerror="handlePortfolioImgError(this, '${g.fallback || ""}', '${g.img}')" />
+                        <figcaption class="gallery-caption-overlay">${loc(g.caption)}</figcaption>
+                    </figure>
+                `;
+            });
+
+            if (pairItems.length) {
+                visualFlowHtml += `
+                    <div class="gallery-pair-grid">
+                        ${pairItems.map((g) => `
+                            <figure class="gallery-frame" data-lightbox-src="${g.img}" data-lightbox-fallback="${g.fallback || ""}" data-lightbox-caption="${loc(g.caption)}">
+                                <img src="${g.img}" alt="${loc(g.caption)}" loading="lazy" onerror="handlePortfolioImgError(this, '${g.fallback || ""}', '${g.img}')" />
+                                <figcaption class="gallery-caption-overlay">${loc(g.caption)}</figcaption>
+                            </figure>
+                        `).join("")}
+                    </div>
+                `;
+            }
+        }
 
         const modelViewerBlock = project.model
             ? `
-                <section>
-                    <h2 class="block-heading">${t("proj_viewer")}</h2>
-                    <div style="height:460px; background:var(--dark-surface); border:1px solid var(--dark-line-strong);">
-                        <model-viewer src="${project.model}" alt="${project.title}" auto-rotate camera-controls bounds="tight" shadow-intensity="1" interaction-prompt="none"></model-viewer>
+                <section class="process-section-block">
+                    <h2 class="process-heading">${t("proj_viewer")}</h2>
+                    <div style="height:500px; background:var(--dark-surface); border:1px solid var(--dark-line-strong);">
+                        <model-viewer src="${project.model}" alt="${project.title}" auto-rotate camera-controls disable-zoom bounds="tight" shadow-intensity="1" interaction-prompt="none"></model-viewer>
                     </div>
                 </section>
             `
@@ -601,8 +692,8 @@
 
         const stepsBlock = (project.steps && project.steps.length)
             ? `
-                <section>
-                    <h2 class="block-heading">${t("proj_process")}</h2>
+                <section class="process-section-block">
+                    <h2 class="process-heading">${t("proj_process")}</h2>
                     <div class="steps-grid">
                         ${project.steps.map((s) => `
                             <article class="step-card" data-lightbox-src="${s.img}" data-lightbox-fallback="" data-lightbox-caption="${loc(s.title)} — ${loc(s.desc)}">
@@ -614,21 +705,6 @@
                                     <span>${loc(s.desc)}</span>
                                 </div>
                             </article>
-                        `).join("")}
-                    </div>
-                </section>
-            `
-            : "";
-
-        const galleryBlock = (project.gallery && project.gallery.length)
-            ? `
-                <section>
-                    <h2 class="block-heading">${t("proj_gallery")}</h2>
-                    <div class="gallery-grid">
-                        ${project.gallery.map((g) => `
-                            <figure class="gallery-item ${g.wide ? "wide" : ""}" data-lightbox-src="${g.img}" data-lightbox-fallback="${g.fallback || ""}" data-lightbox-caption="${loc(g.caption)}">
-                                <img src="${g.img}" alt="${loc(g.caption)}" loading="lazy" onerror="handlePortfolioImgError(this, '${g.fallback || ""}', '${g.img}')" />
-                            </figure>
                         `).join("")}
                     </div>
                 </section>
@@ -647,48 +723,43 @@
         root.innerHTML = `
             <div class="project-topbar">
                 <a class="link-gold" href="${backHref}">← ${t("proj_back")}</a>
-                <span class="props-counter">${counterText}</span>
+                <span class="project-counter-roman">${counterText}</span>
             </div>
 
-            <div class="project-hero-frame">${heroMediaHtml}</div>
+            ${heroMediaHtml}
 
-            <div class="project-headline">
-                <div>
-                    <span class="trophy-cat">${loc(project.type)} · ${project.year}</span>
-                    <h1>${project.title}</h1>
+            <div class="project-intro-compact">
+                <div class="project-title-row">
+                    <div>
+                        <span class="trophy-cat">${loc(project.type)}</span>
+                        <h1>${project.title}</h1>
+                    </div>
+                    ${artstationBtn}
                 </div>
-                <div class="project-tools-inline">
-                    ${project.software.map((s) => `<span>${s}</span>`).join("")}
-                </div>
-            </div>
 
-            <div class="project-split">
-                <aside class="project-ledger">
-                    <div class="ledger-block">
+                <div class="project-meta-strip">
+                    <div class="meta-pair"><span>${t("spec_year")}</span><span>${project.year}</span></div>
+                    <div class="meta-pair"><span>${t("spec_duration")}</span><span>${loc(project.duration)}</span></div>
+                    <div class="meta-pair"><span>${t("spec_tools")}</span><span>${project.software.join(" · ")}</span></div>
+                    <div class="meta-pair"><span>${t("spec_team")}</span><span>${loc(project.team)}</span></div>
+                </div>
+
+                <div class="project-text-compact">
+                    <div>
                         <h3>${t("proj_overview")}</h3>
                         <p>${loc(project.description)}</p>
                     </div>
-                    <div class="ledger-block">
+                    <div>
                         <h3>${t("proj_role")}</h3>
                         <p>${loc(project.role)}</p>
                     </div>
-                    <div class="ledger-block">
-                        <h3>${t("proj_specs")}</h3>
-                        <ul class="specs-table">
-                            <li><span>${t("spec_year")}</span><span>${project.year}</span></li>
-                            <li><span>${t("spec_duration")}</span><span>${loc(project.duration)}</span></li>
-                            <li><span>${t("spec_type")}</span><span>${loc(project.type)}</span></li>
-                            <li><span>${t("spec_team")}</span><span>${loc(project.team)}</span></li>
-                        </ul>
-                    </div>
-                    ${artstationBtn}
-                </aside>
-
-                <div class="project-body-col">
-                    ${modelViewerBlock}
-                    ${stepsBlock}
-                    ${galleryBlock}
                 </div>
+            </div>
+
+            <div class="project-visual-flow">
+                ${visualFlowHtml}
+                ${modelViewerBlock}
+                ${stepsBlock}
             </div>
 
             ${pagerHtml}
@@ -738,7 +809,7 @@
         if (lb) lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
     }
 
-    // --- 12. COPY EMAIL & SEALED LETTER FORM (FORMSPREE AJAX OR MAILTO) ---
+    // --- 12. COPY EMAIL & REAL-LETTER CONTACT FORM ---
     function initContact() {
         document.querySelectorAll("[data-copy-email]").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -751,10 +822,11 @@
             });
         });
 
-        document.querySelectorAll(".letter-form").forEach((form) => {
+        document.querySelectorAll(".letter-prose-form").forEach((form) => {
             form.addEventListener("submit", async (e) => {
                 e.preventDefault();
                 const statusEl = form.querySelector(".form-status");
+                const sheet = form.closest(".letter-sheet");
                 const name = (form.querySelector("[name='name']")?.value || "").trim();
                 const email = (form.querySelector("[name='email']")?.value || "").trim();
                 const message = (form.querySelector("[name='message']")?.value || "").trim();
@@ -772,6 +844,10 @@
                         });
                         if (res.ok) {
                             form.reset();
+                            if (sheet) {
+                                sheet.classList.add("is-sealed");
+                                setTimeout(() => sheet.classList.remove("is-sealed"), 900);
+                            }
                             if (statusEl) {
                                 statusEl.classList.add("success");
                                 statusEl.textContent = t("form_sent");
