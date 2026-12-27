@@ -35,7 +35,14 @@ window.PORTFOLIO_DATA = {
         { src: "models/model3.glb", bgWord: "PROP III" }
     ],
 
-    /* Projectes (img/3d/ · img/dg/) */
+    /* Projectes (img/3d/ · img/dg/)
+
+       OPCIONS DE CADA PROJECTE
+       showDuration: false  → amaga la durada
+       showTeam: false      → amaga l'equip
+       videos: ["https://youtu.be/XXXXXXXXXXX"]   (també { url: "...", caption: { en, ca, es } })
+       columns: 3           → columnes del mosaic (opcional)
+       A la galeria, wide: true fa que una imatge ocupi 2 columnes. La resta és automàtic. */
     projects: [
         {
             id: "son-of-ithaca",
@@ -52,6 +59,9 @@ window.PORTFOLIO_DATA = {
             fallbackCover: "img/pdf/son_of_ithaca.jpg",
             heroVideo: "",
             model: "",
+            showDuration: true,
+            showTeam: true,
+            videos: [],
             description: {
                 en: "Action-adventure game inspired by The Odyssey, where you play as Telemachus searching for his lost father, Odysseus, across a mysterious island to unlock the portal to the Underworld.",
                 ca: "Videojoc d'acció i aventura inspirat en L'Odissea, on encarnes Telèmac buscant el seu pare Odisseu en una illa misteriosa fins obrir el portal a l'Inframon.",
@@ -101,6 +111,9 @@ window.PORTFOLIO_DATA = {
             fallbackCover: "img/portada_3d.jpg",
             heroVideo: "",
             model: "",
+            showDuration: true,
+            showTeam: true,
+            videos: [],
             description: {
                 en: "Final project for the 3D Environments course, created with three classmates (Martí Mira, Marc Blánquez, and Manel Montes). An atmospheric medieval interior built in Unity.",
                 ca: "Projecte final de l'assignatura d'Entorns 3D, creat amb Martí Mira, Marc Blánquez i Manel Montes. Un interior medieval atmosfèric muntat a Unity.",
@@ -149,6 +162,9 @@ window.PORTFOLIO_DATA = {
             cover: "img/3d/dry_bowser_cover.jpg",
             heroVideo: "",
             model: "",
+            showDuration: true,
+            showTeam: false,
+            videos: [],
             description: {
                 en: "3D Modeling course project. Dry Bowser sculpted and polypainted entirely in ZBrush from reference.",
                 ca: "Projecte de l'assignatura de Modelat 3D. Dry Bowser esculpit i pintat completament a ZBrush a partir de referències.",
@@ -180,6 +196,9 @@ window.PORTFOLIO_DATA = {
             cover: "img/3d/medieval_alley_cover.jpg",
             heroVideo: "",
             model: "",
+            showDuration: true,
+            showTeam: false,
+            videos: [],
             description: { en: "Work in progress.", ca: "En procés.", es: "En proceso." },
             role: { en: "Solo Project", ca: "Individual", es: "Individual" },
             team: { en: "Solo Project", ca: "Individual", es: "Individual" },
@@ -203,6 +222,9 @@ window.PORTFOLIO_DATA = {
             fallbackCover: "img/portada_dg.jpg",
             heroVideo: "",
             model: "",
+            showDuration: false,
+            showTeam: false,
+            videos: [],
             description: {
                 en: "Visual identity manual and brandbook for Farigola: logo system, typography, color palette, patterns, and stationery applications.",
                 ca: "Manual d'identitat visual i brandbook per a Farigola: sistema de marca, tipografia, paleta cromàtica, patrons i papereria.",
@@ -244,13 +266,16 @@ window.PORTFOLIO_DATA = {
             spanClass: "span-5",
             title: "La Seu FC",
             year: "2025",
-            duration: { en: "Club Visual Design", ca: "Disseny del Club", es: "Diseño del Club" },
+            duration: { en: "1 month", ca: "1 mes", es: "1 mes" },
             type: { en: "Sports Graphic Design", ca: "Disseny Gràfic Esportiu", es: "Diseño Gráfico Deportivo" },
             software: ["Photoshop", "Figma", "Canva"],
             artstation: "",
             cover: "img/dg/laseufc_cover.jpg",
             heroVideo: "",
             model: "",
+            showDuration: false,
+            showTeam: true,
+            videos: [],
             description: {
                 en: "Graphic design and visual communication created for La Seu FC: matchday posters, social media templates, and club visuals.",
                 ca: "Disseny gràfic i comunicació visual per a La Seu FC: cartells de partit, plantilles de xarxes i imatge del club.",
@@ -265,8 +290,8 @@ window.PORTFOLIO_DATA = {
             steps: [
                 {
                     img: "img/dg/laseufc_step1.jpg",
-                    title: { en: "I · Templates", ca: "I · Plantilles", es: "I · Plantillas" },
-                    desc: { en: "Weekly matchday social templates.", ca: "Plantilles setmanals de xarxes.", es: "Plantillas semanales de redes." }
+                    title: { en: "Shirt raw picture", ca: "Fotografia de la samarreta", es: "Fotografía de la camiseta" },
+                    //desc: { en: "Weekly matchday social templates.", ca: "Plantilles setmanals de xarxes.", es: "Plantillas semanales de redes." }
                 },
                 {
                     img: "img/dg/laseufc_step2.jpg",
@@ -275,9 +300,13 @@ window.PORTFOLIO_DATA = {
                 }
             ],
             gallery: [
-                { img: "img/dg/laseufc_detail1.jpg", caption: { en: "Social Media Graphics", ca: "Gràfics per a Xarxes", es: "Gráficos para Redes" }, wide: true },
-                { img: "img/dg/laseufc_detail2.jpg", caption: { en: "Matchday Posters", ca: "Cartells de Partit", es: "Carteles de Partido" } },
-                { img: "img/dg/laseufc_detail3.jpg", caption: { en: "Club Visuals", ca: "Peces del Club", es: "Piezas del Club" } }
+                { img: "img/dg/laseufc_detail1.jpg", caption: { en: "Important match call-up", ca: "Convocatòria per partit important", es: "Convocatória para un partido importante" }, wide: false },
+                { img: "img/dg/laseufc_detail2.jpg", caption: { en: "Matchday result", ca: "Resultat del partit", es: "Resultado del partido" }, wide: false},
+                { img: "img/dg/laseufc_detail3.jpg", caption: { en: "Holliday post", ca: "Publicació per la diada", es: "Publicación para festivo" }, wide: false},
+                { img: "img/dg/laseufc_detail4.jpg", caption: { en: "Starting eleven", ca: "Onze inicial", es: "Once inicial" } },
+                { img: "img/dg/laseufc_detail5.JPG", caption: { en: "Presentation cover", ca: "Portada de la presentació", es: "Portada de la presentación" } },
+                { img: "img/dg/laseufc_detail6.JPG", caption: { en: "Formation", ca: "Sistema", es: "Sistema" } },
+                { img: "img/dg/laseufc_detail7.jpg", caption: { en: "Players' call-up", ca: "Convocatòria pels jugadors", es: "Convocatória para los jugadores" } },
             ]
         },
         {
@@ -294,6 +323,9 @@ window.PORTFOLIO_DATA = {
             cover: "img/dg/tfg_cover.jpg",
             heroVideo: "",
             model: "",
+            showDuration: false,
+            showTeam: true,
+            videos: [],
             description: { en: "Coming soon.", ca: "Pròximament.", es: "Próximamente." },
             role: { en: "Solo Project", ca: "Individual", es: "Individual" },
             team: { en: "CITM – UPC", ca: "CITM – UPC", es: "CITM – UPC" },
@@ -430,7 +462,7 @@ window.PORTFOLIO_DATA = {
             about_im: "Sóc l'Arnau",
             artist_bio_p1: "Sóc artista 3D i dissenyador gràfic acabant el Grau en Disseny i Desenvolupament de Videojocs al CITM (UPC). En l'àmbit del 3D m'especialitzo en entorns i props estilitzats perquè els mons de joc cobrin vida.",
             artist_bio_p2: "En disseny gràfic gaudeixo creant visuals clars i atractius que comuniquin bé la idea.",
-            artist_bio_p3: "Fora de la feina, m’encanta jugar a futbol, escoltar a música, jugar a videojocs i passar temps a l’aire lliure—tot això inspira els meus projectes, ja que vull aportar-los la llibertat i bellesa de les meves aficions.", 
+            artist_bio_p3: "Fora de la feina, m’encanta jugar a futbol, escoltar música, jugar a videojocs i passar temps a l’aire lliure—tot això inspira els meus projectes, ja que vull aportar-los la llibertat i bellesa de les meves aficions.", 
             btn_more_about: "Més sobre mi",
 
             letter_heading: "Escriu-me",
@@ -505,8 +537,8 @@ window.PORTFOLIO_DATA = {
             about_hi: "Hola,",
             about_im: "Soy Arnau",
             artist_bio_p1: "Soy artista 3D y diseñador gráfico terminando el Grado en Diseño y Desarrollo de Videojuegos en el CITM (UPC). En 3D me especializo en entornos y props estilizados que dan vida a mundos de juego.",
-            artist_bio_p2: "En diseño gráfico disfruto creando visuales claros y atractivos que comuniquen la idea con eficacia. Fuera del trabajo me encanta jugar al fútbol, escuchar música y jugar a videojuegos—todo ello inspira mis proyectos buscando sumergir al espectador.",
-            artist_bio_p3: "Fuera del trabajo me encanta jugar a futbol, escuchar música, jugar a videojuegos y pasar tiempo en el exterior—todo esto inspira mis proyectos, ya que quiero que tengan la libertad y belleza de mis aficiones.",
+            artist_bio_p2: "En diseño gráfico disfruto creando visuales claros y atractivos que comuniquen la idea con eficacia.",
+            artist_bio_p3: "Fuera del trabajo me encanta jugar al fútbol, escuchar música, jugar a videojuegos y pasar tiempo en el exterior—todo esto inspira mis proyectos, ya que quiero que tengan la libertad y belleza de mis aficiones.",
             btn_more_about: "Más sobre mí",
 
             letter_heading: "Escríbeme",

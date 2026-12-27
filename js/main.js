@@ -409,7 +409,6 @@
                         </div>
 
                         <div class="project-card-top">
-                            <span class="project-year-pill">${p.year}</span>
                             <span class="project-corner-arrow" aria-hidden="true">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -423,7 +422,6 @@
                             <h3 class="project-title">${p.title}</h3>
                             <div class="project-hover-meta">
                                 <span>${p.software.join(" · ")}</span>
-                                <span>${loc(p.duration)}</span>
                             </div>
                         </div>
                     </a>
@@ -673,6 +671,75 @@
         bindLightboxTriggers();
     }
 
+    // YouTube: accepts watch, youtu.be, shorts, live and embed links
+    function youtube(entry, title) {
+        const data = typeof entry === "string" ? { url: entry } : entry;
+        const url = data.url || "";
+        const match = url.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
+        if (!match) return "";
+        const caption = data.caption ? loc(data.caption) : "";
+        const vertical = url.includes("/shorts/") || data.vertical;
+        return `
+            <figure class="pd-video ${vertical ? "is-vertical" : ""}">
+                <iframe src="https://www.youtube-nocookie.com/embed/${match[1]}" title="${caption || title}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                ${caption ? `<figcaption>${caption}</figcaption>` : ""}
+            </figure>`;
+    }
+
+    // Pinterest-style mosaic: each image keeps its own proportion and goes to the shortest column
+    function layoutMasonry(gallery) {
+        const items = [...gallery.querySelectorAll(".pd-shot")];
+        const width = gallery.clientWidth;
+        if (!items.length || !width) return;
+
+        const gap = parseFloat(getComputedStyle(gallery).columnGap) || 16;
+        const wanted = Number(gallery.dataset.columns) || 3;
+        const cols = width < 700 ? 2 : wanted;
+        const colW = (width - gap * (cols - 1)) / cols;
+        const heights = new Array(cols).fill(0);
+        const used = items.reduce((n, el) => n + (el.classList.contains("is-wide") ? 2 : 1), 0);
+        const offset = used < cols ? ((cols - used) * (colW + gap)) / 2 : 0;
+
+        items.forEach((el) => {
+            const span = el.classList.contains("is-wide") ? Math.min(2, cols) : 1;
+            let col = 0;
+            let top = Infinity;
+            for (let c = 0; c <= cols - span; c++) {
+                const y = Math.max(...heights.slice(c, c + span));
+                if (y < top - 1) { top = y; col = c; }
+            }
+            const w = colW * span + gap * (span - 1);
+            const h = w / (parseFloat(el.style.getPropertyValue("--ar")) || 1.5);
+            Object.assign(el.style, { left: `${offset + col * (colW + gap)}px`, top: `${top}px`, width: `${w}px`, height: `${h}px` });
+            for (let c = col; c < col + span; c++) heights[c] = top + h + gap;
+        });
+        gallery.style.height = `${Math.max(...heights) - gap}px`;
+    }
+
+    let masonryObserver = null;
+    function initMasonry(root) {
+        const galleries = [...root.querySelectorAll(".pd-gallery")];
+        if (masonryObserver) masonryObserver.disconnect();
+        if ("ResizeObserver" in window) {
+            let lastWidths = new WeakMap();
+            masonryObserver = new ResizeObserver((entries) => {
+                entries.forEach(({ target }) => {
+                    if (lastWidths.get(target) === target.clientWidth) return;
+                    lastWidths.set(target, target.clientWidth);
+                    layoutMasonry(target);
+                });
+            });
+        }
+        galleries.forEach((g) => {
+            layoutMasonry(g);
+            if (masonryObserver) masonryObserver.observe(g);
+            g.querySelectorAll("img").forEach((img) => {
+                // "load" fires after the inline handler has stored the proportion
+                img.addEventListener("load", () => layoutMasonry(g));
+            });
+        });
+    }
+
     // --- 10. PROJECT DETAIL PAGE: VISUAL GALLERY FIRST, TEXT LAST ---
     function renderProjectDetail() {
         const root = document.getElementById("projectDetailRoot");
@@ -707,7 +774,9 @@
             : shot(project.cover, project.fallbackCover, project.title, "pd-cover");
 
         const gallery = (project.gallery || []).map((g) => shot(g.img, g.fallback, loc(g.caption), g.wide ? "is-wide" : "")).join("");
-        const steps = (project.steps || []).map((s) => shot(s.img, "", `${loc(s.title)} — ${loc(s.desc)}`)).join("");
+        const steps = (project.steps || []).map((s) => shot(s.img, "", [s.title, s.desc].filter(Boolean).map((x) => loc(x)).join(" — "), s.wide ? "is-wide" : "")).join("");
+        const videos = (project.videos || []).map((v) => youtube(v, project.title)).join("");
+        const columns = Number(project.columns) || 3;
         const plant = (cls, img) => `<div class="plant-slot ${cls}" aria-hidden="true"><img src="img/plants/pdf_${img}.png" alt="" /></div>`;
 
         root.innerHTML = `
@@ -719,14 +788,15 @@
                 <p>${loc(project.type)} · ${project.year}</p>
             </header>
             ${ridge("ridgeTop")}
-            <section class="pd-band">
+            <section class="pd-band pd-${project.discipline}">
                 ${plant("pd-vine left", "vine")}
                 ${plant("pd-vine right", "vine")}
                 <div class="pd-inner">
                     ${cover}
-                    ${gallery ? `<div class="pd-gallery">${gallery}</div>` : ""}
+                    ${videos ? `<div class="pd-videos">${videos}</div>` : ""}
+                    ${gallery ? `<div class="pd-gallery" data-columns="${columns}">${gallery}</div>` : ""}
                     ${project.model ? `<div class="pd-model"><model-viewer src="${project.model}" alt="${project.title}" auto-rotate camera-controls disable-zoom bounds="tight" shadow-intensity="1" interaction-prompt="none"></model-viewer></div>` : ""}
-                    ${steps ? `<h2>${t("proj_process")}</h2><div class="pd-gallery">${steps}</div>` : ""}
+                    ${steps ? `<h2>${t("proj_process")}</h2><div class="pd-gallery" data-columns="${columns}">${steps}</div>` : ""}
                 </div>
             </section>
             ${ridge("ridgeBottom")}
@@ -739,9 +809,9 @@
                 </div>
                 <dl class="pd-meta">
                     <div><dt>${t("spec_year")}</dt><dd>${project.year}</dd></div>
-                    <div><dt>${t("spec_duration")}</dt><dd>${loc(project.duration)}</dd></div>
+                    ${project.showDuration === false ? "" : `<div><dt>${t("spec_duration")}</dt><dd>${loc(project.duration)}</dd></div>`}
                     <div><dt>${t("spec_tools")}</dt><dd>${project.software.join(" · ")}</dd></div>
-                    <div><dt>${t("spec_team")}</dt><dd>${loc(project.team)}</dd></div>
+                    ${project.showTeam === false ? "" : `<div><dt>${t("spec_team")}</dt><dd>${loc(project.team)}</dd></div>`}
                 </dl>
                 ${project.artstation ? `<a class="btn-primary" href="${project.artstation}" target="_blank" rel="noopener noreferrer">${t("btn_artstation")} ↗</a>` : ""}
                 ${next ? `
@@ -755,6 +825,7 @@
         `;
 
         bindLightboxTriggers();
+        initMasonry(root);
     }
 
     // --- 11. LIGHTBOX ---
