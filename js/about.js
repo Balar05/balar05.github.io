@@ -4,7 +4,7 @@
     const texts = {
         en: {
             ab_kicker: "About Me",
-            ab_title: "From the Catalan Pyrenees, with love",
+            ab_title: "From the Catalan Pyrenees",
             ab_intro: "I am a 3D Artist and Graphic Designer specializing in stylized environments and props, as well as organic and engaging visuals. I'm a cooperative person, always trying to make life easier for those around me.",
             ab_bach: "Technological Baccalaureate",
             ab_skills: "Skills",
@@ -33,7 +33,7 @@
         },
         ca: {
             ab_kicker: "Sobre mi",
-            ab_title: "Des del Pirineu català, amb amor",
+            ab_title: "Del Pirineu català",
             ab_intro: "Soc artista 3D i dissenyador gràfic, especialitzat en entorns i props estilitzats, i en visuals orgànics i atractius. Soc una persona cooperativa, que sempre intenta fer la vida més fàcil als qui m'envolten.",
             ab_bach: "Batxillerat Tecnològic",
             ab_skills: "Habilitats",
@@ -62,7 +62,7 @@
         },
         es: {
             ab_kicker: "Sobre mí",
-            ab_title: "Desde el Pirineo catalán, con amor",
+            ab_title: "Del Pirineo catalán",
             ab_intro: "Soy artista 3D y diseñador gráfico, especializado en entornos y props estilizados, y en visuales orgánicos y atractivos. Soy una persona cooperativa, que siempre intenta hacer la vida más fácil a quienes me rodean.",
             ab_bach: "Bachillerato Tecnológico",
             ab_skills: "Habilidades",

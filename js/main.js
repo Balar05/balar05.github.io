@@ -288,14 +288,29 @@
 
         if (header && header.classList.contains("reveal-on-scroll")) {
             const hero = document.getElementById("hero");
+            let pointerAtTop = false;
             const checkReveal = () => {
-                const threshold = hero ? Math.max(220, hero.offsetHeight * 0.52) : 280;
-                const shouldShow = window.scrollY > threshold;
-                header.classList.toggle("is-visible", shouldShow);
-                if (!shouldShow && mobileDrawer) mobileDrawer.classList.remove("open");
+                const distance = hero ? Math.max(260, hero.offsetHeight * 0.6) : 400;
+                const scrolled = Math.min(1, Math.max(0, (window.scrollY - 30) / distance));
+                const busy = pointerAtTop || header.contains(document.activeElement)
+                    || (mobileDrawer && mobileDrawer.classList.contains("open"));
+                const amount = busy ? 1 : scrolled;
+                header.style.opacity = amount;
+                header.style.transform = `translateY(${(amount - 1) * 100}%)`;
+                header.style.pointerEvents = amount > 0.6 ? "auto" : "none";
+                header.classList.toggle("is-visible", amount === 1);
             };
+            const setPointer = (y) => {
+                const near = y <= Math.max(80, header.offsetHeight);
+                if (near !== pointerAtTop) { pointerAtTop = near; checkReveal(); }
+            };
+            window.addEventListener("mousemove", (e) => setPointer(e.clientY), { passive: true });
+            document.documentElement.addEventListener("mouseleave", () => setPointer(Infinity));
+            window.addEventListener("touchstart", (e) => setPointer(e.touches[0].clientY), { passive: true });
             window.addEventListener("scroll", checkReveal, { passive: true });
             window.addEventListener("resize", checkReveal);
+            header.addEventListener("focusin", checkReveal);
+            header.addEventListener("focusout", () => setTimeout(checkReveal));
             checkReveal();
         }
 
@@ -458,6 +473,34 @@
 
         viewer.setAttribute("disable-zoom", "");
 
+        const wrap = viewer.parentElement;
+        wrap.insertAdjacentHTML("beforeend",
+            '<img class="prop-poster" alt="" /><div class="prop-loader" role="status"><span class="prop-loader-track"><i></i></span><b></b></div>');
+        const poster = wrap.querySelector(".prop-poster");
+        const loader = wrap.querySelector(".prop-loader");
+        const fill = loader.querySelector("i");
+        const label = loader.querySelector("b");
+
+        function setProgress(value) {
+            fill.style.width = `${Math.round(value * 100)}%`;
+            label.textContent = `3D · ${Math.round(value * 100)}%`;
+        }
+
+        function showLoading(prop) {
+            wrap.classList.remove("is-ready", "is-missing");
+            poster.hidden = !prop.poster;
+            if (prop.poster) poster.src = prop.poster;
+            setProgress(0);
+        }
+        showLoading(DATA.props[currentPropIndex]);
+
+        viewer.addEventListener("progress", (e) => setProgress(e.detail.totalProgress));
+        viewer.addEventListener("load", () => wrap.classList.add("is-ready"));
+        viewer.addEventListener("error", () => {
+            wrap.classList.add("is-missing");
+            label.textContent = "Model 3D pendent";
+        });
+
         function setZoomState(overMesh) {
             isOnMesh = overMesh;
             if (overMesh) {
@@ -506,6 +549,7 @@
 
             if (viewer.getAttribute("src") !== targetSrc) {
                 setZoomState(false);
+                showLoading(DATA.props[currentPropIndex]);
                 viewer.setAttribute("src", targetSrc);
             } else {
                 updateAutoRotate();

@@ -3195,3 +3195,56 @@ div.pd-cover { overflow: hidden; }
     .ab-hobbies { padding-bottom: calc(var(--ridge-h) + 30vw); }
     .ab-hobbies .ab-branch { right: -8vw; bottom: calc(var(--ridge-h) - 3vw); width: 80vw; }
 }
+
+
+/* ==========================================================================
+   REVISIÓN 9
+   ========================================================================== */
+/* Home: mismo color en la montaña y en Projects, sin corte */
+.home .trophy-hall { background: #1b1e17; }
+.home .bookshelf-band + .mountain-divider .ridge-front { fill: #1b1e17; }
+
+/* Home: título y ramas más pequeños */
+.home .hero-name { font-size: clamp(1.9rem, 3.5vw, 3.3rem); }
+.home .plant-hero-branch-left { width: 31vw; left: -9vw; }
+.home .plant-hero-branch-right { width: 18vw; right: -7vw; }
+.site-header.reveal-on-scroll { transition: opacity .25s ease, transform .25s ease; }
+
+/* Props: imagen fija y barra de carga */
+.prop-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; transition: opacity .4s ease; }
+.prop-poster[hidden] { display: none; }
+.prop-loader { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .4rem;
+    padding: .55rem .9rem; border-radius: 10px; background: rgba(18,20,17,.82); color: #f3efe6; font-size: .75rem; white-space: nowrap; transition: opacity .4s ease; pointer-events: none; }
+.prop-loader-track { width: 190px; height: 4px; border-radius: 4px; background: rgba(243,239,230,.2); overflow: hidden; }
+.prop-loader i { display: block; width: 0; height: 100%; background: var(--amber-bright); transition: width .2s linear; }
+.is-ready .prop-poster, .is-ready .prop-loader { opacity: 0; }
+.is-missing .prop-loader-track { display: none; }
+
+/* About: título, foto de fondo, corte de las montañas y foto de perfil */
+.ab-top { height: max(440px, 32vw); }
+.ab-top-title h1 { font-size: clamp(1.6rem, 3vw, 3.2rem); }
+.ab { --portrait: clamp(190px, 21vw, 340px); }
+.ab-portrait { position: relative; z-index: 5; flex: none; width: var(--portrait); height: var(--portrait); box-sizing: border-box;
+    border-radius: 50%; overflow: hidden; border: 6px solid var(--ab-green); margin: calc(var(--ridge-h) * -.5 - var(--portrait) * .55) 0 0; }
+.ab-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
+.ab-portrait:hover img { transform: scale(1.04); }
+
+/* About: plantas del pueblo por encima de las imágenes */
+.ab-home .plant-slot { z-index: 6; }
+
+/* About: los perros reaccionan como los arcos de Projects */
+.ab-arch { transition: transform .45s var(--ease), border-color .35s ease, box-shadow .45s ease; }
+.ab-arch::after { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(224,167,86,0); border-radius: 999px 999px 8px 8px;
+    pointer-events: none; z-index: 2; transition: border-color .35s ease; }
+.ab-arch:hover, .ab-arch:focus-visible { transform: translateY(-6px); border-color: rgba(196,134,53,.95);
+    box-shadow: 0 28px 54px rgba(34,24,16,.35), 0 0 32px rgba(196,134,53,.25); }
+.ab-arch:hover::after, .ab-arch:focus-visible::after { border-color: rgba(224,167,86,.9); }
+.ab-arch img { transition: opacity .6s ease, transform .6s var(--ease); }
+.ab-arch:hover img { transform: scale(1.045); }
+
+@media (max-width: 800px) {
+    .home .plant-hero-branch-left { width: 46vw; left: -13vw; }
+    .home .plant-hero-branch-right { width: 30vw; right: -12vw; }
+    .ab-top { height: 440px; }
+    .ab-portrait { margin: calc(var(--ridge-h) * -.5 - var(--portrait) * .55) 0 0; }
+}

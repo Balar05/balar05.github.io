@@ -30,8 +30,8 @@ window.PORTFOLIO_DATA = {
 
     /* Props del visor 3D */
     props: [
-        { src: "models/model.glb", bgWord: "AXE" },
-        { src: "models/model2.glb", bgWord: "PROP II" },
+        { src: "models/model.glb", bgWord: "AXE", poster: "img/props/model.webp" },
+        { src: "models/model2.glb", bgWord: "PROP II", poster: "img/props/model2.webp" },
         { src: "models/model3.glb", bgWord: "PROP III" }
     ],
 
@@ -55,13 +55,13 @@ window.PORTFOLIO_DATA = {
             type: { en: "Videogame · Props & Environment", ca: "Videojoc · Props i Entorn", es: "Videojuego · Props y Entorno" },
             software: ["Maya", "ZBrush", "Substance 3D Painter", "Wave Engine"],
             artstation: "https://www.artstation.com/artwork/Wdl30G",
-            cover: "img/3d/son_of_ithaca_cover.jpg",
-            fallbackCover: "img/pdf/son_of_ithaca.jpg",
+            cover: "img/3d/ithaca/son_of_ithaca_cover.jpg",
+            //fallbackCover: "img/pdf/son_of_ithaca.jpg",
             heroVideo: "",
             model: "",
             showDuration: true,
             showTeam: true,
-            videos: [],
+            videos: ["https://youtu.be/PYzuc0fsHpM"],
             description: {
                 en: "Action-adventure game inspired by The Odyssey, where you play as Telemachus searching for his lost father, Odysseus, across a mysterious island to unlock the portal to the Underworld.",
                 ca: "Videojoc d'acció i aventura inspirat en L'Odissea, on encarnes Telèmac buscant el seu pare Odisseu en una illa misteriosa fins obrir el portal a l'Inframon.",
@@ -75,25 +75,25 @@ window.PORTFOLIO_DATA = {
             team: { en: "CITM (UPC) Team", ca: "Equip CITM (UPC)", es: "Equipo CITM (UPC)" },
             steps: [
                 {
-                    img: "img/3d/son_of_ithaca_step1.jpg",
+                    img: "img/3d/ithaca/son_of_ithaca_step1.jpg",
                     title: { en: "I · Modular Assets & Props", ca: "I · Assets Modulars i Props", es: "I · Assets Modulares y Props" },
                     desc: { en: "Final Boss archway, railings, walls & vases.", ca: "Arc del cap final, baranes, murs i gerros.", es: "Arco del jefe final, barandillas y muros." }
                 },
                 {
-                    img: "img/3d/son_of_ithaca_step2.jpg",
+                    img: "img/3d/ithaca/son_of_ithaca_step2.jpg",
                     title: { en: "II · Substance Moss Tool", ca: "II · Eina de Molsa", es: "II · Herramienta de Musgo" },
                     desc: { en: "Custom procedural moss setup in Substance 3D.", ca: "Generador propi de molsa a Substance 3D.", es: "Generador propio de musgo en Substance 3D." }
                 },
                 {
-                    img: "img/3d/son_of_ithaca_step3.jpg",
+                    img: "img/3d/ithaca/son_of_ithaca_step3.jpg",
                     title: { en: "III · Wave Engine", ca: "III · Wave Engine", es: "III · Wave Engine" },
                     desc: { en: "Level dressing inside our custom engine.", ca: "Integració dins el nostre motor propi.", es: "Integración en nuestro motor propio." }
                 }
             ],
             gallery: [
-                { img: "img/3d/son_of_ithaca_detail1.jpg", caption: { en: "Wave Engine Environment", ca: "Entorn a Wave Engine", es: "Entorno en Wave Engine" }, wide: true },
-                { img: "img/3d/son_of_ithaca_detail2.jpg", caption: { en: "Final Boss Archway & Props", ca: "Arc del Cap Final i Props", es: "Arco del Jefe Final y Props" } },
-                { img: "img/3d/son_of_ithaca_detail3.jpg", caption: { en: "Enemy Texturing & Moss", ca: "Texturitzat i Molsa", es: "Texturizado y Musgo" } }
+                { img: "img/3d/ithaca/son_of_ithaca_detail1.jpg", caption: { en: "Wave Engine Environment", ca: "Entorn a Wave Engine", es: "Entorno en Wave Engine" }, wide: true },
+                { img: "img/3d/ithaca/son_of_ithaca_detail2.jpg", caption: { en: "Final Boss Archway & Props", ca: "Arc del Cap Final i Props", es: "Arco del Jefe Final y Props" } },
+                { img: "img/3d/ithaca/son_of_ithaca_detail3.jpg", caption: { en: "Enemy Texturing & Moss", ca: "Texturitzat i Molsa", es: "Texturizado y Musgo" } }
             ]
         },
         {
@@ -107,13 +107,13 @@ window.PORTFOLIO_DATA = {
             type: { en: "3D Environment", ca: "Entorn 3D", es: "Entorno 3D" },
             software: ["Unity", "Maya", "ZBrush", "Substance 3D Painter"],
             artstation: "https://www.artstation.com/artwork/WdlrLQ",
-            cover: "img/3d/tavern_cover.jpg",
+            cover: "img/3d/tavern/tavern_cover.jpg",
             fallbackCover: "img/portada_3d.jpg",
             heroVideo: "",
             model: "",
             showDuration: true,
             showTeam: true,
-            videos: [],
+            videos: ["https://youtu.be/f40LHoDt3lk"],
             description: {
                 en: "Final project for the 3D Environments course, created with three classmates (Martí Mira, Marc Blánquez, and Manel Montes). An atmospheric medieval interior built in Unity.",
                 ca: "Projecte final de l'assignatura d'Entorns 3D, creat amb Martí Mira, Marc Blánquez i Manel Montes. Un interior medieval atmosfèric muntat a Unity.",
@@ -127,25 +127,18 @@ window.PORTFOLIO_DATA = {
             team: { en: "With Martí Mira, Marc Blánquez & Manel Montes", ca: "Amb Martí Mira, Marc Blánquez i Manel Montes", es: "Con Martí Mira, Marc Blánquez y Manel Montes" },
             steps: [
                 {
-                    img: "img/3d/tavern_step1.jpg",
+                    img: "img/3d/tavern/tavern_step1.jpg",
                     title: { en: "I · 2D Layout & Blockout", ca: "I · Plànol 2D i Blockout", es: "I · Plano 2D y Blockout" },
                     desc: { en: "Environment floorplan and scale blockout.", ca: "Plànol de l'entorn i blockout.", es: "Plano del entorno y blockout." }
                 },
-                {
-                    img: "img/3d/tavern_step2.jpg",
-                    title: { en: "II · Props & Tileables", ca: "II · Props i Tileables", es: "II · Props y Tileables" },
-                    desc: { en: "Main stone door, chandeliers & surfaces.", ca: "Porta de pedra, aranyes i materials.", es: "Puerta de piedra, lámparas y materiales." }
-                },
-                {
-                    img: "img/3d/tavern_step3.jpg",
-                    title: { en: "III · Lighting & VFX", ca: "III · Il·luminació i VFX", es: "III · Iluminación y VFX" },
-                    desc: { en: "Baked lightmaps and candle particles.", ca: "Lightmaps i partícules d'espelmes.", es: "Lightmaps y partículas de velas." }
-                }
             ],
+            columns: 2,
             gallery: [
-                { img: "img/3d/tavern_detail1.jpg", fallback: "img/portada_3d.jpg", caption: { en: "Tavern Interior & Lighting", ca: "Interior i Il·luminació", es: "Interior e Iluminación" }, wide: true },
-                { img: "img/3d/tavern_detail2.jpg", caption: { en: "Main Stone Door", ca: "Porta Principal de Pedra", es: "Puerta Principal de Piedra" } },
-                { img: "img/3d/tavern_detail3.jpg", caption: { en: "Tileable Materials & Props", ca: "Materials Tileables i Props", es: "Materiales Tileables y Props" } }
+                { img: "img/3d/tavern/tavern_detail1.jpg", fallback: "img/portada_3d.jpg", caption: { en: "Tavern Interior & Lighting", ca: "Interior i Il·luminació", es: "Interior e Iluminación" }, wide: true },
+                { img: "img/3d/tavern/tavern_detail2.jpg", caption: { en: "Main Stone Door", ca: "Porta Principal de Pedra", es: "Puerta Principal de Piedra" }, wide: true },
+                { img: "img/3d/tavern/tavern_detail3.jpg", caption: { en: "Tileable Materials & Props", ca: "Materials Tileables i Props", es: "Materiales Tileables y Props" }, wide: false },
+                { img: "img/3dtavern/tavern_detail4.jpg", caption: { en: "Tileable Materials & Props", ca: "Materials Tileables i Props", es: "Materiales Tileables y Props" }, wide: false },
+                { img: "img/3d/tavern/tavern_detail5.jpg", caption: { en: "Tileable Materials & Props", ca: "Materials Tileables i Props", es: "Materiales Tileables y Props" }, wide: true },
             ]
         },
         {
@@ -274,12 +267,12 @@ window.PORTFOLIO_DATA = {
             heroVideo: "",
             model: "",
             showDuration: false,
-            showTeam: true,
+            showTeam: false,
             videos: [],
             description: {
-                en: "Graphic design and visual communication created for La Seu FC: matchday posters, social media templates, and club visuals.",
-                ca: "Disseny gràfic i comunicació visual per a La Seu FC: cartells de partit, plantilles de xarxes i imatge del club.",
-                es: "Diseño gráfico y comunicación visual para La Seu FC: carteles de partido, plantillas de redes e imagen del club."
+                en: "Graphic design and visual communication created for La Seu FC: matchday posts, social media templates, and club visuals.",
+                ca: "Disseny gràfic i comunicació visual per a La Seu FC: publicacions de partit, plantilles de xarxes i imatge del club.",
+                es: "Diseño gráfico y comunicación visual para La Seu FC: publicaciones de partido, plantillas de redes e imagen del club."
             },
             role: {
                 en: "Social media templates, matchday posters, and club visual assets.",
