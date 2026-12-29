@@ -49,6 +49,7 @@ window.PORTFOLIO_DATA = {
             discipline: "3d",
             hidden: false,
             spanClass: "span-7",
+            columns: 2,
             title: "Son of Ithaca",
             year: "2026",
             duration: { en: "4 months", ca: "4 mesos", es: "4 meses" },
@@ -56,7 +57,6 @@ window.PORTFOLIO_DATA = {
             software: ["Maya", "ZBrush", "Substance 3D Painter", "Wave Engine"],
             artstation: "https://www.artstation.com/artwork/Wdl30G",
             cover: "img/3d/ithaca/son_of_ithaca_cover.jpg",
-            //fallbackCover: "img/pdf/son_of_ithaca.jpg",
             heroVideo: "",
             model: "",
             showDuration: true,
@@ -93,7 +93,14 @@ window.PORTFOLIO_DATA = {
             gallery: [
                 { img: "img/3d/ithaca/son_of_ithaca_detail1.jpg", caption: { en: "Wave Engine Environment", ca: "Entorn a Wave Engine", es: "Entorno en Wave Engine" }, wide: true },
                 { img: "img/3d/ithaca/son_of_ithaca_detail2.jpg", caption: { en: "Final Boss Archway & Props", ca: "Arc del Cap Final i Props", es: "Arco del Jefe Final y Props" } },
-                { img: "img/3d/ithaca/son_of_ithaca_detail3.jpg", caption: { en: "Enemy Texturing & Moss", ca: "Texturitzat i Molsa", es: "Texturizado y Musgo" } }
+                { img: "img/3d/ithaca/son_of_ithaca_detail3.jpg", caption: { en: "Enemy Texturing & Moss", ca: "Texturitzat i Molsa", es: "Texturizado y Musgo" } },
+                { img: "img/3d/ithaca/son_of_ithaca_detail4.jpg", caption: { en: "Enemy Texturing & Moss", ca: "Texturitzat i Molsa", es: "Texturizado y Musgo" }, wide:true },
+                { img: "img/3d/ithaca/son_of_ithaca_detail5.jpg", caption: { en: "Enemy Texturing & Moss", ca: "Texturitzat i Molsa", es: "Texturizado y Musgo" } },
+                { img: "img/3d/ithaca/son_of_ithaca_detail6.jpg", caption: { en: "Enemy Texturing & Moss", ca: "Texturitzat i Molsa", es: "Texturizado y Musgo" } },
+                { img: "img/3d/ithaca/Son of Ithaca - Small Props.jpg", caption: { en: "Enemy Texturing & Moss", ca: "Texturitzat i Molsa", es: "Texturizado y Musgo" }, wide: true },
+                { img: "img/3d/ithaca/Son of Ithaca - Architectural Props.jpg", caption: { en: "Enemy Texturing & Moss", ca: "Texturitzat i Molsa", es: "Texturizado y Musgo" }, wide:true },
+                { img: "img/3d/ithaca/Son of Ithaca - Modular Props.jpg", caption: { en: "Enemy Texturing & Moss", ca: "Texturitzat i Molsa", es: "Texturizado y Musgo" } },
+                { img: "img/3d/ithaca/Son of Ithaca - Textured Props.jpg", caption: { en: "Enemy Texturing & Moss", ca: "Texturitzat i Molsa", es: "Texturizado y Musgo" } }
             ]
         },
         {
@@ -120,25 +127,36 @@ window.PORTFOLIO_DATA = {
                 es: "Proyecto final de la asignatura de Entornos 3D, creado junto a Martí Mira, Marc Blánquez y Manel Montes. Interior medieval atmosférico en Unity."
             },
             role: {
-                en: "2D environment layout, low/high-poly modeling and texturing of hero props (stone door, chandeliers), tileable floor and wall textures, particle systems, and full Unity lighting and lightmaps.",
-                ca: "Plànol 2D inicial, modelat low/high poly i texturitzat de props (porta de pedra, aranyes), textures tileables, sistema de partícules i tota la il·luminació i lightmaps a Unity.",
-                es: "Plano 2D inicial, modelado low/high poly y texturizado de props (puerta de piedra, lámparas), texturas tileables, partículas e iluminación y lightmaps en Unity."
+                en: "2D environment layout, low/high-poly modeling and texturing of props, tileable floor and wall textures, particle systems, and scene Unity lighting and lightmaps.",
+                ca: "Plànol 2D inicial, modelat low/high poly i texturitzat de props, textures tilejables, sistema de partícules i la il·luminació i lightmaps de l'escena a Unity.",
+                es: "Plano 2D inicial, modelado low/high poly y texturizado de props, texturas tileables, partículas e iluminación y lightmaps de la escena en Unity."
             },
             team: { en: "With Martí Mira, Marc Blánquez & Manel Montes", ca: "Amb Martí Mira, Marc Blánquez i Manel Montes", es: "Con Martí Mira, Marc Blánquez y Manel Montes" },
             steps: [
                 {
                     img: "img/3d/tavern/tavern_step1.jpg",
-                    title: { en: "I · 2D Layout & Blockout", ca: "I · Plànol 2D i Blockout", es: "I · Plano 2D y Blockout" },
-                    desc: { en: "Environment floorplan and scale blockout.", ca: "Plànol de l'entorn i blockout.", es: "Plano del entorno y blockout." }
+                    title: { en: "2D Layout & Blockout", ca: "Plànol 2D i Blockout", es: "Plano 2D y Blockout" },
+                    desc: { en: "Environment floorplan and scale blockout.", ca: "Plànol de l'entorn i blockout.", es: "Plano del entorno y blockout." },
+                    wide: true
+                },
+                {
+                    img: "img/3d/tavern/fusta.jpg",
+                    title: { en: "Wood tilable texture", ca: "Textura tilejable de fusta", es: "Textura tileable de madera" },
+                    desc: { en: "Made with ZBrush, Photoshop and Substance 3D Painter.", ca: "Feta amb ZBrush, Photoshop i Substance 3D Painter.", es: "Creada con ZBrush, Photoshop i Substance 3D Painter." }
+                },
+                {
+                    img: "img/3d/tavern/wall.jpg",
+                    title: { en: "Wall tilable texture", ca: "Textura tilejable de paret", es: "Textura tileable de pared" },
+                    desc: { en: "Made with Photohsop and Substance 3D Painter.", ca: "Feta amb Photoshop i Substance 3D Painter.", es: "Creada con Photoshop i Substance 3D Painter." }
                 },
             ],
             columns: 2,
             gallery: [
-                { img: "img/3d/tavern/tavern_detail1.jpg", fallback: "img/portada_3d.jpg", caption: { en: "Tavern Interior & Lighting", ca: "Interior i Il·luminació", es: "Interior e Iluminación" }, wide: true },
-                { img: "img/3d/tavern/tavern_detail2.jpg", caption: { en: "Main Stone Door", ca: "Porta Principal de Pedra", es: "Puerta Principal de Piedra" }, wide: true },
-                { img: "img/3d/tavern/tavern_detail3.jpg", caption: { en: "Tileable Materials & Props", ca: "Materials Tileables i Props", es: "Materiales Tileables y Props" }, wide: false },
-                { img: "img/3dtavern/tavern_detail4.jpg", caption: { en: "Tileable Materials & Props", ca: "Materials Tileables i Props", es: "Materiales Tileables y Props" }, wide: false },
-                { img: "img/3d/tavern/tavern_detail5.jpg", caption: { en: "Tileable Materials & Props", ca: "Materials Tileables i Props", es: "Materiales Tileables y Props" }, wide: true },
+                { img: "img/3d/tavern/tavern_detail1.jpg", caption: { en: "Tavern Interior & Lighting", ca: "Interior i Il·luminació", es: "Interior e Iluminación" }, wide: true },
+                { img: "img/3d/tavern/tavern_detail2.jpg", caption: { en: "Props render", ca: "Render dels props", es: "Render de los props" }, wide: true },
+                { img: "img/3d/tavern/tavern_detail3.jpg", caption: { en: "Main door and tables", ca: "Porta principal i taules", es: "Puerta principal y mesas" }, wide: false },
+                { img: "img/3d/tavern/tavern_detail4.jpg", caption: { en: "Balcony view", ca: "Vista des del balcó", es: "Vista desde el balcón" }, wide: false },
+                { img: "img/3d/tavern/tavern_detail5.jpg", caption: { en: "Counter", ca: "Barra", es: "Barra" }, wide: true },
             ]
         },
         {
@@ -146,13 +164,14 @@ window.PORTFOLIO_DATA = {
             discipline: "3d",
             hidden: false,
             spanClass: "span-12",
+            columns: 1,
             title: "Dry Bowser",
             year: "2024",
             duration: { en: "1 month", ca: "1 mes", es: "1 mes" },
             type: { en: "Character Sculpt", ca: "Esculpit de Personatge", es: "Esculpido de Personaje" },
             software: ["ZBrush"],
             artstation: "",
-            cover: "img/3d/dry_bowser_cover.jpg",
+            cover: "img/3d/bowser/BowserCover.jpg",
             heroVideo: "",
             model: "",
             showDuration: true,
@@ -171,8 +190,10 @@ window.PORTFOLIO_DATA = {
             team: { en: "Solo Project", ca: "Individual", es: "Individual" },
             steps: [],
             gallery: [
-                { img: "img/3d/dry_bowser_detail1.jpg", caption: { en: "Front Sculpt Render", ca: "Vista Frontal", es: "Vista Frontal" } },
-                { img: "img/3d/dry_bowser_detail2.jpg", caption: { en: "Shell & Details", ca: "Closca i Detalls", es: "Caparazón y Detalles" } }
+                { img: "img/3d/bowser/Bowser_Turnaround.jpg", caption: { en: "Turnaround", ca: "Turnaround", es: "Turnaround" } },
+                { img: "img/3d/bowser/Bowser1.jpg", caption: { en: "Front view", ca: "Vista frontal", es: "Vista frontal" } },
+                { img: "img/3d/bowser/Bowser2.jpg", caption: { en: "Back view", ca: "Vista de radere", es: "Vista de atrás" } },
+                { img: "img/3d/bowser/Bowser3.jpg", caption: { en: "Details", ca: "Detalls", es: "Detalles" } }
             ]
         },
         {
@@ -263,7 +284,7 @@ window.PORTFOLIO_DATA = {
             type: { en: "Sports Graphic Design", ca: "Disseny Gràfic Esportiu", es: "Diseño Gráfico Deportivo" },
             software: ["Photoshop", "Figma", "Canva"],
             artstation: "",
-            cover: "img/dg/laseufc_cover.jpg",
+            cover: "img/dg/seu/laseufc_cover.jpg",
             heroVideo: "",
             model: "",
             showDuration: false,
@@ -282,24 +303,24 @@ window.PORTFOLIO_DATA = {
             team: { en: "La Seu FC", ca: "La Seu FC", es: "La Seu FC" },
             steps: [
                 {
-                    img: "img/dg/laseufc_step1.jpg",
+                    img: "img/dg/seu/laseufc_step1.jpg",
                     title: { en: "Shirt raw picture", ca: "Fotografia de la samarreta", es: "Fotografía de la camiseta" },
                     //desc: { en: "Weekly matchday social templates.", ca: "Plantilles setmanals de xarxes.", es: "Plantillas semanales de redes." }
                 },
                 {
-                    img: "img/dg/laseufc_step2.jpg",
+                    img: "img/dg/seu/laseufc_step2.jpg",
                     title: { en: "II · Matchday & Posters", ca: "II · Cartelleria", es: "II · Cartelería" },
                     desc: { en: "Match announcements and results.", ca: "Anuncis de partit i resultats.", es: "Anuncios de partido y resultados." }
                 }
             ],
             gallery: [
-                { img: "img/dg/laseufc_detail1.jpg", caption: { en: "Important match call-up", ca: "Convocatòria per partit important", es: "Convocatória para un partido importante" }, wide: false },
-                { img: "img/dg/laseufc_detail2.jpg", caption: { en: "Matchday result", ca: "Resultat del partit", es: "Resultado del partido" }, wide: false},
-                { img: "img/dg/laseufc_detail3.jpg", caption: { en: "Holliday post", ca: "Publicació per la diada", es: "Publicación para festivo" }, wide: false},
-                { img: "img/dg/laseufc_detail4.jpg", caption: { en: "Starting eleven", ca: "Onze inicial", es: "Once inicial" } },
-                { img: "img/dg/laseufc_detail5.JPG", caption: { en: "Presentation cover", ca: "Portada de la presentació", es: "Portada de la presentación" } },
-                { img: "img/dg/laseufc_detail6.JPG", caption: { en: "Formation", ca: "Sistema", es: "Sistema" } },
-                { img: "img/dg/laseufc_detail7.jpg", caption: { en: "Players' call-up", ca: "Convocatòria pels jugadors", es: "Convocatória para los jugadores" } },
+                { img: "img/dg/seu/laseufc_detail1.jpg", caption: { en: "Important match call-up", ca: "Convocatòria per partit important", es: "Convocatória para un partido importante" }, wide: false },
+                { img: "img/dg/seu/laseufc_detail2.jpg", caption: { en: "Matchday result", ca: "Resultat del partit", es: "Resultado del partido" }, wide: false},
+                { img: "img/dg/seu/laseufc_detail3.jpg", caption: { en: "Holliday post", ca: "Publicació per la diada", es: "Publicación para festivo" }, wide: false},
+                { img: "img/dg/seu/laseufc_detail4.jpg", caption: { en: "Starting eleven", ca: "Onze inicial", es: "Once inicial" } },
+                { img: "img/dg/seu/laseufc_detail5.JPG", caption: { en: "Presentation cover", ca: "Portada de la presentació", es: "Portada de la presentación" } },
+                { img: "img/dg/seu/laseufc_detail6.JPG", caption: { en: "Formation", ca: "Sistema", es: "Sistema" } },
+                { img: "img/dg/seu/laseufc_detail7.jpg", caption: { en: "Players' call-up", ca: "Convocatòria pels jugadors", es: "Convocatória para los jugadores" } },
             ]
         },
         {
